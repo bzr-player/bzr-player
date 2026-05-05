@@ -170,6 +170,10 @@ void SoundManager::loadPluginChain() {
         loadPlugin(PLUGIN_uade_LIB, 0);
     }
 
+    if (PLUGIN_fluidsynth_LIB != "" && isFormatMidi(fileBuffer, filesize)) {
+        loadPlugin(PLUGIN_fluidsynth_LIB, 0);
+    }
+
     //loadPlugin("plugin_quartet.dll", 0);
 
     if (PLUGIN_adplug_LIB != "") {
@@ -674,8 +678,7 @@ bool SoundManager::loadSound(const QString &filePath, Info *infoProvided) {
     logInfo("Loading " + filePathStr + " (subsong " + to_string(info->currentSubsong + 1) + ")", getClassName());
 
     constexpr FMOD_MODE fmodModeNetwork = FMOD_ACCURATETIME | FMOD_CREATESTREAM;
-    constexpr FMOD_MODE fmodModeLocal = fmodModeNetwork | FMOD_OPENMEMORY_POINT;
-    constexpr FMOD_MODE fmodModeLocalPlugins = fmodModeLocal | FMOD_LOOP_OFF;
+    constexpr FMOD_MODE fmodModeLocal = fmodModeNetwork | FMOD_OPENMEMORY_POINT | FMOD_LOOP_OFF;
 
     FMOD_MODE fmodModeCurrent;
 
@@ -689,28 +692,12 @@ bool SoundManager::loadSound(const QString &filePath, Info *infoProvided) {
     } else {
         pathOrBuffer = reinterpret_cast<const char *>(info->fileBuffer);
         extraInfo.length = static_cast<unsigned int>(info->filesize);
+        fmodModeCurrent = fmodModeLocal;
+        info->pluginsDir = info->libPath + PLUGINS_DIR + "/";
+        loadPluginChain();
 
-        // use fmod for midi playback
-        if (isFormatMidi(info->fileBuffer, info->filesize)) {
-            logDebug("Try", PLUGIN_fmod_NAME);
-
-            static const char *fmodDlsPath = strdup((dataPath + FMOD_DLS_PATH).toStdString().c_str());
-            extraInfo.dlsname = fmodDlsPath;
-
-            if (info->isPlayModeRepeatSongEnabled && info->isFmodSeamlessLoopEnabled) {
-                info->isSeamlessLoopActive = true;
-                fmodModeCurrent = fmodModeLocal | FMOD_LOOP_NORMAL;
-            } else {
-                fmodModeCurrent = fmodModeLocal | FMOD_LOOP_OFF;
-            }
-        } else {
-            fmodModeCurrent = fmodModeLocalPlugins;
-            info->pluginsDir = info->libPath + PLUGINS_DIR + "/";
-            loadPluginChain();
-
-            // has to be reset before invocation of FMOD_System_CreateSound
-            fmodPreBufferingMs = 0;
-        }
+        // has to be reset before invocation of FMOD_System_CreateSound
+        fmodPreBufferingMs = 0;
     }
 
     auto result = FMOD_System_CreateSound(system, pathOrBuffer, fmodModeCurrent, &extraInfo, &sound);
@@ -736,6 +723,7 @@ bool SoundManager::loadSound(const QString &filePath, Info *infoProvided) {
     if (info->plugin != PLUGIN_adplug &&
         info->plugin != PLUGIN_asap &&
         info->plugin != PLUGIN_atari_audio &&
+        info->plugin != PLUGIN_fluidsynth &&
         info->plugin != PLUGIN_furnace &&
         info->plugin != PLUGIN_game_music_emu &&
         info->plugin != PLUGIN_highly_experimental &&

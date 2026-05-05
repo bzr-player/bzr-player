@@ -5074,7 +5074,7 @@ QComboBox::drop-down:disabled {
     </property>
    </widget>
   </widget>
-  <widget class="QGroupBox" name="groupBoxFmod">
+  <widget class="QGroupBox" name="groupBoxFluidsynth">
    <property name="geometry">
     <rect>
      <x>170</x>
@@ -5226,7 +5226,7 @@ QComboBox::drop-down:disabled {
    <property name="flat">
     <bool>true</bool>
    </property>
-   <widget class="QCheckBox" name="checkBoxFmodSeamlessLoop">
+   <widget class="QCheckBox" name="checkBoxFluidsynthContinuousPlayback">
     <property name="geometry">
      <rect>
       <x>10</x>
@@ -5236,7 +5236,7 @@ QComboBox::drop-down:disabled {
      </rect>
     </property>
     <property name="text">
-     <string>Seamless Loop</string>
+     <string>Continuous Playback</string>
     </property>
     <property name="iconSize">
      <size>

@@ -334,14 +334,16 @@ settingsWindow::settingsWindow(QWidget *parent) : QDialog(parent),
     const QString thumbP(mainWindow->getEffect()->getPrinterFont().left(extensionPos) + ".thumb.png");
     ui->buttonPrinterFontImage->setIcon(QIcon(thumbP));
 
-    loadSettingsFmod();
-
     if (PLUGIN_adplug_LIB != "") {
         loadSettingsAdplug();
     }
 
     if (PLUGIN_asap_LIB != "") {
         loadSettingsAsap();
+    }
+
+    if (PLUGIN_fluidsynth_LIB != "") {
+        loadSettingsFluidsynth();
     }
 
     if (PLUGIN_atari_audio_LIB != "") {
@@ -484,6 +486,11 @@ settingsWindow::settingsWindow(QWidget *parent) : QDialog(parent),
     if (PLUGIN_flod_LIB != "") {
         ui->tableWidgetPlugins->setItem(row, 1, new QTableWidgetItem(PLUGIN_flod_VERSION));
         ui->tableWidgetPlugins->setItem(row++, 0, new QTableWidgetItem(PLUGIN_flod_NAME));
+    }
+
+    if (PLUGIN_fluidsynth_LIB != "") {
+        ui->tableWidgetPlugins->setItem(row, 1, new QTableWidgetItem(PLUGIN_fluidsynth_VERSION));
+        ui->tableWidgetPlugins->setItem(row++, 0, new QTableWidgetItem(PLUGIN_fluidsynth_NAME));
     }
 
     if (PLUGIN_furnace_LIB != "") {
@@ -802,8 +809,6 @@ void settingsWindow::on_buttonOk_clicked() {
 
     updateScrollText();
 
-    saveSettingsFmod();
-
     if (PLUGIN_adplug_LIB != "") {
         saveSettingsAdplug();
     }
@@ -814,6 +819,10 @@ void settingsWindow::on_buttonOk_clicked() {
 
     if (PLUGIN_atari_audio_LIB != "") {
         saveSettingsAtariAudio();
+    }
+
+    if (PLUGIN_fluidsynth_LIB != "") {
+        saveSettingsFluidsynth();
     }
 
     if (PLUGIN_furnace_LIB != "") {
@@ -1019,9 +1028,9 @@ void settingsWindow::loadSettingsAtariAudio() const {
     }
 }
 
-void settingsWindow::loadSettingsFmod() const {
+void settingsWindow::loadSettingsFluidsynth() const {
     // read config from disk
-    string filename = userPath.toStdString() + PLUGIN_CONFIGS_DIR "/fmod.cfg";
+    string filename = userPath.toStdString() + PLUGIN_CONFIGS_DIR "/" PLUGIN_fluidsynth_CONFIG_FILENAME;
     ifstream ifs(filename.c_str());
     bool useDefaults = false;
 
@@ -1031,7 +1040,7 @@ void settingsWindow::loadSettingsFmod() const {
     }
 
     // defaults
-    ui->checkBoxFmodSeamlessLoop->setChecked(false);
+    ui->checkBoxFluidsynthContinuousPlayback->setChecked(false);
 
     if (!useDefaults) {
         string line;
@@ -1043,15 +1052,13 @@ void settingsWindow::loadSettingsFmod() const {
             string word = line.substr(0, i);
             string value = line.substr(i + 1);
 
-            if (word == "seamlessLoop") {
-                ui->checkBoxFmodSeamlessLoop->setChecked(value == "true");
+            if (word == "continuousPlayback") {
+                ui->checkBoxFluidsynthContinuousPlayback->setChecked(value == "true");
             }
         }
 
         ifs.close();
     }
-
-    mainWindow->setFmodSeamlessLoopEnabled(ui->checkBoxFmodSeamlessLoop->isChecked());
 }
 
 void settingsWindow::loadSettingsFurnace() const {
@@ -1857,9 +1864,9 @@ void settingsWindow::saveSettingsAtariAudio() const {
     ofs.close();
 }
 
-void settingsWindow::saveSettingsFmod() const {
+void settingsWindow::saveSettingsFluidsynth() const {
     // save config to disk
-    const string filename = userPath.toStdString() + PLUGIN_CONFIGS_DIR "/fmod.cfg";
+    const string filename = userPath.toStdString() + PLUGIN_CONFIGS_DIR "/" PLUGIN_fluidsynth_CONFIG_FILENAME;
     ofstream ofs(filename.c_str());
 
     if (ofs.fail()) {
@@ -1867,12 +1874,8 @@ void settingsWindow::saveSettingsFmod() const {
         return;
     }
 
-    const bool isFmodSeamlessLoopEnabled = ui->checkBoxFmodSeamlessLoop->isChecked();
-
-    ofs << "seamlessLoop=" << (isFmodSeamlessLoopEnabled ? "true" : "false") << "\n";
+    ofs << "continuousPlayback=" << (ui->checkBoxFluidsynthContinuousPlayback->isChecked() ? "true" : "false") << "\n";
     ofs.close();
-
-    mainWindow->setFmodSeamlessLoopEnabled(isFmodSeamlessLoopEnabled);
 }
 
 void settingsWindow::saveSettingsFurnace() const {
@@ -2209,7 +2212,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(false);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2233,7 +2236,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(false);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2257,7 +2260,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(false);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2277,11 +2280,11 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxVgmstream->setHidden(true);
         ui->groupBoxVio2sf->setHidden(true);
         ui->groupBoxZxtune->setHidden(true);
-    } else if (selectedPlugin == PLUGIN_fmod_NAME) {
+    } else if (selectedPlugin == PLUGIN_fluidsynth_NAME) {
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(false);
+        ui->groupBoxFluidsynth->setHidden(false);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2305,7 +2308,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(false);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2329,7 +2332,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(false);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2353,7 +2356,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(false);
@@ -2377,7 +2380,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2401,7 +2404,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2425,7 +2428,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2449,7 +2452,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2473,7 +2476,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2497,7 +2500,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2521,7 +2524,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2545,7 +2548,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2569,7 +2572,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2593,7 +2596,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2617,7 +2620,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2641,7 +2644,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2665,7 +2668,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2689,7 +2692,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2713,7 +2716,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2737,7 +2740,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2761,7 +2764,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxAdplug->setHidden(true);
         ui->groupBoxAsap->setHidden(true);
         ui->groupBoxAtariAudio->setHidden(true);
-        ui->groupBoxFmod->setHidden(true);
+        ui->groupBoxFluidsynth->setHidden(true);
         ui->groupBoxFurnace->setHidden(true);
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
@@ -2903,7 +2906,7 @@ void settingsWindow::changeStyleSheetColor() {
     stylesheet.replace(mainWindow->colorButtonHoverOld, mainWindow->getColorButtonHover());
     ui->groupBoxAtariAudio->setStyleSheet(stylesheet);
 
-    stylesheet = ui->groupBoxFmod->styleSheet();
+    stylesheet = ui->groupBoxFluidsynth->styleSheet();
     stylesheet.replace(mainWindow->colorSelectionOld, mainWindow->getColorSelection());
     stylesheet.replace(mainWindow->colorBackgroundOld, mainWindow->getColorBackground());
     stylesheet.replace(mainWindow->colorMainOld, mainWindow->getColorMain());
@@ -2912,7 +2915,7 @@ void settingsWindow::changeStyleSheetColor() {
     stylesheet.replace(mainWindow->colorMainTextOld, mainWindow->getColorMainText());
     stylesheet.replace(mainWindow->colorButtonOld, mainWindow->getColorButton());
     stylesheet.replace(mainWindow->colorButtonHoverOld, mainWindow->getColorButtonHover());
-    ui->groupBoxFmod->setStyleSheet(stylesheet);
+    ui->groupBoxFluidsynth->setStyleSheet(stylesheet);
 
     stylesheet = ui->groupBoxFurnace->styleSheet();
     stylesheet.replace(mainWindow->colorSelectionOld, mainWindow->getColorSelection());
@@ -3252,7 +3255,7 @@ void settingsWindow::on_buttonVisualizer_clicked() const {
     ui->groupBoxAdplug->setHidden(true);
     ui->groupBoxAsap->setHidden(true);
     ui->groupBoxAtariAudio->setHidden(true);
-    ui->groupBoxFmod->setHidden(true);
+    ui->groupBoxFluidsynth->setHidden(true);
     ui->groupBoxFurnace->setHidden(true);
     ui->groupBoxGameMusicEmu->setHidden(true);
     ui->groupBoxHighlyExperimental->setHidden(true);
@@ -3282,7 +3285,7 @@ void settingsWindow::on_buttonGeneral_clicked() const {
     ui->groupBoxAdplug->setHidden(true);
     ui->groupBoxAsap->setHidden(true);
     ui->groupBoxAtariAudio->setHidden(true);
-    ui->groupBoxFmod->setHidden(true);
+    ui->groupBoxFluidsynth->setHidden(true);
     ui->groupBoxFurnace->setHidden(true);
     ui->groupBoxGameMusicEmu->setHidden(true);
     ui->groupBoxHighlyExperimental->setHidden(true);
@@ -3319,7 +3322,7 @@ void settingsWindow::on_buttonAppearance_clicked() const {
     ui->groupBoxAdplug->setHidden(true);
     ui->groupBoxAsap->setHidden(true);
     ui->groupBoxAtariAudio->setHidden(true);
-    ui->groupBoxFmod->setHidden(true);
+    ui->groupBoxFluidsynth->setHidden(true);
     ui->groupBoxFurnace->setHidden(true);
     ui->groupBoxGameMusicEmu->setHidden(true);
     ui->groupBoxHighlyExperimental->setHidden(true);
@@ -4156,8 +4159,8 @@ void settingsWindow::updateCheckBoxes() const {
         mainWindow->icons[ui->checkBoxAtariAudioContinuousPlayback->isChecked()
                               ? "checkbox-on"
                               : "checkbox-off"]);
-    ui->checkBoxFmodSeamlessLoop->setIcon(
-        mainWindow->icons[ui->checkBoxFmodSeamlessLoop->isChecked() ? "checkbox-on" : "checkbox-off"]);
+    ui->checkBoxFluidsynthContinuousPlayback->setIcon(
+        mainWindow->icons[ui->checkBoxFluidsynthContinuousPlayback->isChecked() ? "checkbox-on" : "checkbox-off"]);
     ui->checkBoxFurnaceContinuousPlayback->setIcon(
         mainWindow->icons[ui->checkBoxFurnaceContinuousPlayback->isChecked() ? "checkbox-on" : "checkbox-off"]);
     ui->checkBoxGameMusicEmuContinuousPlayback->setIcon(
@@ -4316,8 +4319,8 @@ void settingsWindow::on_checkBoxAtariAudioContinuousPlayback_toggled(const bool 
         mainWindow->icons[isChecked ? "checkbox-on" : "checkbox-off"]);
 }
 
-void settingsWindow::on_checkBoxFmodSeamlessLoop_toggled(const bool isChecked) const {
-    ui->checkBoxFmodSeamlessLoop->setIcon(mainWindow->icons[isChecked ? "checkbox-on" : "checkbox-off"]);
+void settingsWindow::on_checkBoxFluidsynthContinuousPlayback_toggled(const bool isChecked) const {
+    ui->checkBoxFluidsynthContinuousPlayback->setIcon(mainWindow->icons[isChecked ? "checkbox-on" : "checkbox-off"]);
 }
 
 void settingsWindow::on_checkBoxFurnaceContinuousPlayback_toggled(const bool isChecked) const {

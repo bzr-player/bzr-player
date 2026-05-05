@@ -229,7 +229,7 @@ private slots:
 
     void on_checkBoxAtariAudioContinuousPlayback_toggled(bool isChecked) const;
 
-    void on_checkBoxFmodSeamlessLoop_toggled(bool isChecked) const;
+    void on_checkBoxFluidsynthContinuousPlayback_toggled(bool isChecked) const;
 
     void on_checkBoxFurnaceContinuousPlayback_toggled(bool isChecked) const;
 
@@ -314,7 +314,7 @@ private:
 
     void loadSettingsAtariAudio() const;
 
-    void loadSettingsFmod() const;
+    void loadSettingsFluidsynth() const;
 
     void loadSettingsFurnace() const;
 
@@ -360,7 +360,7 @@ private:
 
     void saveSettingsAtariAudio() const;
 
-    void saveSettingsFmod() const;
+    void saveSettingsFluidsynth() const;
 
     void saveSettingsFurnace() const;
 
