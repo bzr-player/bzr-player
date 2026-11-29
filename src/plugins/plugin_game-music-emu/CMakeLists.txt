@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 
 set(NAME "game-music-emu")
-set(VERSION "0.6.5")
+set(VERSION "0.6.6")
 project(plugin_${NAME})
 set(PLUGIN_${NAME}_LIB "${PROJECT_NAME}.${LIB_EXT}" PARENT_SCOPE)
 set(PLUGIN_${NAME}_NAME "Game_Music_Emu" PARENT_SCOPE)
@@ -14,7 +14,7 @@ set(NAME_VERSIONED "${NAME}-${VERSION}")
 set(FILENAME "${NAME_VERSIONED}.tar.gz")
 set(FILENAME_URL "${VERSION}.tar.gz")
 set(URL "https://github.com/libgme/${NAME}/archive/refs/tags/${FILENAME_URL}")
-set(SHA_256_HASH "8531678502451c2cf04248cda45c8b4645e19fcfb63e6a7ec2549641c47bb392")
+set(SHA_256_HASH "26cc300d0259b694fa228502a51e5cda9c9897d6a82389fb93ce7a261511708d")
 download_patch_and_add(${NAME_VERSIONED} ${FILENAME} ${URL} ${SHA_256_HASH} false "" "")
 
 file(GLOB SOURCES
