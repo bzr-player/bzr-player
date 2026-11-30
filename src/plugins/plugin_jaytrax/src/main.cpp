@@ -155,6 +155,36 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
 
     plugin->info->numChannels = song->subsongs[plugin->info->currentSubsong]->nrofchans;
     plugin->info->numPatterns = song->nrofpats;
+    plugin->info->numInstruments = song->nrofinst;
+    plugin->info->numSamples = song->nrofinst;
+    plugin->info->instruments = new string[song->nrofinst];
+    plugin->info->samples = new string[song->nrofinst];
+
+    if (plugin->info->numInstruments > 0) {
+        plugin->info->instrumentsVolume = new unsigned char[song->nrofinst];
+        plugin->info->instrumentsWavelen = new unsigned int[song->nrofinst];
+        plugin->info->samplesSize = new unsigned int[song->nrofinst];
+
+        for (int j = 0; j < plugin->info->numInstruments; j++) {
+            string name = song->instruments[j]->instname;
+
+            if (name == "Empty") {
+                name = "";
+            }
+
+            plugin->info->instruments[j] = name;
+            plugin->info->instrumentsVolume[j] = static_cast<unsigned char>(song->instruments[j]->mastervol);
+            plugin->info->instrumentsWavelen[j] = static_cast<unsigned int>(song->instruments[j]->wavelength);
+
+            if (song->instruments[j]->hasSampData) {
+                plugin->info->samples[j] = song->instruments[j]->samplename;
+                plugin->info->samplesSize[j] = song->instruments[j]->samplelength;
+            } else {
+                plugin->info->samplesSize[j] = 0;
+            }
+        }
+    }
+
     plugin->info->numSubsongs = song->nrofsongs;
     plugin->info->plugin = PLUGIN_jaytrax;
     plugin->info->pluginName = PLUGIN_jaytrax_NAME;

@@ -166,13 +166,13 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
     plugin->info->modPatternRestart = plugin->tune->ht_Restart;
 
     if (numInstruments > 0) {
-        const unsigned char WAVELENGTH[6] =
+        const unsigned int WAVELENGTH[6] =
         {
             4, 8, 10, 20, 40, 80
         };
         plugin->info->instruments = new string[numInstruments];
         plugin->info->instrumentsVolume = new unsigned char[numInstruments];
-        plugin->info->instrumentsWavelen = new unsigned char[numInstruments];
+        plugin->info->instrumentsWavelen = new unsigned int[numInstruments];
 
         //        plugin->info->instrumentsFilterLowerLimit = new unsigned char[numInstruments];
         //        plugin->info->instrumentsFilterUpperLimit = new unsigned char[numInstruments];

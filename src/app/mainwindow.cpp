@@ -2122,6 +2122,10 @@ void MainWindow::updateSamplesAndInstruments() const {
         case PLUGIN_hivelytracker:
             updateInstrumentsHivelytracker(info);
             break;
+        case PLUGIN_jaytrax:
+            updateSamplesJaytrax(info);
+            updateInstrumentsJaytrax(info);
+            break;
         case PLUGIN_klystron:
             updateInstrumentsKlystron(info);
             break;
@@ -2250,6 +2254,62 @@ void MainWindow::updateInstrumentsHivelytracker(const Info *info) const {
         ui->instruments->setItem(j, 1, new QTableWidgetItem(info->instruments[j].c_str()));
         ui->instruments->setItem(j, 2, new QTableWidgetItem(QString::number(info->instrumentsVolume[j])));
         ui->instruments->setItem(j, 3, new QTableWidgetItem(QString::number(info->instrumentsWavelen[j])));
+    }
+}
+
+void MainWindow::updateInstrumentsJaytrax(const Info *info) const {
+    if (info->numInstruments <= 0) {
+        return;
+    }
+
+    QStringList columnLabelsInstruments;
+    columnLabelsInstruments << tr("#") << tr("Name") << tr("Volume") << tr("Wavelen");
+
+    ui->instruments->setColumnCount(static_cast<int>(columnLabelsInstruments.size()));
+    ui->instruments->setHorizontalHeaderLabels(columnLabelsInstruments);
+    ui->instruments->setColumnWidth(0, instrumentColumnNumberWidth);
+    ui->instruments->setColumnWidth(1, instrumentColumnNameWidth);
+    ui->instruments->setColumnWidth(2, instrumentColumnVolumeWidth);
+    ui->instruments->setColumnWidth(3, instrumentColumnWaveLengthWidth);
+    ui->instruments->horizontalHeaderItem(0)->setTextAlignment(Qt::AlignLeft);
+    ui->instruments->horizontalHeaderItem(1)->setTextAlignment(Qt::AlignLeft);
+    ui->instruments->horizontalHeaderItem(2)->setTextAlignment(Qt::AlignLeft);
+    ui->instruments->horizontalHeaderItem(3)->setTextAlignment(Qt::AlignLeft);
+    ui->instruments->setRowCount(info->numInstruments);
+
+    for (int j = 0; j < info->numInstruments; j++) {
+        ui->instruments->setItem(j, 0, new QTableWidgetItem(QString::number(j + 1)));
+        ui->instruments->setItem(j, 1, new QTableWidgetItem(info->instruments[j].c_str()));
+        ui->instruments->setItem(j, 2, new QTableWidgetItem(QString::number(info->instrumentsVolume[j])));
+        ui->instruments->setItem(j, 3, new QTableWidgetItem(QString::number(info->instrumentsWavelen[j])));
+    }
+}
+
+void MainWindow::updateSamplesJaytrax(const Info *info) const {
+    if (info->numSamples <= 0) {
+        return;
+    }
+
+    QStringList columnLabelsSamples;
+    columnLabelsSamples << tr("#") << tr("Name") << tr("Size");
+
+    ui->samples->setColumnCount(static_cast<int>(columnLabelsSamples.size()));
+    ui->samples->setHorizontalHeaderLabels(columnLabelsSamples);
+    ui->samples->setColumnWidth(0, sampleColumnNumberWidth);
+    ui->samples->setColumnWidth(1, sampleColumnNameWidth);
+    ui->samples->setColumnWidth(2, sampleColumnSizeWidth);
+    ui->samples->horizontalHeaderItem(0)->setTextAlignment(Qt::AlignLeft);
+    ui->samples->horizontalHeaderItem(1)->setTextAlignment(Qt::AlignLeft);
+    ui->samples->horizontalHeaderItem(2)->setTextAlignment(Qt::AlignLeft);
+    ui->samples->setRowCount(info->numSamples);
+
+    for (int j = 0; j < info->numSamples; j++) {
+        ui->samples->setItem(j, 0, new QTableWidgetItem(QString::number(j + 1)));
+
+        if (!info->samples[j].empty() || info->samplesSize[j] > 0) {
+            ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
+            ui->samples->setItem(j, 2, new QTableWidgetItem(QString::number(info->samplesSize[j])));
+        }
     }
 }
 
