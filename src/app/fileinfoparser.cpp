@@ -197,7 +197,7 @@ void FileInfoParser::updateFileInfo(QTableWidget *tableInfo, const PlaylistItem 
             addInfo(tableInfo, &row, "Tracker", fromUtf8OrLatin1(info->fileFormatSpecific));
             addInfo(tableInfo, &row, "Container Format", fromUtf8OrLatin1(info->containerFileformats));
             addInfo(tableInfo, &row, "Channels", QString::number(info->numChannels));
-            addInfo(tableInfo, &row, "Patters", QString::number(info->numPatterns));
+            addInfo(tableInfo, &row, "Patterns", QString::number(info->numPatterns));
             addInfo(tableInfo, &row, "Orders", QString::number(info->numOrders));
             addMultilineInfo(tableInfo, &row, "Comments", info->comments);
             break;
@@ -243,7 +243,7 @@ void FileInfoParser::updateFileInfo(QTableWidget *tableInfo, const PlaylistItem 
         case PLUGIN_libxmp:
             addInfo(tableInfo, &row, "Title", fromUtf8OrLatin1(info->title));
             addInfo(tableInfo, &row, "Channels", QString::number(info->numChannels));
-            addInfo(tableInfo, &row, "Patters", QString::number(info->numPatterns));
+            addInfo(tableInfo, &row, "Patterns", QString::number(info->numPatterns));
             addInfo(tableInfo, &row, "Orders", QString::number(info->numOrders));
             addMultilineInfo(tableInfo, &row, "Comments", info->comments);
             break;
