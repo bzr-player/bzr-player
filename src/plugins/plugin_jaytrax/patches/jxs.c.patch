@@ -1,0 +1,11 @@
+--- lib_oldjaytrax/jxs.c	2021-12-25 12:17:49.000000000 +0100
++++ lib_oldjaytrax/jxs.c	2026-12-01 20:07:48.046000000 +0100
+@@ -155,7 +155,7 @@
+             dest[i].fx[j].oscflg        = t.fx[j].oscflg;
+             dest[i].fx[j].reseteffect   = t.fx[j].reseteffect;
+         }
+-        memcpy(&dest[i].samplename, &t.samplename, 192);
++        memcpy(&dest[i].samplename, &t.samplename, SE_SAMPLE_NAMELEN);
+         //exFnameFromPath(&dest[i].samplename, &t.samplename, SE_NAMELEN);
+         dest[i].sharing       = t.sharing;
+         dest[i].loopflg       = t.loopflg;

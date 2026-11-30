@@ -1,6 +1,23 @@
 --- lib_oldjaytrax/jaytrax.h	2021-12-25 12:17:49.000000000 +0100
-+++ lib_oldjaytrax/jaytrax.h	2026-11-27 15:10:36.033000000 +0100
-@@ -255,7 +255,7 @@
++++ lib_oldjaytrax/jaytrax.h	2026-12-01 20:07:48.034000000 +0100
+@@ -38,6 +38,7 @@
+ #define SE_ARPS_SONG (16)
+ #define SE_STEPS_ARP (16)
+ #define SE_NAMELEN (32)
++#define SE_SAMPLE_NAMELEN (192)
+ 
+ #define SE_NROFCHANS (16)           // number of chans replayer can take
+ #define SE_NROFFINETUNESTEPS (16)   // number of finetune scales
+@@ -115,7 +116,7 @@
+     int16_t   panspd;
+     int16_t   panlooppoint;
+     JT1Effect fx[SE_EFF_INST];
+-    char      samplename[SE_NAMELEN];
++    char      samplename[SE_SAMPLE_NAMELEN];
+     //ugly. Move samples into their own spot
+     int16_t   sharing;    // sample sharing! sharing contains instr nr of shared sanpledata (0=no sharing)
+     int16_t   loopflg;    //does the sample loop or play one/shot? (0=1shot)
+@@ -255,7 +256,7 @@
  void       jaytrax_setInterpolation(JT1Player* SELF, uint8_t id);
  JT1Player* jaytrax_init(void);
  void       jaytrax_free(JT1Player* SELF);

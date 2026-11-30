@@ -1,0 +1,11 @@
+--- lib_oldjaytrax/jxs.h	2021-12-25 12:17:49.000000000 +0100
++++ lib_oldjaytrax/jxs.h	2026-12-01 20:08:44.256000000 +0100
+@@ -124,7 +124,7 @@
+     int16_t         PAD04;
+     int16_t         PAD05;
+     f_JT1Effect     fx[J3457_EFF_INST];
+-    char            samplename[192]; // path naar de gebruikte sample (was _MAX_PATH lang... is nu getruncate naar 192)(in de toekomst nog kleiner?)
++    char            samplename[SE_SAMPLE_NAMELEN]; // path naar de gebruikte sample (was _MAX_PATH lang... is nu getruncate naar 192)(in de toekomst nog kleiner?)
+     int32_t         PAD06;
+     int32_t         PAD07;
+     int32_t         PAD08;

@@ -292,7 +292,7 @@ public:
     unsigned char *instrumentsFilterLowerLimit;
     unsigned char *instrumentsFilterUpperLimit;
     unsigned char *instrumentsFilterSpeed;
-    unsigned char *instrumentsWavelen;
+    unsigned int *instrumentsWavelen;
     char *instrumentsQuantize;
     unsigned char *instrumentsVolume1;
     unsigned char *instrumentsVolume2;

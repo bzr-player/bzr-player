@@ -631,6 +631,10 @@ private:
 
     void updateInstrumentsHivelytracker(const Info *info) const;
 
+    void updateSamplesJaytrax(const Info *info) const;
+
+    void updateInstrumentsJaytrax(const Info *info) const;
+
     void updateInstrumentsKlystron(const Info *info) const;
 
     void updateSamplesLibopenmpt(const Info *info) const;
