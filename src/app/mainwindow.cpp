@@ -2216,9 +2216,12 @@ void MainWindow::updateSamplesFlod(const Info *info) const {
 
     for (int j = 0; j < info->numSamples; j++) {
         ui->samples->setItem(j, 0, new QTableWidgetItem(QString::number(j + 1)));
-        ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
-        ui->samples->setItem(j, 2, new QTableWidgetItem(QString::number(info->samplesSize[j])));
-        ui->samples->setItem(j, 3, new QTableWidgetItem(QString::number(info->samplesVolume[j])));
+
+        if (!info->samples[j].empty() || info->samplesSize[j] > 0) {
+            ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
+            ui->samples->setItem(j, 2, new QTableWidgetItem(QString::number(info->samplesSize[j])));
+            ui->samples->setItem(j, 3, new QTableWidgetItem(QString::number(info->samplesVolume[j])));
+        }
     }
 }
 
@@ -2328,9 +2331,9 @@ void MainWindow::updateSamplesLibopenmpt(const Info *info) const {
 
     for (int j = 0; j < info->numSamples; j++) {
         ui->samples->setItem(j, 0, new QTableWidgetItem(QString::number(j + 1)));
-        ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
 
-        if (info->samplesSize[j] > 0) {
+        if (!info->samples[j].empty() || info->samplesSize[j] > 0) {
+            ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
             ui->samples->setItem(j, 2, new QTableWidgetItem(QString::number(info->samplesSize[j])));
             ui->samples->setItem(j, 3, new QTableWidgetItem(QString::number(info->samplesLoopStart[j])));
             ui->samples->setItem(j, 4, new QTableWidgetItem(QString::number(info->samplesLoopEnd[j])));
@@ -2371,13 +2374,16 @@ void MainWindow::updateSamplesLibpac(const Info *info) const {
 
     for (int j = 0; j < info->numSamples; j++) {
         ui->samples->setItem(j, 0, new QTableWidgetItem(QString::number(j + 1)));
-        ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
-        ui->samples->setItem(j, 7, new QTableWidgetItem(info->samples16Bit[j] ? "16-bit" : "8-bit"));
-        ui->samples->setItem(j, 2, new QTableWidgetItem(QString::number(info->samplesSize[j])));
-        ui->samples->setItem(j, 3, new QTableWidgetItem(QString::number(info->samplesLoopStart[j])));
-        ui->samples->setItem(j, 4, new QTableWidgetItem(QString::number(info->samplesLoopEnd[j])));
-        ui->samples->setItem(j, 5, new QTableWidgetItem(QString::number(info->samplesVolume[j])));
-        ui->samples->setItem(j, 6, new QTableWidgetItem(QString::number(info->samplesFineTune[j])));
+
+        if (!info->samples[j].empty() || info->samplesSize[j] > 0) {
+            ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
+            ui->samples->setItem(j, 7, new QTableWidgetItem(info->samples16Bit[j] ? "16-bit" : "8-bit"));
+            ui->samples->setItem(j, 2, new QTableWidgetItem(QString::number(info->samplesSize[j])));
+            ui->samples->setItem(j, 3, new QTableWidgetItem(QString::number(info->samplesLoopStart[j])));
+            ui->samples->setItem(j, 4, new QTableWidgetItem(QString::number(info->samplesLoopEnd[j])));
+            ui->samples->setItem(j, 5, new QTableWidgetItem(QString::number(info->samplesVolume[j])));
+            ui->samples->setItem(j, 6, new QTableWidgetItem(QString::number(info->samplesFineTune[j])));
+        }
     }
 }
 
@@ -2441,9 +2447,9 @@ void MainWindow::updateSamplesLibxmp(const Info *info) const {
 
     for (int j = 0; j < info->numSamples; j++) {
         ui->samples->setItem(j, 0, new QTableWidgetItem(QString::number(j + 1)));
-        ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
 
-        if (info->samplesSize[j] > 0) {
+        if (!info->samples[j].empty() || info->samplesSize[j] > 0) {
+            ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
             ui->samples->setItem(j, 2, new QTableWidgetItem(QString::number(info->samplesSize[j])));
             ui->samples->setItem(j, 3, new QTableWidgetItem(QString::number(info->samplesLoopStart[j])));
             ui->samples->setItem(j, 4, new QTableWidgetItem(QString::number(info->samplesLoopEnd[j])));
@@ -2521,9 +2527,9 @@ void MainWindow::updateSamplesUade(const Info *info) const {
 
     for (int j = 0; j < info->numSamples; j++) {
         ui->samples->setItem(j, 0, new QTableWidgetItem(QString::number(j + 1)));
-        ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
 
-        if (info->samplesSize[j] > 0) {
+        if (!info->samples[j].empty() || info->samplesSize[j] > 0) {
+            ui->samples->setItem(j, 1, new QTableWidgetItem(info->samples[j].c_str()));
             ui->samples->setItem(j, 2, new QTableWidgetItem(QString::number(info->samplesSize[j])));
             ui->samples->setItem(j, 3, new QTableWidgetItem(QString::number(info->samplesVolume[j])));
         }
