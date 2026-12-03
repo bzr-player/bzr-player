@@ -1,4 +1,5 @@
-#include <QPlainTextEdit>
+#include <QHeaderView>
+#include <QLabel>
 #include "fileinfoparser.h"
 #include "plugins.h"
 #include "soundmanager.h"
@@ -424,12 +425,34 @@ void FileInfoParser::addMultilineInfo(QTableWidget *tableInfo, int *row, const Q
     }
 
     const QString text = fromUtf8OrLatin1(infoValue);
-    auto *plainText = new QPlainTextEdit(text);
-    plainText->setReadOnly(true);
-    plainText->setEnabled(true);
-    tableInfo->setRowHeight(*row, 100);
-    tableInfo->setCellWidget(*row, 1, plainText);
-    addInfo(tableInfo, row, infoName, text);
+
+    if (!text.contains('\n')) {
+        addInfo(tableInfo, row, infoName, text);
+        return;
+    }
+
+    const int textWidth = tableInfo->columnWidth(1) - multilineInfoValueCellInset;
+
+    auto *label = new QLabel(text);
+    label->setFixedWidth(textWidth);
+    label->setWordWrap(true);
+    label->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    label->setAlignment(Qt::AlignVCenter | Qt::AlignLeft);
+    label->setContentsMargins(multilineInfoValueLabelPadLeft, multilineInfoValueLabelPadTop,
+                              multilineInfoValueLabelPadRight, multilineInfoValueLabelPadBottom);
+
+    tableInfo->setItem(*row, 0, new QTableWidgetItem(infoName));
+    tableInfo->setItem(*row, 1, new QTableWidgetItem());
+    tableInfo->setCellWidget(*row, 1, label);
+
+    const auto labelHeight = label->sizeHint().height();
+    const auto defaultInfoRowsHeight = tableInfo->verticalHeader()->defaultSectionSize();
+
+    // adapt to the default info rows height only if is greater than the label height
+    const auto rowHeight = defaultInfoRowsHeight > labelHeight ? defaultInfoRowsHeight : labelHeight;
+
+    tableInfo->setRowHeight(*row, rowHeight);
+    (*row)++;
 }
 
 void FileInfoParser::showFmodSupportedTagsIfAny(QTableWidget *tableInfo, const PlaylistItem *playlistItem, int *row) {
