@@ -705,6 +705,8 @@ private:
 
     void updateLogDisplay() const;
 
+    void updateMultilineInfoValueLabelWidthAndFitRowHeight(int newColumnWidth) const;
+
     int currentSubsong;
     PlayMode playMode;
     bool buttonNextClicked;

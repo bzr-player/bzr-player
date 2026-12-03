@@ -41,6 +41,14 @@ constexpr auto utf8Ignore = "UTF-8//IGNORE";
 constexpr auto cp932 = "CP932";
 constexpr auto windows1252 = "WINDOWS-1252";
 
+static constexpr int multilineInfoValueGridLine = 1;
+static constexpr int multilineInfoValueCellPadding = 3;
+static constexpr int multilineInfoValueCellInset = 2 * (multilineInfoValueGridLine + multilineInfoValueCellPadding);
+static constexpr int multilineInfoValueLabelPadTop = 0;
+static constexpr int multilineInfoValueLabelPadBottom = 4;
+static constexpr int multilineInfoValueLabelPadLeft = 4;
+static constexpr int multilineInfoValueLabelPadRight = 4;
+
 typedef struct {
     QString year;
     QString filename;

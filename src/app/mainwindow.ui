@@ -152,6 +152,16 @@ color:#ffffff/*main text*/;
 border:none;
 }
 
+QTableWidget QLabel{
+border-color:#ff2828;
+selection-background-color: #282828/*background*/;
+selection-color: #ffffff;
+font-family:Roboto Mono;
+background-color:#282828/*background*/;
+color:#ffffff/*main text*/;
+border:none;
+}
+
 QHeaderView::section 
 {
     background-color: #282828/*background*/;
