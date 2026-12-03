@@ -411,23 +411,25 @@ void FileInfoParser::updateFileInfo(QTableWidget *tableInfo, const PlaylistItem 
     tableInfo->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
 }
 
-void FileInfoParser::addInfo(QTableWidget *tableInfo, int *row, const QString &label, const QString &value) {
-    tableInfo->setItem(*row, 0, new QTableWidgetItem(label));
-    tableInfo->setItem((*row)++, 1, new QTableWidgetItem(value));
+void FileInfoParser::addInfo(QTableWidget *tableInfo, int *row, const QString &infoName, const QString &infoValue) {
+    tableInfo->setItem(*row, 0, new QTableWidgetItem(infoName));
+    tableInfo->setItem((*row)++, 1, new QTableWidgetItem(infoValue));
 }
 
-void FileInfoParser::addMultilineInfo(QTableWidget *tableInfo, int *row, const QString &label, const string &value) {
-    if (value.empty()) {
-        addInfo(tableInfo, row, label, "");
-    } else {
-        const QString text = fromUtf8OrLatin1(value);
-        auto *plainText = new QPlainTextEdit(text);
-        plainText->setReadOnly(true);
-        plainText->setEnabled(true);
-        tableInfo->setRowHeight(*row, 100);
-        tableInfo->setCellWidget(*row, 1, plainText);
-        addInfo(tableInfo, row, label, text);
+void FileInfoParser::addMultilineInfo(QTableWidget *tableInfo, int *row, const QString &infoName,
+                                      const string &infoValue) {
+    if (infoValue.empty()) {
+        addInfo(tableInfo, row, infoName, "");
+        return;
     }
+
+    const QString text = fromUtf8OrLatin1(infoValue);
+    auto *plainText = new QPlainTextEdit(text);
+    plainText->setReadOnly(true);
+    plainText->setEnabled(true);
+    tableInfo->setRowHeight(*row, 100);
+    tableInfo->setCellWidget(*row, 1, plainText);
+    addInfo(tableInfo, row, infoName, text);
 }
 
 void FileInfoParser::showFmodSupportedTagsIfAny(QTableWidget *tableInfo, const PlaylistItem *playlistItem, int *row) {
