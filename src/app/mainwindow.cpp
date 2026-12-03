@@ -349,14 +349,23 @@ MainWindow::MainWindow(int argc, char *argv[], QWidget *parent) : QMainWindow(pa
 
     connect(ui->tableInfo->horizontalHeader(), &QHeaderView::sectionResized,
             [this](const int logicalIndex, const int, const int newSize) {
-                if (ui->tableInfo->horizontalHeaderItem(logicalIndex) != nullptr) {
-                    if (const QString columnText = ui->tableInfo->horizontalHeaderItem(logicalIndex)->text();
-                        columnText == "Name") {
-                        infoNameWidth = newSize;
-                    } else if (columnText == "Value") {
-                        infoValueWidth = newSize;
-                    }
+                if (ui->tableInfo->horizontalHeaderItem(logicalIndex) == nullptr)
+                    return;
+
+                const QString columnText = ui->tableInfo->horizontalHeaderItem(logicalIndex)->text();
+
+                if (columnText == "Name") {
+                    infoNameWidth = newSize;
+                    return;
                 }
+
+                if (columnText != "Value") {
+                    return;
+                }
+
+                infoValueWidth = newSize;
+
+                updateMultilineInfoValueLabelWidthAndFitRowHeight(newSize);
             });
 
     logDebugQ("Settings, reverbpreset: " + reverbPreset, getClassName());
@@ -4286,7 +4295,26 @@ void MainWindow::setPlaylistsRowHeight(const int newRowHeight) {
 
 void MainWindow::setInfoRowHeight(const int newRowHeight) {
     infoRowHeight = newRowHeight;
-    ui->tableInfo->verticalHeader()->setDefaultSectionSize(infoRowHeight);
+
+    for (int rowNumber = 0; rowNumber < ui->tableInfo->rowCount(); ++rowNumber) {
+        // only multiline info rows have non-null column 1 (as QLabel*)
+        const auto *multilineInfoRowValueLabel = qobject_cast<QLabel *>(ui->tableInfo->cellWidget(rowNumber, 1));
+
+        // directly set the new row height only to non-multiline info rows
+        if (!multilineInfoRowValueLabel) {
+            ui->tableInfo->setRowHeight(rowNumber, newRowHeight);
+            continue;
+        }
+
+        /* for multiline info rows instead
+         * set the new row height only if is greater than the current label height
+         * to prevent cutting the corresponding "Value" column label text
+         */
+        if (const auto labelHeight = multilineInfoRowValueLabel->sizeHint().height();
+            newRowHeight > labelHeight) {
+            ui->tableInfo->setRowHeight(rowNumber, newRowHeight);
+        }
+    }
 }
 
 void MainWindow::setSamplesRowHeight(const int newRowHeight) {
@@ -5547,5 +5575,27 @@ void MainWindow::updateLogDisplay() const {
     for (const auto msgs = fetchLogMessages();
          const auto &msg: msgs) {
         ui->plainTextEditLogMessages->appendPlainText(QString::fromStdString(msg));
+    }
+}
+
+void MainWindow::updateMultilineInfoValueLabelWidthAndFitRowHeight(const int newColumnWidth) const {
+    // quick and dirty way to fetch all multiline info value cells seeking for QLabels (which are used only there atm)
+    for (int rowNumber = 0; rowNumber < ui->tableInfo->rowCount(); ++rowNumber) {
+        auto *label = qobject_cast<QLabel *>(ui->tableInfo->cellWidget(rowNumber, 1));
+
+        if (!label) {
+            continue;
+        }
+
+        const int labelW = newColumnWidth - multilineInfoValueCellInset;
+        label->setFixedWidth(labelW);
+
+        const int textW = labelW - multilineInfoValueLabelPadLeft - multilineInfoValueLabelPadRight;
+        const QFontMetrics fm(label->font());
+        const int textH = fm.boundingRect(QRect(0, 0, textW, QWIDGETSIZE_MAX),
+                                          Qt::TextWordWrap, label->text()).height();
+        const int rowH = textH + multilineInfoValueLabelPadTop + multilineInfoValueLabelPadBottom;
+
+        ui->tableInfo->setRowHeight(rowNumber, rowH);
     }
 }
