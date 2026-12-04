@@ -7,7 +7,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     container:
-      image: fedora:latest
+      image: fedora:44
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -125,13 +125,15 @@ jobs:
 
           rpmlint ~/rpmbuild/SPECS/bzr-player.spec
           rpmbuild -bb ~/rpmbuild/SPECS/bzr-player.spec
-          dnf install -y ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64.rpm
+          mv ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64.rpm \
+             ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64-fedora-44.rpm
+          dnf install -y ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64-fedora-44.rpm
           mkdir ~/artifacts
-          mv ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64.rpm ~/artifacts
+          mv ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64-fedora-44.rpm ~/artifacts
 
       - name: Upload
         uses: actions/upload-artifact@v7
         with:
-          name: artifacts-rpm
+          name: artifacts-fedora-44
           path: |
-            ~/artifacts/bzr-player-${{env.BZR2_VERSION}}-1.x86_64.rpm
+            ~/artifacts/bzr-player-${{env.BZR2_VERSION}}-1.x86_64-fedora-44.rpm
