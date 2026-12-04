@@ -163,6 +163,7 @@ QHeaderView::section
 }
 QTableView::item {
 border-bottom: 1px solid #404040/*medium*/;
+padding-top:1px;
 border-right:1px solid #404040/*medium*/;
 padding-right:6px;
 padding-left:6px;
@@ -384,7 +385,7 @@ QHeaderView::section
 }
 QTableView::item {
 	border-bottom: 1px solid #404040/*medium*/;
-
+    padding-top:1px;
 }
 
 QTableView::item:selected {
@@ -2298,7 +2299,7 @@ QHeaderView::section
 }
 QTableView::item {
 border-bottom: 1px solid #404040/*medium*/;
-
+padding-top:1px;
 }
 QTableView::item:selected {
 background-color: #282828/*background*/;
@@ -2719,7 +2720,7 @@ QHeaderView::section
 }
 QTableView::item {
 border-bottom: 1px solid #404040/*medium*/;
-
+padding-top:1px;
 }
 QTableView::item:selected {
 background-color: #282828/*background*/;
