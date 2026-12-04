@@ -60,7 +60,7 @@ In addition to these **FMOD** itself is used to provide support for both MIDI an
 
 ### Supported formats
 
-[Here](samples) you can find an (incomplete) list of supported file formats (grouped by plugin) along with samples 
+[Here](samples) you can find an (incomplete) list of supported file formats (grouped by plugin) along with samples
 
 ----
 
@@ -78,9 +78,9 @@ In addition to these **FMOD** itself is used to provide support for both MIDI an
 
 **[MSYS2](https://www.msys2.org)** with following packages is required:
 
-`base-devel` `mingw-w64-ucrt-x86_64-cmake` `mingw-w64-ucrt-x86_64-qt6-base` `mingw-w64-ucrt-x86_64-qt6-svg`
-`mingw-w64-ucrt-x86_64-qt-advanced-docking-system` `mingw-w64-ucrt-x86_64-SDL2` `mingw-w64-ucrt-x86_64-toolchain`
-`openssl-devel`
+`base-devel` `bison` `flex` `mingw-w64-ucrt-x86_64-cmake` `mingw-w64-ucrt-x86_64-qt6-base`
+`mingw-w64-ucrt-x86_64-qt6-svg` `mingw-w64-ucrt-x86_64-qt-advanced-docking-system` `mingw-w64-ucrt-x86_64-sdl2-compat`
+`mingw-w64-ucrt-x86_64-toolchain` `openssl-devel`
 
 From the MSYS2 **ucrt64.exe** command prompt go to the project sources dir (keep in mind Unix-style paths are
 required), then start the configuration stage executing:\

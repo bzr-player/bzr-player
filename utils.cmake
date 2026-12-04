@@ -191,10 +191,10 @@ function(download_patch_and_make target_name target_filename target_url sha_256_
         endif ()
     endif ()
 
+    set(make_command make)
+
     if (WIN32)
-        set(make_command mingw32-make AR=ar)
-    else ()
-        set(make_command make)
+        set(make_command ${make_command} AR=ar)
     endif ()
 
     ProcessorCount(N)
@@ -207,11 +207,7 @@ function(download_patch_and_make target_name target_filename target_url sha_256_
     set(make_command ${make_command} -j${N} ${make_args})
 
     if (allow_install)
-        if (WIN32)
-            set(install_command mingw32-make install)
-        else ()
-            set(install_command make install)
-        endif ()
+        set(install_command make install)
     endif ()
 
     foreach (build_byproduct ${build_byproducts})

@@ -98,7 +98,7 @@ if (WIN32)
             ${CMAKE_PREFIX_PATH}/bin/libbrotlidec.dll
             ${CMAKE_PREFIX_PATH}/bin/libb2-1.dll
             ${CMAKE_PREFIX_PATH}/bin/libbz2-1.dll
-            ${CMAKE_PREFIX_PATH}/bin/libcrypto-3-x64.dll
+            ${CMAKE_PREFIX_PATH}/bin/libcrypto-4-x64.dll
             ${CMAKE_PREFIX_PATH}/bin/libdouble-conversion.dll
             ${CMAKE_PREFIX_PATH}/bin/libfreetype-6.dll
             ${CMAKE_PREFIX_PATH}/bin/libgcc_s_seh-1.dll
@@ -111,9 +111,10 @@ if (WIN32)
             ${CMAKE_PREFIX_PATH}/bin/libpcre2-8-0.dll
             ${CMAKE_PREFIX_PATH}/bin/libpcre2-16-0.dll
             ${CMAKE_PREFIX_PATH}/bin/libpng16-16.dll
-            ${CMAKE_PREFIX_PATH}/bin/libssl-3-x64.dll
+            ${CMAKE_PREFIX_PATH}/bin/libssl-4-x64.dll
             ${CMAKE_PREFIX_PATH}/bin/libstdc++-6.dll
             ${CMAKE_PREFIX_PATH}/bin/libwinpthread-1.dll
+            ${CMAKE_PREFIX_PATH}/bin/libz-1.dll
             ${CMAKE_PREFIX_PATH}/bin/libzstd.dll
             ${CMAKE_PREFIX_PATH}/bin/zlib1.dll)
 
