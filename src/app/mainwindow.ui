@@ -163,6 +163,7 @@ QHeaderView::section
 }
 QTableView::item {
 border-bottom: 1px solid #404040/*medium*/;
+padding-top:1px;
 border-right:1px solid #404040/*medium*/;
 padding-right:6px;
 padding-left:6px;
