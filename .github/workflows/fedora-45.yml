@@ -1,0 +1,139 @@
+name: Rpm
+
+on:
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    container:
+      image: fedora:45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup environment
+        run: |
+          echo "BZR2_VERSION=$(grep -oP '^project\(\"BZR Player\" VERSION "\K[^"]+' CMakeLists.txt)" >> "$GITHUB_ENV"
+          dnf update -y
+          dnf install -y @c-development @development-tools cmake dos2unix google-noto-cjk-fonts ninja-build \
+                         Qt-Advanced-Docking-System-devel qt6-qtbase-devel qt6-qtsvg-devel rpm-build rpmlint \
+                         sdl2-compat-devel vulkan-headers which
+
+      - name: Build
+        run: |
+          mkdir -p ~/rpmbuild/{SOURCES,SPECS}
+
+          cat >~/rpmbuild/SPECS/bzr-player.spec <<'EOF'
+          %global debug_package %{nil}
+          %global source_date_epoch_from_changelog %{nil}
+
+          Name:           bzr-player
+          Version:        ${{env.BZR2_VERSION}}
+          Release:        1
+          Summary:        Advanced audio player supporting a wide array of exotic file formats
+          Group:          Applications/Multimedia
+          License:        GPL-3.0-only
+          URL:            https://github.com/bzr-player/bzr-player
+          Source:         %{expand:%%(pwd)}
+          BuildRequires:  cmake
+          BuildRequires:  desktop-file-utils
+          BuildRequires:  dos2unix
+          BuildRequires:  Qt-Advanced-Docking-System-devel
+          BuildRequires:  ninja-build
+          BuildRequires:  patchutils
+          BuildRequires:  qt6-qtbase-devel
+          BuildRequires:  qt6-qtsvg-devel
+          BuildRequires:  sdl2-compat-devel
+          BuildRequires:  vulkan-headers
+          Requires:       google-noto-cjk-fonts
+          Requires:       Qt-Advanced-Docking-System
+          Requires:       qt6-qtbase
+          Requires:       qt6-qtsvg
+
+          %description
+          Advanced audio player supporting a wide array of exotic file formats
+
+          %prep
+          find %{_builddir} -mindepth 1 ! -name "rpmbuild.env" -delete
+          cp -af %{SOURCEURL0}/. %{_builddir}
+
+          %build
+          %cmake -DCMAKE_INSTALL_PREFIX=%{_prefix} \
+                 -DCMAKE_BUILD_TYPE=Release \
+                 -DOFFLINE_MODE=1 \
+                 -G Ninja
+          %cmake_build
+
+          %install
+          %cmake_install
+
+          mkdir -p %{buildroot}%{_defaultlicensedir}/%{name}
+          mv %{buildroot}%{_datadir}/%{name}/LICENSE %{buildroot}%{_defaultlicensedir}/%{name}
+
+          for size in 16 32 48 64 128 256 512; do
+            install -Dm644 %{buildroot}%{_datadir}/%{name}/resources/icon.png \
+              %{buildroot}%{_datadir}/icons/hicolor/${size}x${size}/apps/%{name}.png
+          done
+
+          install -Dm644 %{_builddir}/src/inst/x-bzr-player.xml %{buildroot}%{_datadir}/mime/packages/x-bzr-player.xml
+
+          mapfile -t mime_types_supported <"%{_builddir}/src/inst/supported_mime_types"
+
+          for mime_type in "${mime_types_supported[@]}"; do
+            desktop_entry_mime_types="$desktop_entry_mime_types$mime_type;"
+          done
+
+          bzr2_desktop_content=$(
+            cat <<EOF2
+          [Desktop Entry]
+          Type=Application
+          Name=BZR Player 2
+          GenericName=Audio Player
+          Comment=Advanced audio player supporting a wide array of exotic file formats
+          Exec=%{_prefix}/bin/bzr-player %U
+          Icon=bzr-player
+          Terminal=false
+          StartupNotify=false
+          Categories=AudioVideo;Audio;Music;Player;Qt;
+          MimeType=$desktop_entry_mime_types
+          EOF2
+
+          )
+
+          mkdir -p %{buildroot}%{_datadir}/applications
+          echo "$bzr2_desktop_content" > %{buildroot}%{_datadir}/applications/%{name}.desktop
+
+          %check
+          desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
+
+          %files
+          %{_bindir}/%{name}
+          %{_libdir}/%{name}
+          %{_datadir}/%{name}
+          %license %{_defaultlicensedir}/%{name}/LICENSE
+          %{_datadir}/icons/hicolor/16x16/apps/%{name}.png
+          %{_datadir}/icons/hicolor/32x32/apps/%{name}.png
+          %{_datadir}/icons/hicolor/48x48/apps/%{name}.png
+          %{_datadir}/icons/hicolor/64x64/apps/%{name}.png
+          %{_datadir}/icons/hicolor/128x128/apps/%{name}.png
+          %{_datadir}/icons/hicolor/256x256/apps/%{name}.png
+          %{_datadir}/icons/hicolor/512x512/apps/%{name}.png
+          %{_datadir}/applications/%{name}.desktop
+          %{_datadir}/mime/packages/x-bzr-player.xml
+          EOF
+
+          rpmlint ~/rpmbuild/SPECS/bzr-player.spec
+          rpmbuild -bb ~/rpmbuild/SPECS/bzr-player.spec
+          mv ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64.rpm \
+             ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64-fedora-45.rpm
+          dnf install -y ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64-fedora-45.rpm
+          mkdir ~/artifacts
+          mv ~/rpmbuild/RPMS/x86_64/bzr-player-${{env.BZR2_VERSION}}-1.x86_64-fedora-45.rpm ~/artifacts
+
+      - name: Upload
+        uses: actions/upload-artifact@v7
+        with:
+          name: artifacts-fedora-45
+          path: |
+            ~/artifacts/bzr-player-${{env.BZR2_VERSION}}-1.x86_64-fedora-45.rpm
