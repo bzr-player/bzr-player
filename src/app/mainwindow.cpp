@@ -854,14 +854,36 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event) {
         }
 
         if (obj->parent() != nullptr && obj->parent()->objectName() == "Playlist") {
+            const auto view = tableWidgetPlaylists[selectedPlaylist];
+            const auto currentIndex = view->currentIndex();
+            const auto model = view->model();
+
             if (key == Qt::Key_Enter || key == Qt::Key_Return) {
-                if (const auto currentIndex = tableWidgetPlaylists[selectedPlaylist]->currentIndex();
-                    currentIndex.row() >= 0) {
+                if (currentIndex.row() >= 0) {
                     on_playlist_itemDoubleClicked(currentIndex);
                 }
             } else if (key == Qt::Key_Delete) {
                 logDebug("Deleting playlists items", getClassName());
                 deleteFilesInPlaylist();
+
+                /* following is a custom and unfaithful implementation of home/end/shift+home/shift+end behaviors
+                 * however it wouldn't be needed if QTreeView were used in place of QTableView
+                 */
+            } else if (key == Qt::Key_Home || key == Qt::Key_End) {
+                const auto rowTarget = key == Qt::Key_Home ? 0 : model->rowCount() - 1;
+
+                if (static_cast<QKeyEvent *>(event)->modifiers().testFlag(Qt::ShiftModifier)) {
+                    const int rowFrom = min(currentIndex.row(), rowTarget);
+                    const int rowTo = max(currentIndex.row(), rowTarget);
+
+                    for (int row = rowFrom; row <= rowTo; ++row) {
+                        view->selectionModel()->select(model->index(row, currentIndex.column()),
+                                                       QItemSelectionModel::Select | QItemSelectionModel::Rows);
+                    }
+                }
+
+                view->setCurrentIndex(model->index(rowTarget, currentIndex.column()));
+                return true;
             }
         } else if (obj == ui->listWidget) {
             if (key == Qt::Key_Down) {
