@@ -256,7 +256,7 @@ QScrollBar#scrollArea:vertical {
       <x>0</x>
       <y>0</y>
       <width>700</width>
-      <height>740</height>
+      <height>790</height>
      </rect>
     </property>
     <property name="sizePolicy">
@@ -268,7 +268,7 @@ QScrollBar#scrollArea:vertical {
     <property name="minimumSize">
      <size>
       <width>0</width>
-      <height>740</height>
+      <height>790</height>
      </size>
     </property>
     <property name="maximumSize">
@@ -536,11 +536,36 @@ QCheckBox::indicator {
       <bool>false</bool>
      </property>
     </widget>
-    <widget class="QCheckBox" name="checkBoxOnlyOneInstance">
+    <widget class="QCheckBox" name="checkBoxStartWithCleanDefaultPlaylist">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
      <property name="geometry">
       <rect>
        <x>10</x>
        <y>150</y>
+       <width>301</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <property name="text">
+      <string>Start with clean default playlist</string>
+     </property>
+     <property name="iconSize">
+      <size>
+       <width>40</width>
+       <height>40</height>
+      </size>
+     </property>
+    </widget>
+    <widget class="QCheckBox" name="checkBoxOnlyOneInstance">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>200</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -562,7 +587,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>40</x>
-       <y>180</y>
+       <y>230</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -587,7 +612,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>230</y>
+       <y>280</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -615,7 +640,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>220</x>
-       <y>230</y>
+       <y>280</y>
        <width>360</width>
        <height>26</height>
       </rect>
@@ -646,7 +671,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>590</x>
-       <y>230</y>
+       <y>280</y>
        <width>45</width>
        <height>26</height>
       </rect>
@@ -662,7 +687,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>280</y>
+       <y>330</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -684,7 +709,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>310</y>
+       <y>360</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -703,7 +728,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>340</y>
+       <y>390</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -722,7 +747,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>390</y>
+       <y>440</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -741,7 +766,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>40</x>
-       <y>420</y>
+       <y>470</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -760,7 +785,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>470</y>
+       <y>520</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -779,7 +804,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>40</x>
-       <y>500</y>
+       <y>550</y>
        <width>125</width>
        <height>26</height>
       </rect>
@@ -795,7 +820,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>220</x>
-       <y>500</y>
+       <y>550</y>
        <width>360</width>
        <height>26</height>
       </rect>
@@ -817,7 +842,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>590</x>
-       <y>500</y>
+       <y>550</y>
        <width>45</width>
        <height>26</height>
       </rect>
@@ -833,7 +858,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>40</x>
-       <y>530</y>
+       <y>580</y>
        <width>125</width>
        <height>26</height>
       </rect>
@@ -849,7 +874,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>220</x>
-       <y>530</y>
+       <y>580</y>
        <width>360</width>
        <height>26</height>
       </rect>
@@ -868,7 +893,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>590</x>
-       <y>530</y>
+       <y>580</y>
        <width>45</width>
        <height>26</height>
       </rect>
@@ -884,7 +909,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>40</x>
-       <y>560</y>
+       <y>610</y>
        <width>161</width>
        <height>26</height>
       </rect>
@@ -900,7 +925,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>220</x>
-       <y>560</y>
+       <y>610</y>
        <width>360</width>
        <height>26</height>
       </rect>
@@ -925,7 +950,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>590</x>
-       <y>560</y>
+       <y>610</y>
        <width>45</width>
        <height>26</height>
       </rect>
@@ -941,7 +966,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>610</y>
+       <y>660</y>
        <width>301</width>
        <height>26</height>
       </rect>
@@ -963,7 +988,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>220</x>
-       <y>610</y>
+       <y>660</y>
        <width>150</width>
        <height>26</height>
       </rect>
@@ -973,7 +998,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>20</x>
-       <y>660</y>
+       <y>710</y>
        <width>125</width>
        <height>26</height>
       </rect>
@@ -986,7 +1011,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>220</x>
-       <y>660</y>
+       <y>710</y>
        <width>360</width>
        <height>26</height>
       </rect>
@@ -996,7 +1021,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>20</x>
-       <y>690</y>
+       <y>740</y>
        <width>125</width>
        <height>26</height>
       </rect>
@@ -1009,7 +1034,7 @@ QCheckBox::indicator {
      <property name="geometry">
       <rect>
        <x>220</x>
-       <y>690</y>
+       <y>740</y>
        <width>360</width>
        <height>26</height>
       </rect>

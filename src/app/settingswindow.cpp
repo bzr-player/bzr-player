@@ -198,6 +198,8 @@ settingsWindow::settingsWindow(QWidget *parent) : QDialog(parent),
     ui->sliderDefaultTrackLength->setValue(mainWindow->getDefaultTrackLengthValue());
     on_sliderDefaultTrackLength_valueChanged(mainWindow->getDefaultTrackLengthValue());
 
+    ui->checkBoxStartWithCleanDefaultPlaylist->setChecked(mainWindow->getStartWithCleanDefaultPlaylistEnabled());
+
     ui->checkBoxShowLoopPoints->setChecked(mainWindow->getShowCheckBoxLoopPoints());
     mainWindow->showCheckBoxLoopPoints(mainWindow->getShowCheckBoxLoopPoints());
 
@@ -795,6 +797,8 @@ void settingsWindow::on_buttonOk_clicked() {
     mainWindow->setIgnorePrefix(ui->lineEditIgnorePrefixes->text());
     mainWindow->setDefaultTrackLengthEnable(ui->checkBoxDefaultTrackLength->checkState() == Qt::Checked);
     mainWindow->setDefaultTrackLengthValue(ui->sliderDefaultTrackLength->value());
+    mainWindow->setStartWithCleanDefaultPlaylistEnabled(
+        ui->checkBoxStartWithCleanDefaultPlaylist->checkState() == Qt::Checked);
 
     updateScrollText();
 
@@ -4137,6 +4141,8 @@ void settingsWindow::updateCheckBoxes() const {
         mainWindow->icons[ui->checkBoxShowLoopPoints->isChecked() ? "checkbox-on" : "checkbox-off"]);
     ui->checkBoxDefaultTrackLength->setIcon(
         mainWindow->icons[ui->checkBoxDefaultTrackLength->isChecked() ? "checkbox-on" : "checkbox-off"]);
+    ui->checkBoxStartWithCleanDefaultPlaylist->setIcon(
+        mainWindow->icons[ui->checkBoxStartWithCleanDefaultPlaylist->isChecked() ? "checkbox-on" : "checkbox-off"]);
 
     ui->checkBoxAdPlugContinuousPlayback->setIcon(
         mainWindow->icons[ui->checkBoxAdPlugContinuousPlayback->isChecked() ? "checkbox-on" : "checkbox-off"]);
@@ -4282,6 +4288,10 @@ void settingsWindow::on_checkBoxDefaultTrackLength_toggled(const bool isChecked)
     ui->sliderDefaultTrackLength->setEnabled(isChecked);
     ui->labelDefaultTrackLengthValue->setEnabled(isChecked);
     ui->checkBoxDefaultTrackLength->setIcon(mainWindow->icons[isChecked ? "checkbox-on" : "checkbox-off"]);
+}
+
+void settingsWindow::on_checkBoxStartWithCleanDefaultPlaylist_toggled(const bool isChecked) const {
+    ui->checkBoxStartWithCleanDefaultPlaylist->setIcon(mainWindow->icons[isChecked ? "checkbox-on" : "checkbox-off"]);
 }
 
 void settingsWindow::on_sliderDefaultTrackLength_valueChanged(const int value) const {

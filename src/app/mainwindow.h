@@ -324,6 +324,10 @@ public:
 
     void setDefaultTrackLengthValue(int value);
 
+    bool getStartWithCleanDefaultPlaylistEnabled() const;
+
+    void setStartWithCleanDefaultPlaylistEnabled(bool isEnabled);
+
     static QString resourcesTrackerViewPath;
     static QString resourcesTrackerViewFontsPath;
     static QString resourcesVisualizerFontsPath;
@@ -525,6 +529,8 @@ private:
 
     bool isDefaultTrackLengthEnabled;
     int defaultTrackLengthValue;
+
+    bool isStartWithCleanDefaultPlaylistEnabled;
 
     QList<ads::CDockWidget *> dockWidgets;
     ads::CDockManager *dockManager;
