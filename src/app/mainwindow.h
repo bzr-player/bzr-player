@@ -531,7 +531,7 @@ private:
     ads::CDockWidget *dockWidgetPlayControl;
     ads::CDockWidget *dockWidgetPlaylists;
     ads::CDockWidget *dockWidgetLogMessages;
-    ads::CDockWidget *dockWidgetTitle;
+    ads::CDockWidget *dockWidgetNowPlaying;
     ads::CDockWidget *dockWidgetSamples;
     ads::CDockWidget *dockWidgetChannels;
     ads::CDockWidget *dockWidgetTrackerView;
