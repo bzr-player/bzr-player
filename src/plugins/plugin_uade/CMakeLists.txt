@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 
 set(NAME "uade")
-set(VERSION "f31647d5011aeb470a63ae73f6fe9b26adbf6c28")
+set(VERSION "25331d83784f3fcdfa1ebdecc47946b710f136e0")
 string(SUBSTRING ${VERSION} 0 12 VERSION_SHORT)
 project(plugin_${NAME})
 set(PLUGIN_${NAME}_LIB "${PROJECT_NAME}.${LIB_EXT}" PARENT_SCOPE)
@@ -13,7 +13,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(NAME_VERSIONED "${NAME}-${VERSION_SHORT}")
 set(FILENAME "${NAME}-${VERSION}.tar.gz")
 set(URL "https://gitlab.com/mvtiaine/${NAME}/-/archive/${VERSION}/${FILENAME}")
-set(SHA_256_HASH "bd416f34d2c475ca7e9e305de71dfbcddc639815052c49e3a85ef9b06811db3d")
+set(SHA_256_HASH "95e6095c88de19ad724ddd52832c758b7632ddf966b8db50df9abbad2e49efb7")
 set(UNPACKED_DIR "${NAME}-${VERSION}")
 
 if (CMAKE_BUILD_TYPE STREQUAL "Debug")
