@@ -190,6 +190,7 @@ MainWindow::MainWindow(int argc, char *argv[], QWidget *parent) : QMainWindow(pa
     normalizeFadeTime = settings.value("normalizerFadeTime", 5000).toInt();
     normalizeThreshold = settings.value("normalizerThreshold", 10).toInt();
     normalizeMaxAmp = settings.value("normalizerMaxAmp", 20).toInt();
+    isStartWithCleanDefaultPlaylistEnabled = settings.value("Internal/startWithCleanDefaultPlaylist", false).toBool();
     currentPlaylist = settings.value("Internal/currentPlaylist", PLAYLIST_DEFAULT).toString();
     currentRow = settings.value("Internal/currentRow", 0).toInt();
     selectedPlaylist = settings.value("Internal/selectedPlaylist", PLAYLIST_DEFAULT).toString();
@@ -546,7 +547,9 @@ MainWindow::MainWindow(int argc, char *argv[], QWidget *parent) : QMainWindow(pa
         QList<QUrl> ql;
         ql.append(u);
 
-        addSong(ql, 0, f.fileName(), false);
+        if (!isStartWithCleanDefaultPlaylistEnabled || f.fileName() != PLAYLIST_DEFAULT_FILENAME) {
+            addSong(ql, 0, f.fileName(), false);
+        }
 
         createThePopupMenuCurrentPlaylist(f.fileName());
     }
@@ -3580,6 +3583,14 @@ void MainWindow::setMenuBarHiddenChecked(const bool isChecked) {
     menuBar()->setHidden(isChecked);
 }
 
+bool MainWindow::getStartWithCleanDefaultPlaylistEnabled() const {
+    return isStartWithCleanDefaultPlaylistEnabled;
+}
+
+void MainWindow::setStartWithCleanDefaultPlaylistEnabled(const bool isEnabled) {
+    isStartWithCleanDefaultPlaylistEnabled = isEnabled;
+}
+
 void MainWindow::saveSettings() const {
     QSettings settings(userPath + "/settings.ini", QSettings::IniFormat);
     settings.setValue("outputDevice", outputDevice);
@@ -3602,6 +3613,7 @@ void MainWindow::saveSettings() const {
     settings.setValue("systray", isSystrayChecked);
     settings.setValue("minimizeToSystray", isSystrayOnMinimizeChecked);
     settings.setValue("menuBarHidden", isMenuBarHiddenChecked);
+    settings.setValue("Internal/startWithCleanDefaultPlaylist", isStartWithCleanDefaultPlaylistEnabled);
     settings.setValue("Internal/selectedPlaylist", selectedPlaylist);
     settings.setValue("Internal/currentPlaylist", currentPlaylist);
     settings.setValue("Internal/currentRow", currentRow);

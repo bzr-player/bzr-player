@@ -219,6 +219,8 @@ private slots:
 
     void on_checkBoxDefaultTrackLength_toggled(bool isChecked) const;
 
+    void on_checkBoxStartWithCleanDefaultPlaylist_toggled(bool isChecked) const;
+
     void on_sliderDefaultTrackLength_valueChanged(int value) const;
 
     void on_checkBoxAdPlugContinuousPlayback_toggled(bool isChecked) const;
