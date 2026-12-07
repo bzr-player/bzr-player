@@ -126,9 +126,9 @@ QDockWidget::title {
    <attribute name="dockWidgetArea">
     <number>4</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_3">
+   <widget class="QWidget" name="dockWidgetContentsInfo">
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_3
+     <string notr="true">#dockWidgetContentsInfo
 {
 background-color:#282828/*background*/;
 border:none;
@@ -366,12 +366,12 @@ QDockWidget::title {
    <attribute name="dockWidgetArea">
     <number>2</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_4">
+   <widget class="QWidget" name="dockWidgetContentsPlaylist">
     <property name="focusPolicy">
      <enum>Qt::FocusPolicy::NoFocus</enum>
     </property>
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_4
+     <string notr="true">#dockWidgetContentsPlaylist
 {
 background-color:#282828/*background*/;
 border:none;
@@ -559,14 +559,14 @@ QDockWidget::title {
 }</string>
    </property>
    <property name="windowTitle">
-    <string>Title</string>
+    <string>Now Playing</string>
    </property>
    <attribute name="dockWidgetArea">
     <number>4</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_5">
+   <widget class="QWidget" name="dockWidgetContentsNowPlaying">
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_5
+     <string notr="true">#dockWidgetContentsNowPlaying
 {
 background-color:#282828/*background*/;
 border:none;
@@ -657,9 +657,9 @@ QDockWidget::title {
    <attribute name="dockWidgetArea">
     <number>4</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_6">
+   <widget class="QWidget" name="dockWidgetContentsTrackerView">
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_6
+     <string notr="true">#dockWidgetContentsTrackerView
 {
 background-color:#282828/*background*/;
 border:none;
@@ -718,7 +718,7 @@ QDockWidget::title {
    <attribute name="dockWidgetArea">
     <number>4</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_7">
+   <widget class="QWidget" name="dockWidgetContentsChannels">
     <property name="sizePolicy">
      <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
       <horstretch>0</horstretch>
@@ -726,7 +726,7 @@ QDockWidget::title {
      </sizepolicy>
     </property>
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_7
+     <string notr="true">#dockWidgetContentsChannels
 {
 background-color:#282828/*background*/;
 border:none;
@@ -770,12 +770,12 @@ QDockWidget::title {
    <attribute name="dockWidgetArea">
     <number>2</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_8">
+   <widget class="QWidget" name="dockWidgetContentsPlaylists">
     <property name="focusPolicy">
      <enum>Qt::FocusPolicy::NoFocus</enum>
     </property>
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_8
+     <string notr="true">#dockWidgetContentsPlaylists
 {
 background-color:#282828/*background*/;
 border:none;
@@ -2275,7 +2275,7 @@ QDockWidget::title {
    <attribute name="dockWidgetArea">
     <number>1</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_2">
+   <widget class="QWidget" name="dockWidgetContentsSamples">
     <property name="focusPolicy">
      <enum>Qt::FocusPolicy::NoFocus</enum>
     </property>
@@ -2283,7 +2283,7 @@ QDockWidget::title {
      <bool>false</bool>
     </property>
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_2
+     <string notr="true">#dockWidgetContentsSamples
 {
 background-color:#282828/*background*/;
 border:none;
@@ -2703,9 +2703,9 @@ QDockWidget::title {
    <attribute name="dockWidgetArea">
     <number>4</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_10">
+   <widget class="QWidget" name="dockWidgetContentsInstruments">
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_10
+     <string notr="true">#dockWidgetContentsInstruments
 {
 background-color:#282828/*background*/;
 border:none;
@@ -2905,9 +2905,9 @@ QDockWidget::title {
    <attribute name="dockWidgetArea">
     <number>4</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_11">
+   <widget class="QWidget" name="dockWidgetContentsVisualizer">
     <property name="styleSheet">
-     <string notr="true">#dockWidgetContents_11
+     <string notr="true">#dockWidgetContentsVisualizer
 {
 background-color:#282828/*background*/;
 border:none;

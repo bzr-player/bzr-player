@@ -329,7 +329,7 @@ MainWindow::MainWindow(int argc, char *argv[], QWidget *parent) : QMainWindow(pa
     colorButtonHoverOld = colorButtonHoverDefault;
     colorDimmedTextOld = colorDimmedTextDefault;
 
-    channels = new Channels(this, ui->dockWidgetContents_7);
+    channels = new Channels(this, ui->dockWidgetContentsChannels);
 
     setNowPlayingFontSize(nowPlayingFontSize);
 
@@ -490,7 +490,7 @@ MainWindow::MainWindow(int argc, char *argv[], QWidget *parent) : QMainWindow(pa
 
         tableWidgetPlaylists[f.fileName()] = tv;
         tableWidgetPlaylists[f.fileName()]->setStyleSheet(
-            ui->dockWidgetContents_4->styleSheet() +
+            ui->dockWidgetContentsPlaylist->styleSheet() +
             "QHeaderView::section{font-family:Roboto;padding:0;} QTableView{padding:9px;}");
 
         tableWidgetPlaylists[f.fileName()]->setFont(getDefaultFont());
@@ -678,7 +678,7 @@ MainWindow::MainWindow(int argc, char *argv[], QWidget *parent) : QMainWindow(pa
     createMenuWindowTabs();
 
     ui->labelNowPlaying->installEventFilter(this);
-    ui->dockWidgetContents_4->installEventFilter(this);
+    ui->dockWidgetContentsPlaylist->installEventFilter(this);
     visualizerFullScreen->installEventFilter(this);
     trackerFullScreen->installEventFilter(this);
     ui->visualizer->installEventFilter(this);
@@ -2949,7 +2949,7 @@ void MainWindow::savePlaylistAs() {
     tableWidgetPlaylists[newName] = tv;
 
     tableWidgetPlaylists[newName]->setStyleSheet(
-        ui->dockWidgetContents_4->styleSheet() +
+        ui->dockWidgetContentsPlaylist->styleSheet() +
         "QHeaderView::section{font-family:Roboto;padding:0;} QTableView{padding:9px;}");
 
     tableWidgetPlaylists[newName]->setFont(getDefaultFont());
@@ -3324,9 +3324,9 @@ void MainWindow::createThePopupMenuChannels() {
     connect(muteAllChannelsAction, &QAction::triggered, this, &MainWindow::muteAllChannels);
     connect(unmuteAllChannelsAction, &QAction::triggered, this, &MainWindow::unmuteAllChannels);
 
-    ui->dockWidgetContents_7->setContextMenuPolicy(Qt::ActionsContextMenu);
-    ui->dockWidgetContents_7->addActions({muteAllChannelsAction});
-    ui->dockWidgetContents_7->addActions({unmuteAllChannelsAction});
+    ui->dockWidgetContentsChannels->setContextMenuPolicy(Qt::ActionsContextMenu);
+    ui->dockWidgetContentsChannels->addActions({muteAllChannelsAction});
+    ui->dockWidgetContentsChannels->addActions({unmuteAllChannelsAction});
 }
 
 int MainWindow::getCurrentRow() const {
@@ -3968,7 +3968,7 @@ QString MainWindow::createPlaylist(const QString &name) {
 
     tableWidgetPlaylists[newItem->text()]->verticalHeader()->setDefaultSectionSize(playlistRowHeight);
     tableWidgetPlaylists[newItem->text()]->setStyleSheet(
-        ui->dockWidgetContents_4->styleSheet() + "QHeaderView::section{font-family:Roboto;} QTableView{padding:9px;}");
+        ui->dockWidgetContentsPlaylist->styleSheet() + "QHeaderView::section{font-family:Roboto;} QTableView{padding:9px;}");
     tableWidgetPlaylists[newItem->text()]->setFont(getDefaultFont());
     tableWidgetPlaylists[newItem->text()]->installEventFilter(this);
 
@@ -4579,10 +4579,10 @@ void MainWindow::changeStyleSheetColor() {
     stylesheet.replace(colorMainHoverOld, colorMainHover);
     ui->volumeSlider->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_7->styleSheet();
+    stylesheet = ui->dockWidgetContentsChannels->styleSheet();
     stylesheet.replace(colorMainOld, colorMain);
     stylesheet.replace(colorMainHoverOld, colorMainHover);
-    ui->dockWidgetContents_7->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsChannels->setStyleSheet(stylesheet);
 
     stylesheet = ui->checkBoxShuffle->styleSheet();
     stylesheet.replace(colorMainOld, colorMain);
@@ -4603,45 +4603,45 @@ void MainWindow::changeStyleSheetColor() {
     stylesheet.replace(colorBackgroundOld, colorBackground);
     ui->bottom_2->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_7->styleSheet();
+    stylesheet = ui->dockWidgetContentsChannels->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_7->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsChannels->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_5->styleSheet();
+    stylesheet = ui->dockWidgetContentsNowPlaying->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_5->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsNowPlaying->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_3->styleSheet();
+    stylesheet = ui->dockWidgetContentsInfo->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_3->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInfo->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_2->styleSheet();
+    stylesheet = ui->dockWidgetContentsSamples->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_2->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsSamples->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_10->styleSheet();
+    stylesheet = ui->dockWidgetContentsInstruments->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_10->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInstruments->setStyleSheet(stylesheet);
 
     stylesheet = ui->dockWidgetLogMessagesContents->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
     ui->dockWidgetLogMessagesContents->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_4->styleSheet();
+    stylesheet = ui->dockWidgetContentsPlaylist->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_4->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsPlaylist->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_8->styleSheet();
+    stylesheet = ui->dockWidgetContentsPlaylists->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_8->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsPlaylists->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_6->styleSheet();
+    stylesheet = ui->dockWidgetContentsTrackerView->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_6->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsTrackerView->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_11->styleSheet();
+    stylesheet = ui->dockWidgetContentsVisualizer->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
-    ui->dockWidgetContents_11->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsVisualizer->setStyleSheet(stylesheet);
 
     stylesheet = ui->dockWidget->styleSheet();
     stylesheet.replace(colorBackgroundOld, colorBackground);
@@ -4719,13 +4719,13 @@ void MainWindow::changeStyleSheetColor() {
     stylesheet.replace(colorSelectionOld, colorSelection);
     this->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_2->styleSheet();
+    stylesheet = ui->dockWidgetContentsSamples->styleSheet();
     stylesheet.replace(colorBehindBackgroundOld, colorBehindBackground);
-    ui->dockWidgetContents_2->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsSamples->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_10->styleSheet();
+    stylesheet = ui->dockWidgetContentsInstruments->styleSheet();
     stylesheet.replace(colorBehindBackgroundOld, colorBehindBackground);
-    ui->dockWidgetContents_10->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInstruments->setStyleSheet(stylesheet);
 
     stylesheet = ui->dockWidgetLogMessagesContents->styleSheet();
     stylesheet.replace(colorBehindBackgroundOld, colorBehindBackground);
@@ -4743,101 +4743,101 @@ void MainWindow::changeStyleSheetColor() {
     stylesheet.replace(colorMediumOld, colorMedium);
     ui->positionSlider->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_2->styleSheet();
+    stylesheet = ui->dockWidgetContentsSamples->styleSheet();
     stylesheet.replace(colorMediumOld, colorMedium);
-    ui->dockWidgetContents_2->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsSamples->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_10->styleSheet();
+    stylesheet = ui->dockWidgetContentsInstruments->styleSheet();
     stylesheet.replace(colorMediumOld, colorMedium);
-    ui->dockWidgetContents_10->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInstruments->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_3->styleSheet();
+    stylesheet = ui->dockWidgetContentsInfo->styleSheet();
     stylesheet.replace(colorMediumOld, colorMedium);
-    ui->dockWidgetContents_3->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInfo->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_4->styleSheet();
+    stylesheet = ui->dockWidgetContentsPlaylist->styleSheet();
     stylesheet.replace(colorMediumOld, colorMedium);
-    ui->dockWidgetContents_4->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsPlaylist->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_8->styleSheet();
+    stylesheet = ui->dockWidgetContentsPlaylists->styleSheet();
     stylesheet.replace(colorMediumOld, colorMedium);
-    ui->dockWidgetContents_8->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsPlaylists->setStyleSheet(stylesheet);
 
     stylesheet = ui->dockWidgetLogMessagesContents->styleSheet();
     stylesheet.replace(colorMediumOld, colorMedium);
     ui->dockWidgetLogMessagesContents->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_7->styleSheet();
+    stylesheet = ui->dockWidgetContentsChannels->styleSheet();
     stylesheet.replace(colorMediumOld, colorMedium);
-    ui->dockWidgetContents_7->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsChannels->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_2->styleSheet();
+    stylesheet = ui->dockWidgetContentsSamples->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
-    ui->dockWidgetContents_2->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsSamples->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_10->styleSheet();
+    stylesheet = ui->dockWidgetContentsInstruments->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
-    ui->dockWidgetContents_10->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInstruments->setStyleSheet(stylesheet);
 
     stylesheet = ui->dockWidgetLogMessagesContents->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
     ui->dockWidgetLogMessagesContents->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_4->styleSheet();
+    stylesheet = ui->dockWidgetContentsPlaylist->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
-    ui->dockWidgetContents_4->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsPlaylist->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_8->styleSheet();
+    stylesheet = ui->dockWidgetContentsPlaylists->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
-    ui->dockWidgetContents_8->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsPlaylists->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_3->styleSheet();
+    stylesheet = ui->dockWidgetContentsInfo->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
-    ui->dockWidgetContents_3->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInfo->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_5->styleSheet();
+    stylesheet = ui->dockWidgetContentsNowPlaying->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
-    ui->dockWidgetContents_5->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsNowPlaying->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_7->styleSheet();
+    stylesheet = ui->dockWidgetContentsChannels->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
-    ui->dockWidgetContents_7->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsChannels->setStyleSheet(stylesheet);
 
     stylesheet = ui->labelNowPlaying->styleSheet();
     stylesheet.replace(colorMainTextOld, colorMainText);
     ui->labelNowPlaying->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_2->styleSheet();
+    stylesheet = ui->dockWidgetContentsSamples->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
-    ui->dockWidgetContents_2->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsSamples->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_10->styleSheet();
+    stylesheet = ui->dockWidgetContentsInstruments->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
-    ui->dockWidgetContents_10->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInstruments->setStyleSheet(stylesheet);
 
     stylesheet = ui->dockWidgetLogMessagesContents->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
     ui->dockWidgetLogMessagesContents->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_4->styleSheet();
+    stylesheet = ui->dockWidgetContentsPlaylist->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
-    ui->dockWidgetContents_4->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsPlaylist->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_8->styleSheet();
+    stylesheet = ui->dockWidgetContentsPlaylists->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
-    ui->dockWidgetContents_8->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsPlaylists->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_3->styleSheet();
+    stylesheet = ui->dockWidgetContentsInfo->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
-    ui->dockWidgetContents_3->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsInfo->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_5->styleSheet();
+    stylesheet = ui->dockWidgetContentsNowPlaying->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
-    ui->dockWidgetContents_5->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsNowPlaying->setStyleSheet(stylesheet);
 
-    stylesheet = ui->dockWidgetContents_7->styleSheet();
+    stylesheet = ui->dockWidgetContentsChannels->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
-    ui->dockWidgetContents_7->setStyleSheet(stylesheet);
+    ui->dockWidgetContentsChannels->setStyleSheet(stylesheet);
 
     stylesheet = ui->labelNowPlaying->styleSheet();
     stylesheet.replace(colorSelectionOld, colorSelection);
@@ -5469,48 +5469,48 @@ void MainWindow::setupAdvancedDockingSystem() {
     dockManager->addDockWidget(ads::BottomDockWidgetArea, dockWidgetLogMessages);
     dockWidgets.append(dockWidgetLogMessages);
 
-    dockWidgetTitle = new ads::CDockWidget(dockManager, "Now Playing");
-    dockWidgetTitle->setWidget(ui->dockWidgetContents_5, ads::CDockWidget::ForceNoScrollArea);
-    dockManager->addDockWidget(ads::BottomDockWidgetArea, dockWidgetTitle);
-    dockWidgets.append(dockWidgetTitle);
+    dockWidgetNowPlaying = new ads::CDockWidget(dockManager, "Now Playing");
+    dockWidgetNowPlaying->setWidget(ui->dockWidgetContentsNowPlaying, ads::CDockWidget::ForceNoScrollArea);
+    dockManager->addDockWidget(ads::BottomDockWidgetArea, dockWidgetNowPlaying);
+    dockWidgets.append(dockWidgetNowPlaying);
 
     dockWidgetChannels = new ads::CDockWidget(dockManager, "Channels");
-    dockWidgetChannels->setWidget(ui->dockWidgetContents_7);
+    dockWidgetChannels->setWidget(ui->dockWidgetContentsChannels);
     dockManager->addDockWidget(ads::BottomDockWidgetArea, dockWidgetChannels);
     dockWidgets.append(dockWidgetChannels);
 
     dockWidgetTrackerView = new ads::CDockWidget(dockManager, "Tracker View");
-    dockWidgetTrackerView->setWidget(ui->dockWidgetContents_6, ads::CDockWidget::ForceNoScrollArea);
+    dockWidgetTrackerView->setWidget(ui->dockWidgetContentsTrackerView, ads::CDockWidget::ForceNoScrollArea);
     dockManager->addDockWidget(ads::BottomDockWidgetArea, dockWidgetTrackerView);
     dockWidgets.append(dockWidgetTrackerView);
 
     dockWidgetInfo = new ads::CDockWidget(dockManager, "Info");
-    dockWidgetInfo->setWidget(ui->dockWidgetContents_3, ads::CDockWidget::ForceNoScrollArea);
+    dockWidgetInfo->setWidget(ui->dockWidgetContentsInfo, ads::CDockWidget::ForceNoScrollArea);
     dockManager->addDockWidget(ads::BottomDockWidgetArea, dockWidgetInfo);
     dockWidgets.append(dockWidgetInfo);
 
     dockWidgetVisualizer = new ads::CDockWidget(dockManager, "Visualizer");
-    dockWidgetVisualizer->setWidget(ui->dockWidgetContents_11, ads::CDockWidget::ForceNoScrollArea);
+    dockWidgetVisualizer->setWidget(ui->dockWidgetContentsVisualizer, ads::CDockWidget::ForceNoScrollArea);
     dockManager->addDockWidget(ads::BottomDockWidgetArea, dockWidgetVisualizer);
     dockWidgets.append(dockWidgetVisualizer);
 
     dockWidgetPlaylists = new ads::CDockWidget(dockManager, "Playlists");
-    dockWidgetPlaylists->setWidget(ui->dockWidgetContents_8, ads::CDockWidget::ForceNoScrollArea);
+    dockWidgetPlaylists->setWidget(ui->dockWidgetContentsPlaylists, ads::CDockWidget::ForceNoScrollArea);
     dockManager->addDockWidget(ads::LeftDockWidgetArea, dockWidgetPlaylists);
     dockWidgets.append(dockWidgetPlaylists);
 
     dockWidgetPlaylist = new ads::CDockWidget(dockManager, "Playlist");
-    dockWidgetPlaylist->setWidget(ui->dockWidgetContents_4, ads::CDockWidget::ForceNoScrollArea);
+    dockWidgetPlaylist->setWidget(ui->dockWidgetContentsPlaylist, ads::CDockWidget::ForceNoScrollArea);
     dockManager->addDockWidget(ads::LeftDockWidgetArea, dockWidgetPlaylist);
     dockWidgets.append(dockWidgetPlaylist);
 
     dockWidgetInstruments = new ads::CDockWidget(dockManager, "Instruments");
-    dockWidgetInstruments->setWidget(ui->dockWidgetContents_10, ads::CDockWidget::ForceNoScrollArea);
+    dockWidgetInstruments->setWidget(ui->dockWidgetContentsInstruments, ads::CDockWidget::ForceNoScrollArea);
     dockManager->addDockWidget(ads::RightDockWidgetArea, dockWidgetInstruments);
     dockWidgets.append(dockWidgetInstruments);
 
     dockWidgetSamples = new ads::CDockWidget(dockManager, "Samples");
-    dockWidgetSamples->setWidget(ui->dockWidgetContents_2, ads::CDockWidget::ForceNoScrollArea);
+    dockWidgetSamples->setWidget(ui->dockWidgetContentsSamples, ads::CDockWidget::ForceNoScrollArea);
     dockManager->addDockWidget(ads::RightDockWidgetArea, dockWidgetSamples);
     dockWidgets.append(dockWidgetSamples);
 
