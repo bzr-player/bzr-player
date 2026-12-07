@@ -470,8 +470,11 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
         plugin->info->md5 = plugin->tune->createMD5New();
     } else {
         string comments;
+
         for (int i = 0; i < s->numberOfCommentStrings(); i++) {
-            comments += '\n' + string(s->commentString(i));
+            if (i > 0) comments += '\n';
+
+            comments += string(s->commentString(i));
         }
 
         plugin->info->comments = comments;
