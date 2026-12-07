@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.28)
 
 set(NAME "libsidplayfp")
-set(VERSION "3.1.2")
+set(VERSION "3.2.0")
 project(plugin_${NAME})
 set(PLUGIN_${NAME}_LIB "${PROJECT_NAME}.${LIB_EXT}" PARENT_SCOPE)
 set(PLUGIN_${NAME}_NAME "${NAME}" PARENT_SCOPE)
@@ -16,7 +16,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(NAME_VERSIONED "${NAME}-${VERSION}")
 set(FILENAME "${NAME_VERSIONED}.tar.gz")
 set(URL "https://github.com/${NAME}/${NAME}/releases/download/v${VERSION}/${FILENAME}")
-set(SHA_256_HASH "6d16c20e523ac4d3e385531dafe247a830b59bcb4eb73a557f15cf4e7ae6da84")
+set(SHA_256_HASH "20cfe71695718498a726f766dd3686a8b3fc8d2ebb3f1a7b98463777654a6da6")
 download_patch_and_add(${NAME_VERSIONED} ${FILENAME} ${URL} ${SHA_256_HASH} false ""
         ${CMAKE_CURRENT_SOURCE_DIR}/patches)
 
@@ -42,10 +42,10 @@ file(GLOB SOURCES
         ${EXTERNAL_SOURCE_DIR}/src/c64/CIA/*.cpp
         ${EXTERNAL_SOURCE_DIR}/src/c64/CPU/*.cpp
         ${EXTERNAL_SOURCE_DIR}/src/c64/VIC_II/*.cpp
+        ${EXTERNAL_SOURCE_DIR}/src/libs/emu8950/*.c
         ${EXTERNAL_SOURCE_DIR}/src/sidplayfp/*.cpp
         ${EXTERNAL_SOURCE_DIR}/src/sidtune/*.cpp
         ${EXTERNAL_SOURCE_DIR}/src/utils/*.cpp
-        ${EXTERNAL_SOURCE_DIR}/src/utils/MD5/*.cpp
         ${EXTERNAL_SOURCE_DIR}/src/utils/STILview/*.cpp
         src/main.cpp)
 
@@ -54,7 +54,6 @@ add_library(${PROJECT_NAME} SHARED ${SOURCES})
 target_include_directories(${PROJECT_NAME} PRIVATE
         ${EXTERNAL_SOURCE_DIR}/src
         ${EXTERNAL_SOURCE_DIR}/src/builders/residfp-builder
-        ${EXTERNAL_SOURCE_DIR}/src/builders/residfp-builder/residfp
         ${EXTERNAL_SOURCE_DIR}/src/c64
         ${EXTERNAL_SOURCE_DIR}/src/c64/Banks
         ${EXTERNAL_SOURCE_DIR}/src/c64/CIA
@@ -63,7 +62,6 @@ target_include_directories(${PROJECT_NAME} PRIVATE
         ${EXTERNAL_SOURCE_DIR}/src/sidplayfp
         ${EXTERNAL_SOURCE_DIR}/src/sidtune
         ${EXTERNAL_SOURCE_DIR}/src/utils
-        ${EXTERNAL_SOURCE_DIR}/src/utils/MD5
         ${EXTERNAL_SOURCE_DIR}/src/utils/STILview
 
         deps/sidid/src
