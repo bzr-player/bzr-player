@@ -362,6 +362,15 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
 
     const SidTuneInfo *s = plugin->tune->getInfo();
 
+    // s->compatibility();
+    // s->fmOpl();
+    // s->hasPanning();
+    // s->infoFileName();
+    // s->infoString();
+    // s->panLayout();
+    // s->panMode();
+    // s->sidPanning();
+
     plugin->tune->selectSong(plugin->info->currentSubsong + 1);
 
     if (!plugin->player->load(plugin->tune)) {
@@ -376,6 +385,8 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
     for (int i = 0; i < plugin->player->installedSIDs(); i++) {
         plugin->player->filter(i, filter);
     }
+
+    // TODO plugin->player->installedOpl()
 
     plugin->waveformat.format = FMOD_SOUND_FORMAT_PCM16;
     plugin->waveformat.channels = static_cast<int>(pluginLibsidplayfp::channels);
@@ -393,7 +404,14 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
 
     plugin->info->numChannels = voicesPerSidChip * s->sidChips();
 
+    // TODO for fm only sids?
     plugin->maxVoices = voicesPerSidChip * plugin->player->installedSIDs();
+
+    // TODO
+    if (s->fmOpl() && plugin->player->installedOpl()) {
+        plugin->info->numChannels++;
+        plugin->maxVoices++;
+    }
 
     plugin->mutePtr = new bool[plugin->maxVoices];
 
