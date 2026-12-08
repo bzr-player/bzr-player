@@ -362,6 +362,14 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
 
     const SidTuneInfo *s = plugin->tune->getInfo();
 
+    // s->compatibility();
+    // s->hasPanning();
+    // s->infoFileName();
+    // s->infoString();
+    // s->panLayout();
+    // s->panMode();
+    // s->sidPanning();
+
     plugin->tune->selectSong(plugin->info->currentSubsong + 1);
 
     if (!plugin->player->load(plugin->tune)) {
@@ -377,6 +385,8 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
         plugin->player->filter(i, filter);
     }
 
+    // TODO check s->fmOpl()
+
     plugin->waveformat.format = FMOD_SOUND_FORMAT_PCM16;
     plugin->waveformat.channels = static_cast<int>(pluginLibsidplayfp::channels);
     plugin->waveformat.frequency = static_cast<int>(plugin->sampleRate);
@@ -391,9 +401,19 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
     plugin->info->loadAddr = s->loadAddr();
     plugin->info->playAddr = s->playAddr();
 
+    if (plugin->info->isSid) {
+        plugin->length = s->songLength(plugin->info->currentSubsong + 1);
+    }
+
     plugin->info->numChannels = voicesPerSidChip * s->sidChips();
 
+    // TODO for fm only sids?
     plugin->maxVoices = voicesPerSidChip * plugin->player->installedSIDs();
+
+    if (s->fmOpl()) {
+        plugin->info->numChannels++;
+        plugin->maxVoices++;
+    }
 
     plugin->mutePtr = new bool[plugin->maxVoices];
 
@@ -559,13 +579,18 @@ static FMOD_RESULT F_CALL getLength(FMOD_CODEC_STATE *codec, unsigned int *lengt
     auto *plugin = static_cast<pluginLibsidplayfp *>(codec->plugindata);
 
     if (lengthtype == FMOD_TIMEUNIT_MS_REAL) {
-        if (!plugin->info->isSid || !plugin->hvscFilesEnabled) {
+        if (!plugin->info->isSid) {
             *length = -1;
             return FMOD_OK;
         }
 
         if (plugin->length != 0) {
             *length = plugin->length;
+            return FMOD_OK;
+        }
+
+        if (!plugin->hvscFilesEnabled) {
+            *length = -1;
             return FMOD_OK;
         }
 
@@ -599,9 +624,7 @@ static FMOD_RESULT F_CALL getLength(FMOD_CODEC_STATE *codec, unsigned int *lengt
             buglistPath = "/DOCUMENTS/" HVSC_BUGLIST_FILENAME;
         }
 
-        plugin->length = plugin->getLengthFromDb(songlengthsPath,
-                                                 plugin->info->md5,
-                                                 plugin->info->currentSubsong + 1);
+        plugin->length = plugin->getLengthFromDb(songlengthsPath, plugin->info->md5, plugin->info->currentSubsong + 1);
 
         *length = plugin->length;
 
