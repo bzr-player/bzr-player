@@ -8,6 +8,7 @@ audio/mpeg
 audio/ogg
 audio/prs.sid
 audio/vnd.wave
+audio/x-669
 audio/x-adlib-ims
 audio/x-adlib-raw
 audio/x-ahx
@@ -44,6 +45,7 @@ audio/x-it
 audio/x-lds
 audio/x-m2
 audio/x-mdx
+audio/x-med
 audio/x-minipsf
 audio/x-ml
 audio/x-mmdc
@@ -52,6 +54,7 @@ audio/x-mod
 audio/x-mpegurl
 audio/x-mptm
 audio/x-ms-wma
+audio/x-mtm
 audio/x-nintendo-riff-ima
 audio/x-nintendo-strm
 audio/x-np
@@ -86,6 +89,7 @@ audio/x-tfmx
 audio/x-tfmx-st
 audio/x-tmc
 audio/x-tta
+audio/x-ult
 audio/x-umx
 audio/x-v2m
 audio/x-vgm
