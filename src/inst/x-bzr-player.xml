@@ -1,5 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+    <mime-type type="audio/x-669">
+        <comment>Composer 669 audio</comment>
+        <generic-icon name="audio-x-generic"/>
+        <magic priority="40">
+            <match type="byte" value="0x0" mask="0x80" offset="112">
+                <match type="string" value="if" offset="0">
+                    <!-- tempo list last byte: 0-31 (0 = known false positive) -->
+                    <match type="byte" value="0x0" mask="0xe0" offset="368">
+                        <!-- number of samples: 0-63 -->
+                        <match type="byte" value="0x0" mask="0xc0" offset="110">
+                            <!-- number of patterns: 0-128 -->
+                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
+                            <match type="byte" value="0x80" offset="111"/>
+                        </match>
+                        <!-- number of samples: 64 -->
+                        <match type="byte" value="0x40" offset="110">
+                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
+                            <match type="byte" value="0x80" offset="111"/>
+                        </match>
+                    </match>
+                    <!-- tempo list last byte: 32 -->
+                    <match type="byte" value="0x20" offset="368">
+                        <!-- number of samples: 0-63 -->
+                        <match type="byte" value="0x0" mask="0xc0" offset="110">
+                            <!-- number of patterns: 0-128 -->
+                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
+                            <match type="byte" value="0x80" offset="111"/>
+                        </match>
+                        <!-- number of samples: 64 -->
+                        <match type="byte" value="0x40" offset="110">
+                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
+                            <match type="byte" value="0x80" offset="111"/>
+                        </match>
+                    </match>
+                </match>
+                <match type="string" value="JN" offset="0">
+                    <match type="byte" value="0x0" mask="0xe0" offset="368">
+                        <match type="byte" value="0x0" mask="0xc0" offset="110">
+                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
+                            <match type="byte" value="0x80" offset="111"/>
+                        </match>
+                    </match>
+                    <match type="byte" value="0x20" offset="368">
+                        <match type="byte" value="0x40" offset="110">
+                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
+                            <match type="byte" value="0x80" offset="111"/>
+                        </match>
+                    </match>
+                </match>
+            </match>
+        </magic>
+        <glob pattern="669.*"/>
+        <glob pattern="uni.*"/>
+        <glob pattern="*.669"/>
+        <glob pattern="*.uni"/>
+        <alias type="audio/x-669-mod"/>
+    </mime-type>
     <mime-type type="audio/x-adlib-ims">
         <comment>IMPlay Song Format</comment>
         <acronym>IMS</acronym>
@@ -507,6 +564,28 @@
         </magic>
         <glob pattern="*.mdx" weight="60"/>
     </mime-type>
+    <mime-type type="audio/x-med">
+        <comment>OctaMED audio</comment>
+        <generic-icon name="audio-x-generic"/>
+        <magic priority="40">
+            <match type="string" value="MMD0" offset="0"/>
+            <match type="string" value="MMD1" offset="0"/>
+            <match type="string" value="MMD2" offset="0"/>
+            <match type="string" value="MMD3" offset="0"/>
+        </magic>
+        <glob pattern="med.*"/>
+        <glob pattern="mmd.*"/>
+        <glob pattern="mmd0.*"/>
+        <glob pattern="mmd1.*"/>
+        <glob pattern="mmd2.*"/>
+        <glob pattern="mmd3.*"/>
+        <glob pattern="*.med"/>
+        <glob pattern="*.mmd"/>
+        <glob pattern="*.mmd0"/>
+        <glob pattern="*.mmd1"/>
+        <glob pattern="*.mmd2"/>
+        <glob pattern="*.mmd3"/>
+    </mime-type>
     <mime-type type="audio/x-minipsf">
         <comment>MiniPSF audio</comment>
         <acronym>MiniPSF</acronym>
@@ -548,88 +627,30 @@
         <comment>Amiga SoundTracker audio</comment>
         <generic-icon name="audio-x-generic"/>
         <magic priority="40">
-            <match type="string" value="MTM" offset="0"/>
-            <match type="string" value="MMD0" offset="0"/>
-            <match type="string" value="MMD1" offset="0"/>
-            <match type="string" value="MMD2" offset="0"/>
-            <match type="string" value="MMD3" offset="0"/>
-            <!-- 669 composer files: "if" and "JN" -->
-            <match type="byte" value="0x0" mask="0x80" offset="112">
-                <match type="string" value="if" offset="0">
-                    <!-- tempo list last byte: 0-31 (0 = known false positive) -->
-                    <match type="byte" value="0x0" mask="0xe0" offset="368">
-                        <!-- number of samples: 0-63 -->
-                        <match type="byte" value="0x0" mask="0xc0" offset="110">
-                            <!-- number of patterns: 0-128 -->
-                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
-                            <match type="byte" value="0x80" offset="111"/>
-                        </match>
-                        <!-- number of samples: 64 -->
-                        <match type="byte" value="0x40" offset="110">
-                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
-                            <match type="byte" value="0x80" offset="111"/>
-                        </match>
-                    </match>
-                    <!-- tempo list last byte: 32 -->
-                    <match type="byte" value="0x20" offset="368">
-                        <!-- number of samples: 0-63 -->
-                        <match type="byte" value="0x0" mask="0xc0" offset="110">
-                            <!-- number of patterns: 0-128 -->
-                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
-                            <match type="byte" value="0x80" offset="111"/>
-                        </match>
-                        <!-- number of samples: 64 -->
-                        <match type="byte" value="0x40" offset="110">
-                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
-                            <match type="byte" value="0x80" offset="111"/>
-                        </match>
-                    </match>
-                </match>
-                <match type="string" value="JN" offset="0">
-                    <match type="byte" value="0x0" mask="0xe0" offset="368">
-                        <match type="byte" value="0x0" mask="0xc0" offset="110">
-                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
-                            <match type="byte" value="0x80" offset="111"/>
-                        </match>
-                    </match>
-                    <match type="byte" value="0x20" offset="368">
-                        <match type="byte" value="0x40" offset="110">
-                            <match type="byte" value="0x0" mask="0x80" offset="111"/>
-                            <match type="byte" value="0x80" offset="111"/>
-                        </match>
-                    </match>
-                </match>
-            </match>
-            <match type="string" value="MAS_UTrack_V00" offset="0"/>
             <match type="string" value="M.K." offset="1080"/>
             <match type="string" value="M!K!" offset="1080"/>
+            <match type="string" value="N.T." offset="1080"/>
+            <match type="string" value="FLT4" offset="1080"/>
+            <match type="string" value="FLT8" offset="1080"/>
+            <match type="string" value="CHN" offset="1081"/>
+            <!-- 1CHN - 9CHN -->
+            <match type="string" value="CH" offset="1082"/>
+            <!-- 10CH - 99CH -->
+            <match type="string" value="CN" offset="1083"/>
+            <!-- 10CN - 99CN -->
         </magic>
-        <glob pattern="669.*"/>
+        <glob pattern="fst.*"/>
         <glob pattern="m15.*"/>
-        <glob pattern="med.*"/>
-        <glob pattern="mmd.*"/>
-        <glob pattern="mmd0.*"/>
-        <glob pattern="mmd1.*"/>
-        <glob pattern="mmd2.*"/>
-        <glob pattern="mmd3.*"/>
         <glob pattern="mod.*"/>
-        <glob pattern="mtm.*"/>
+        <glob pattern="nst.*"/>
         <glob pattern="oct.*"/>
-        <glob pattern="ult.*"/>
-        <glob pattern="uni.*"/>
-        <glob pattern="*.669"/>
+        <glob pattern="stk.*"/>
+        <glob pattern="*.fst"/>
         <glob pattern="*.m15"/>
-        <glob pattern="*.med"/>
-        <glob pattern="*.mmd"/>
-        <glob pattern="*.mmd0"/>
-        <glob pattern="*.mmd1"/>
-        <glob pattern="*.mmd2"/>
-        <glob pattern="*.mmd3"/>
         <glob pattern="*.mod"/>
-        <glob pattern="*.mtm"/>
+        <glob pattern="*.nst"/>
         <glob pattern="*.oct"/>
-        <glob pattern="*.ult"/>
-        <glob pattern="*.uni"/>
+        <glob pattern="*.stk"/>
     </mime-type>
     <mime-type type="audio/x-mptm">
         <comment>OpenMPT MPTM audio</comment>
@@ -641,6 +662,16 @@
             <match type="string" value="tpm." offset="0"/>
         </magic>
         <glob pattern="*.mptm"/>
+    </mime-type>
+    <mime-type type="audio/x-mtm">
+        <comment>MultiTracker audio</comment>
+        <generic-icon name="audio-x-generic"/>
+        <magic priority="40">
+            <match type="string" value="MTM" offset="0"/>
+        </magic>
+        <glob pattern="mtm.*"/>
+        <glob pattern="*.mtm"/>
+        <alias type="audio/x-multitrack"/>
     </mime-type>
     <mime-type type="audio/x-nintendo-riff-ima">
         <comment>Square Enix RIFF IMA audio</comment>
@@ -1012,6 +1043,16 @@
         <glob pattern="*.tm2"/>
         <glob pattern="*.tm8"/>
         <glob pattern="*.tmc"/>
+    </mime-type>
+    <mime-type type="audio/x-ult">
+        <comment>UltraTracker audio</comment>
+        <generic-icon name="audio-x-generic"/>
+        <magic priority="40">
+            <match type="string" value="MAS_UTrack_V00" offset="0"/>
+        </magic>
+        <glob pattern="ult.*"/>
+        <glob pattern="*.ult"/>
+        <alias type="audio/x-multimate-mod"/>
     </mime-type>
     <mime-type type="audio/x-umx">
         <comment>umx audio</comment>
