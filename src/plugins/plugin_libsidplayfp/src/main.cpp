@@ -617,11 +617,9 @@ static FMOD_RESULT F_CALL getLength(FMOD_CODEC_STATE *codec, unsigned int *lengt
             buglistPath = "/DOCUMENTS/" HVSC_BUGLIST_FILENAME;
         }
 
-        plugin->length = plugin->getLengthFromDb(songlengthsPath,
-                                                 plugin->info->md5,
-                                                 plugin->info->currentSubsong + 1);
+        plugin->length = 20000;
 
-        *length = plugin->length;
+        *length = 20000;
 
         const string sidPath = plugin->getSidPathFromOpenedDb(plugin->info->md5);
 
