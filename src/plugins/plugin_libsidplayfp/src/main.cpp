@@ -402,6 +402,10 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
     plugin->info->loadAddr = s->loadAddr();
     plugin->info->playAddr = s->playAddr();
 
+
+    // TODO if sid is v5+ then get length and all metadata directly from sid file skipping STIL
+    s->songLength(plugin->info->currentSubsong + 1);
+
     plugin->info->numChannels = voicesPerSidChip * s->sidChips();
 
     // TODO for fm only sids?
