@@ -804,13 +804,15 @@ void MainWindow::setPosition(const int offset) const {
     const int currentPos = ui->positionSlider->value();
     int targetPos = currentPos + offset;
 
+    if (targetPos < 0) {
+        targetPos = 0;
+    }
+
     if (loopPointsState == B_SET && targetPos > loopPointB) {
         targetPos = static_cast<int>(loopPointA);
     } else {
         if (const int maxPos = ui->positionSlider->maximum(); targetPos >= maxPos) {
             targetPos--;
-        } else if (targetPos < 0) {
-            targetPos = 0;
         }
     }
 
