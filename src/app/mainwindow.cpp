@@ -801,20 +801,52 @@ void MainWindow::on_positionSlider_sliderReleased() const {
 }
 
 void MainWindow::setPosition(const int offset) const {
-    const int currentPos = ui->positionSlider->value();
-    int targetPos = currentPos + offset;
+    if (const auto &info = SoundManager::getInstance().info;
+        !info->getSeekable() || !info->isLocalFilePath) {
+        return;
+    }
+
+    int targetPos;
+
+    // offset is 0 for seeks to absolute position
+    if (offset == 0) {
+        targetPos = ui->positionSlider->value();
+    } else {
+        targetPos = currentMs + offset;
+    }
 
     if (targetPos < 0) {
         targetPos = 0;
     }
 
-    if (loopPointsState == B_SET && targetPos >= loopPointB) {
-        targetPos = static_cast<int>(loopPointA);
+    if (loopPointsState == B_SET) {
+        if (targetPos >= loopPointB) {
+            targetPos = static_cast<int>(loopPointA);
+        }
     } else {
-        if (const int maxPos = ui->positionSlider->maximum(); targetPos >= maxPos) {
-            targetPos--;
+        // maxPos is 0 if track length is 0 too or unknown (i.e. songLengthMs is -1)
+        const int maxPos = ui->positionSlider->maximum();
+
+        if (offset == 0) {
+            // maxPos shouldn't be never 0 since slider is disabled
+            if (maxPos == 0) [[unlikely]] {
+                return;
+            }
+
+            // targetPos shouldn't be never higher than maxPos since cursor can't go over the slider right edge
+            if (targetPos >= maxPos) [[unlikely]] {
+                targetPos = maxPos;
+            }
+        } else {
+            // if track length is available do not seek beyond its end
+            if (maxPos != 0 && targetPos >= maxPos) {
+                targetPos = maxPos;
+            }
         }
     }
+
+    // TODO when track length is unknown seek forward then backward will not start from beginning
+    // TODO test with multiple plugins
 
     SoundManager::getInstance().setPosition(targetPos, FMOD_TIMEUNIT_MS);
     logDebugQ("Set position to " + QString::number(targetPos), getClassName());
@@ -1141,7 +1173,7 @@ void MainWindow::refreshInfoNetworkStream() {
 }
 
 void MainWindow::timerProgress() {
-    unsigned int currentMs = 0;
+    currentMs = 0;
     auto &sm = SoundManager::getInstance();
     const auto info = sm.info;
 
@@ -1200,6 +1232,7 @@ void MainWindow::timerProgress() {
     }
 
     if (playStarted) {
+        // TODO >= ?
         if (loopPointsState == B_SET && currentMs > loopPointB) {
             setPosition(loopPointA - loopPointB);
             return;
@@ -1956,6 +1989,7 @@ void MainWindow::playSongAtRow(int rowProvided) {
      * prevents delays in displaying full track metadata
      */
     if (!sm.info->isLocalFilePath) {
+        // bypass MainWindow::setPosition which denies network stream seeks
         sm.setPosition(0, FMOD_TIMEUNIT_MS);
     }
 
@@ -2079,7 +2113,7 @@ void MainWindow::playSongAtRow(int rowProvided) {
     QList<QListWidgetItem *> l = ui->listWidget->findItems(currentPlaylist, Qt::MatchExactly);
     l.at(0)->setForeground(QColor(colorMain.left(7)));
 
-    ui->positionSlider->setEnabled(sm.info->getSeekable());
+    ui->positionSlider->setEnabled(sm.info->isLocalFilePath && sm.info->getSeekable());
 
     updateSamplesAndInstruments();
 

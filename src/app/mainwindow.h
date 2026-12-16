@@ -523,6 +523,7 @@ private:
     DropWidget dropWidget;
     static const QString VERSION;
 
+    unsigned int currentMs;
     int refreshInfoTimer;
 
     bool allowOnlyOneInstance;
