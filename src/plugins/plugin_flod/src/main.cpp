@@ -79,7 +79,7 @@ F_EXPORT FMOD_CODEC_DESCRIPTION * F_CALL FMODGetCodecDescription() {
 #endif
 
 static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD_CREATESOUNDEXINFO *userexinfo) {
-    logDebug("Try", PLUGIN_fmod_NAME);
+    logDebug("Try", PLUGIN_flod_NAME);
 
     auto plugin = new pluginFlod(codec);
     plugin->info = static_cast<Info *>(userexinfo->userdata);
