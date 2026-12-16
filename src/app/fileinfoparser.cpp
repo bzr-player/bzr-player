@@ -195,6 +195,7 @@ void FileInfoParser::updateFileInfo(QTableWidget *tableInfo, const PlaylistItem 
             break;
         case PLUGIN_libopenmpt:
             addInfo(tableInfo, &row, "Title", fromUtf8OrLatin1(info->title));
+            addInfo(tableInfo, &row, "Artist", fromUtf8OrLatin1(info->artist));
             addInfo(tableInfo, &row, "Tracker", fromUtf8OrLatin1(info->fileFormatSpecific));
             addInfo(tableInfo, &row, "Container Format", fromUtf8OrLatin1(info->containerFileformats));
             addInfo(tableInfo, &row, "Channels", QString::number(info->numChannels));

@@ -194,7 +194,7 @@ static FMOD_RESULT F_CALL open(FMOD_CODEC_STATE *codec, FMOD_MODE usermode, FMOD
         info->numSamples = plugin->mod->get_num_samples();
         info->numInstruments = plugin->mod->get_num_instruments();
         info->title = plugin->mod->get_metadata("title");
-
+        info->artist = plugin->mod->get_metadata("artist");
         info->comments = plugin->mod->get_metadata("message_raw");
 
         info->numSubsongs = plugin->mod->get_num_subsongs();
