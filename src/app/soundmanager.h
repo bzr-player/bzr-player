@@ -53,6 +53,8 @@ public:
 
     void setFmodPreBufferingMs(unsigned int ms);
 
+    unsigned int getCurrentMs();
+
     unsigned int getPosition(FMOD_TIMEUNIT) const;
 
     unsigned int getLength() const;
