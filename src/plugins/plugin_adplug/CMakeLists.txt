@@ -43,7 +43,7 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE CONFIG_FILENAME="${CONFIG_FIL
 target_compile_definitions(${PROJECT_NAME} PRIVATE PLUGIN_CONFIGS_DIR="${PLUGIN_CONFIGS_DIR}")
 target_compile_definitions(${PROJECT_NAME} PRIVATE stricmp=strcasecmp)
 
-target_link_libraries(${PROJECT_NAME} PRIVATE logger libbinio)
+target_link_libraries(${PROJECT_NAME} PRIVATE libbinio logger)
 
 set_target_properties(${PROJECT_NAME} PROPERTIES
         OUTPUT_NAME "${PROJECT_NAME}"
