@@ -2694,6 +2694,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
         ui->groupBoxHighlyQuixotic->setHidden(true);
+        ui->groupBoxHighlyTheoretical->setHidden(true);
         ui->groupBoxHivelytracker->setHidden(true);
         ui->groupBoxJaytrax->setHidden(true);
         ui->groupBoxKlystron->setHidden(true);
@@ -2717,6 +2718,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
         ui->groupBoxHighlyQuixotic->setHidden(true);
+        ui->groupBoxHighlyTheoretical->setHidden(true);
         ui->groupBoxHivelytracker->setHidden(true);
         ui->groupBoxJaytrax->setHidden(true);
         ui->groupBoxKlystron->setHidden(true);
@@ -2740,6 +2742,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
         ui->groupBoxHighlyQuixotic->setHidden(true);
+        ui->groupBoxHighlyTheoretical->setHidden(true);
         ui->groupBoxHivelytracker->setHidden(true);
         ui->groupBoxJaytrax->setHidden(true);
         ui->groupBoxKlystron->setHidden(true);
@@ -2763,6 +2766,7 @@ void settingsWindow::on_tableWidgetPlugins_itemClicked(QTableWidgetItem *item) c
         ui->groupBoxGameMusicEmu->setHidden(true);
         ui->groupBoxHighlyExperimental->setHidden(true);
         ui->groupBoxHighlyQuixotic->setHidden(true);
+        ui->groupBoxHighlyTheoretical->setHidden(true);
         ui->groupBoxHivelytracker->setHidden(true);
         ui->groupBoxJaytrax->setHidden(true);
         ui->groupBoxKlystron->setHidden(true);
