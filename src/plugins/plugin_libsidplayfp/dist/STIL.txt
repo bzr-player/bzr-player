@@ -1,6 +1,6 @@
 ##############################################################################
 #
-#  STIL v85 - SID Tune Information List (June 28, 2026)
+#  STIL v86 - SID Tune Information List (December 25, 2026)
 #
 #  If you want to contribute to the STIL, read the STIL.faq first.
 #  Questions, comments? See the STIL FAQ for details.
@@ -19,44 +19,6 @@
 /DEMOS/0-9/12345.sid
   TITLE: 1.2.3.4.5.6.7.8
  ARTIST: Ken Laszlo
-
-/DEMOS/0-9/128_Byte_Blues_BASIC.sid
-COMMENT: "When I first had a look at the 512b/1k Tiny SID compo, I thought it'd
-         be a great way to get back into doing some assembly language on the
-         C=64 (which I haven't done for a long time). I spent a fair amount of
-         time thinking of the best way to reduce the size and decided that one
-         of the best ways would be to really challenge myself and to squeeze
-         some music out of 128 bytes just for fun.
-         I really wanted to feature the nature of the C=64, so I thought about
-         several ways to best store the note and instrument data. After a few
-         sketches, I found that I seemed to be wasting a lot of space trying to
-         store both the note and duration data, so I decided that the best way
-         would be to derive the notes and durations directly from the C=64
-         memory and just index into a basic blues scale and generate some
-         music. It took a bit of playing around with techniques, but I found
-         that utilizing individual bits to step up or down within the scale
-         generated the most musical results. Somewhat of a 1-bit DPCM technique
-         except for successive music notes in a scale instead of successive
-         samples. So, the code basically cycles through the bits which are
-         displayed in the screen memory and uses them to generate the notes.
-         The note duration is set by combining the jiffy clock and the cursor
-         countdown to give some flex to the tempo. I found that staying in one
-         note sequence was boring, so I made it step through two blues scales.
-         I tried to squeeze out more space by removing the low byte of the
-         frequency but found that it either made the music too out of tune or
-         too high in pitch. I also attempted to add a second voice, but ran out
-         of space. I really liked the idea of adding something to watch while
-         it's playing, so the colours change as it is reading through the bytes
-         of screen memory. Rolling the bits of screen memory had the additional
-         benefit that the bytes would return to their original form after
-         passing over them eight times when the sequence repeats. Since the
-         tempo is partially derived from the cursor blink, it is possible to
-         change the tempo while moving the cursor. The sequence of notes can
-         also be modified by typing in the upper portion of the screen.
-         It should sound fine on any C=64 (NTSC/PAL), SID (6581/8580) or good
-         emulator (VICE, PowerPC etc..). I've had great fun working on this
-         piece and hope others have fun listening and playing around with it as
-         well." (Freaky DNA)
 
 /DEMOS/0-9/1988_Carat_tune_1.sid
   TITLE: Fourth Rendez-Vous [from Rendez-Vous]
@@ -365,6 +327,10 @@ COMMENT: "First song in Goattracker. Just a test, really, as I haven't
   TITLE: Bohemian Rhapsody [from A Night At The Opera]
  ARTIST: Queen
 
+/DEMOS/A-F/Breakout.sid
+  TITLE: Breakout [from the PS3 game 3D Dot Game Heroes]
+ ARTIST: Shinji Hosoe, Ayako Saso, Shoichiro Sakamoto, Teruo Taniguchi, Norihiro Hurukawa
+
 /DEMOS/A-F/Brilliant.sid
   TITLE: Bryllyant
  ARTIST: Boytronic
@@ -460,6 +426,10 @@ COMMENT: Later reused in the game "Zuul", (C) 1989 Game On/CP Verlag.
 
 /DEMOS/A-F/Catalysis.sid
 COMMENT: Won first place at the Revision 2026 oldskool music competition.
+
+/DEMOS/A-F/Catya_Dancing_Queen_tune_1.sid
+  TITLE: Scene [from the Swan Lake]
+ ARTIST: Pyotr Ilyich Tchaikovsky
 
 /DEMOS/A-F/Chameleon.sid
   TITLE: Chameleon
@@ -638,6 +608,13 @@ COMMENT: /MUSICIANS/T/TC/Anti-Nena_Demo_part_3.sid with added digis.
   TITLE: Dance at Night
  ARTIST: Chris Hülsbeck
 
+/DEMOS/A-F/Dance_of_the_Sugar_Plum_Fairy_10SID.sid
+COMMENT: This piece was performed live by the "Commodore 64 Orchestrion", a
+         setup of nine physical C64s and one C128, at the Commodore Retro eXpo,
+         held in Las Vegas from August 23 to 25, 2019.
+  TITLE: Dance of the Sugar-Plum Fairy [from The Nutcracker]
+ ARTIST: Pyotr Ilyich Tchaikovsky
+
 /DEMOS/A-F/Daniel.sid
   TITLE: Daniel [from Don't Shoot Me I'm Only the Piano Player]
  ARTIST: Elton John & Bernie Taupin
@@ -687,6 +664,10 @@ COMMENT: Small segments of "Smoke on the Water" plays throughout this tune.
   TITLE: Top Gun Anthem [from the movie] (0:30-0:45)
  ARTIST: Harold Faltermeyer
 
+/DEMOS/A-F/Destroy_part_4.sid
+  TITLE: Noisy Pillars, Tune #1
+ ARTIST: Jeroen Tel
+
 /DEMOS/A-F/Deutschland_Nationalhymne_BASIC.sid
   TITLE: Deutschlandlied (German National Anthem)
  ARTIST: Franz Joseph Haydn (music), A. H. Hoffmann von Fallersleben (lyrics)
@@ -731,6 +712,15 @@ COMMENT: /MUSICIANS/B/Barrett_Steve/Ultimate_Combat_Mission.sid with added digis
 
 /DEMOS/A-F/Dinner_for_2.sid
 COMMENT: Voices sampled from the comedy sketch "Dinner for One".
+
+/DEMOS/A-F/Divine.sid
+  TITLE: I Touch Myself
+ ARTIST: Divinyls
+
+/DEMOS/A-F/Dixie.sid
+  TITLE: Dixie Land
+ ARTIST: Daniel Emmett
+COMMENT: Covers /MUSICIANS/B/Butterfield_Jim/M3_Dixie_BASIC.sid
 
 /DEMOS/A-F/Dixie_on_My_Mind.sid
   TITLE: Dixie On My Mind
@@ -813,6 +803,10 @@ COMMENT: /MUSICIANS/R/Red_Kimmel_Jeroen/Crazy_Sample_II.sid, with added digis.
 COMMENT: Edit of /MUSICIANS/B/Barrett_Steve/Egg_in_Space.sid tune #2, with
          added digidrums.
 
+/DEMOS/A-F/Ein_Rose.sid
+  TITLE: Es ist ein Ros entsprungen
+ ARTIST: Traditional German
+
 /DEMOS/A-F/Eine_Kleine.sid
   TITLE: Allegro [from Eine kleine Nachtmusik]
  ARTIST: Wolfgang Amadeus Mozart
@@ -885,6 +879,10 @@ COMMENT: Heavily inspired by this tune.
   TITLE: Every Breath You Take [from Synchronicity]
  ARTIST: The Police
 
+/DEMOS/A-F/Everybody_in_the_Place_BASIC.sid
+  TITLE: Everybody In The Place (Fairground Remix)
+ ARTIST: The Prodigy
+
 /DEMOS/A-F/Ey-Iran.sid
   TITLE: Ey Iran
  ARTIST: Ruhollah Khaleghi (music), Hossein Gol-e-Golab (lyrics)
@@ -940,7 +938,7 @@ COMMENT: Almost the same as /DEMOS/G-L/Last_Fire.sid with added digis.
 
 /DEMOS/A-F/Fantastik_Kode_3_tune_2.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /DEMOS/A-F/Fantasy_of_My_remix.sid
 COMMENT: /MUSICIANS/K/Kosa/Fantasy_of_My.sid with added digis, mixed by TSD.
@@ -1149,12 +1147,19 @@ COMMENT: Although previously attributed to Johann Sebastian Bach
  ARTIST: Carl Philipp Emanuel Bach
 
 /DEMOS/Commodore/SX-64_Demo.sid
+(#1)
+  TITLE: Almost Like Being in Love [from the musical Brigadoon]
+ ARTIST: Frederick Loewe (music), Alan Jay Lerner (lyrics)
 (#2)
   TITLE: Jesu, Joy of Man's Desiring (Cantata, BWV 147)
  ARTIST: Johann Sebastian Bach
 (#3)
   TITLE: Wachet auf, ruft uns die Stimme (BWV 645)
  ARTIST: Johann Sebastian Bach
+(#4)
+  TITLE: March in F major, Warb A 22 (BWV Anh. 131)
+ ARTIST: Johann Christian Bach
+COMMENT: Listed as "Choral" on the demo menu.
 
 ### /DEMOS/G-L ###############################################################
 
@@ -1273,6 +1278,10 @@ COMMENT: Inspired by the soundtrack.
   TITLE: Hello [from Can't Slow Down]
  ARTIST: Lionel Richie
 
+/DEMOS/G-L/Hello_Peace_Peace_Hello.sid
+  TITLE: HELLO PEACE (Peace Hello)
+ ARTIST: Moe Nellow [from Italian Amateur]
+
 /DEMOS/G-L/Here_Iz_Tpl.sid
   TITLE: Street Tuff
  ARTIST: Double Trouble & Rebel MC
@@ -1314,6 +1323,11 @@ COMMENT: Remix of /MUSICIANS/K/Keding_John/Microsleep_tune_02.sid
   TITLE: Jack Your Body
  ARTIST: Steve "Silk" Hurley
 
+/DEMOS/G-L/Hysteria.sid
+  TITLE: Hysteria [from Absolution]
+ ARTIST: Muse
+COMMENT: Won first place at Flashparty 2026 music competition.
+
 /DEMOS/G-L/I_Hab_Dich_Lieb.sid
   TITLE: Über den Wolken [from Wie vor Jahr und Tag]
  ARTIST: Reinhard Mey
@@ -1352,19 +1366,19 @@ COMMENT: See also /DEMOS/M-R/Music_4.sid
 
 /DEMOS/G-L/Instrumental_Compositions.sid
 (#1)
-  TITLE: <?>
+  TITLE: Méthode complète pour la guitare, Op. 59: Prelude in A minor
  ARTIST: Matteo Carcassi
 (#2)
   TITLE: Op 48 No 24 - Studio in A, Allegro
  ARTIST: Mauro Giuliani
 (#3)
-  TITLE: <?>
+  TITLE: XXX sehr leichte Uebungs-Stücke für die Guitare, Op. 39, No. 4
  ARTIST: Anton Diabelli
 (#4)
-  TITLE: <?>
+  TITLE: 31 Leçons et Exercices, No. 5: 3e Leçon
  ARTIST: Napoleon Coste
 (#5)
-  TITLE: <?>
+  TITLE: 24 Pièces pour guitarre seule, Op. 121, No. 6: Anglaise
  ARTIST: Ferdinando Carulli
 (#6)
   TITLE: Op 114, Ventiquattro Preludi (24 Preludes)- No 2 in G
@@ -1691,6 +1705,10 @@ COMMENT: Edit of /MUSICIANS/Y/Yaemon/Intro_Song.sid
   TITLE: Bring Me Edelweiss
  ARTIST: Edelweiss
 
+/DEMOS/M-R/Me_das_cada_dia_mas.sid
+  TITLE: Me das cada día más
+ ARTIST: Valeria Lynch
+
 /DEMOS/M-R/Meet_the_Top.sid
   TITLE: Comic Bakery, Tune #1
  ARTIST: Martin Galway
@@ -1715,7 +1733,7 @@ COMMENT: Edit of /MUSICIANS/S/Surtax/Only_a_Beat.sid
  ARTIST: Felix Mendelssohn Bartholdy
 
 /DEMOS/M-R/Menuet_Visee_BASIC.sid
-  TITLE: Menuet <?>
+  TITLE: Menuet in E minor (Livre de pièces pour la guitarre, 1686)
  ARTIST: Robert de Visée
 
 /DEMOS/M-R/Merry_Christmas_BASIC.sid
@@ -1788,6 +1806,10 @@ COMMENT: Edit of /MUSICIANS/S/Sequencer/Terrestrial.sid
   TITLE: Muh!
  ARTIST: Matterhorn Project
 
+/DEMOS/M-R/Muse.sid
+  TITLE: Muse [from Guitars]
+ ARTIST: Mike Oldfield
+
 /DEMOS/M-R/Music_4.sid
   TITLE: Inspector Gadget title [from the cartoon series] (0:57-1:09)
  ARTIST: Shuki Levy
@@ -1815,7 +1837,12 @@ COMMENT: TSM is short for "The Scientific Man".
 
 /DEMOS/M-R/Musicbox.sid
 (#3)
-  TITLE: Rondo alla turca [from Piano Sonata No. 11 A major KV 331]
+  TITLE: Piano Sonata in A major, K. 331: III. Alla turca (0:00-0:59)
+ ARTIST: Wolfgang Amadeus Mozart
+  TITLE: Piano Sonata in C major, K. 545: I. Allegro (1:08-1:16)
+ ARTIST: Wolfgang Amadeus Mozart
+COMMENT: The opening four bars, transposed down a tritone.
+  TITLE: Piano Sonata in A major, K. 331: III. Alla turca (1:32-2:31)
  ARTIST: Wolfgang Amadeus Mozart
 
 /DEMOS/M-R/Muso_64.sid
@@ -1982,6 +2009,10 @@ COMMENT: Covers /MUSICIANS/C/Cooksey_Mark/Paperboy.sid, Tune #5.
   TITLE: Brotherly Love [from the movie Pari e Dispari]
  ARTIST: Oliver Onions
 
+/DEMOS/M-R/Parodius_NES_FM_2SID.sid
+COMMENT: Covers various tunes from the NES game "Parodius" by Hiroshi Takeyasu
+         and Tomoya Tomita.
+
 /DEMOS/M-R/Party_Songs.sid
 (#1)
   TITLE: Auld Lang Syne
@@ -2107,17 +2138,20 @@ COMMENT: Tunes #2-4 played in sequence.
  ARTIST: Chris Hülsbeck
 
 /DEMOS/M-R/Polimus_BASIC.sid
+COMMENT: Each subtune takes 11 to 17 seconds to start.
 (#1)
   TITLE: The Entertainer
  ARTIST: Scott Joplin
 (#2)
-  TITLE: Minuetto
- ARTIST: Johann Sebastian Bach
+  TITLE: Minuet in G major
+ ARTIST: Christian Petzold
+COMMENT: Although previously attributed to Johann Sebastian Bach
+         (BWV Anh. 114), it's now believed to be composed by Christian Petzold.
 (#3)
-  TITLE: Perelisa
+  TITLE: Für Elise
  ARTIST: Ludwig van Beethoven
 (#4)
-  TITLE: Invenzione
+  TITLE: Two-Part Invention No. 8, in F major (BWV 779)
  ARTIST: Johann Sebastian Bach
 
 /DEMOS/M-R/Poop_Nukem_3D.sid
@@ -2710,6 +2744,10 @@ COMMENT: Remix of /MUSICIANS/H/Huelsbeck_Chris/Being_Boiled.sid
  ARTIST: Keith Miller
 COMMENT: Covers /GAMES/A-F/Cauldron.sid, Tune #1.
 
+/DEMOS/S-Z/Trick_Theme.sid
+  TITLE: The Trick [from the CD single Breathe]
+ ARTIST: The Prodigy
+
 /DEMOS/S-Z/Trumpet_Fiesta.sid
   TITLE: Trumpet Fiesta
  ARTIST: Edrich Siebert
@@ -2952,6 +2990,12 @@ COMMENT: Winter song commonly referred to as Christmas song "Jingle Bells".
  ARTIST: Henry Mancini
 COMMENT: Doesn't follow the original very well.
 
+/DEMOS/S-Z/Yakkity_Sax.sid
+  TITLE: Yakety Sax [from Yakety Sax]
+ ARTIST: James Rich & Boots Randolph
+COMMENT: Best known as the title theme to the comedy TV series "The Benny Hill
+         Show".
+
 /DEMOS/S-Z/Yardies_Intro.sid
   TITLE: Maniac Mansion, Tune #1 [from the game]
  ARTIST: Chris Grigg & David Lawrence
@@ -3170,7 +3214,7 @@ COMMENT: Edit of /DEMOS/A-F/Exalt_01.sid
  ARTIST: Johann Sebastian Bach
 
 /DEMOS/UNKNOWN/Bach_Tribute.sid
-  TITLE: <?>
+  TITLE: Partita No. 1 in B-flat major (BWV 825)
  ARTIST: Johann Sebastian Bach
 
 /DEMOS/UNKNOWN/Bagpipes_BASIC.sid
@@ -3405,6 +3449,12 @@ COMMENT: Swedish Christmas song.
   TITLE: Delta, Tune #12
  ARTIST: Rob Hubbard
 
+/DEMOS/UNKNOWN/Demo1.sid
+(#7)
+COMMENT: Jumps to tune #1 at 0:58.
+(#13)
+COMMENT: Jumps to tune #5 at 0:20.
+
 /DEMOS/UNKNOWN/Demo_Maker_De_Luxe_tune_17.sid
   TITLE: Theme from Peter Gunn [from the TV series]
  ARTIST: Henry Mancini
@@ -3498,6 +3548,10 @@ COMMENT: Based on the same melody as /MUSICIANS/M/Mueller_Markus/ERT_Music_BASIC
   TITLE: Scorpion, Tune #1
  ARTIST: Marcel Donné (Mad)
 COMMENT: Edit of /MUSICIANS/M/Mad_Donne_Marcel/Scorpion.sid
+
+/DEMOS/UNKNOWN/Entertainer.sid
+  TITLE: The Entertainer
+ ARTIST: Scott Joplin
 
 /DEMOS/UNKNOWN/Entertainer_BASIC.sid
   TITLE: The Entertainer
@@ -4312,6 +4366,14 @@ COMMENT: Mixes /MUSICIANS/H/Huelsbeck_Chris/Dance_at_Night.sid
   TITLE: <?> [from the Atari ST/E demo Techtron]
  ARTIST: AN Cool / The Carebears
 
+/DEMOS/UNKNOWN/Tenochca_Music.sid
+(#3)
+COMMENT: Jumps to tune #1 at 0:21.
+
+/DEMOS/UNKNOWN/Theme_001.sid
+  TITLE: Monty on the Run, Tune #1
+ ARTIST: Rob Hubbard
+
 /DEMOS/UNKNOWN/Theme_Pennylane.sid
   TITLE: Penny Lane [from Magical Mystery Tour]
  ARTIST: The Beatles
@@ -4351,6 +4413,10 @@ COMMENT: First part appears to be taken from
  ARTIST: Harold Faltermeyer
   TITLE: Living on Video [from Living on Video] (2:54)
  ARTIST: Trans-X
+
+/DEMOS/UNKNOWN/Tribute_to_the_Coach.sid
+  TITLE: Titles [from the movie Chariots of Fire]
+ ARTIST: Vangelis
 
 /DEMOS/UNKNOWN/Tune_BASIC.sid
   TITLE: Dance of the Cuckoos
@@ -4984,6 +5050,10 @@ COMMENT: The most famous of Brahms' Hungarian Dances, was actually based on the
 /DEMOS/UNKNOWN/Master_Composer/Down_Under.sid
   TITLE: Down Under [from Business as Usual]
  ARTIST: Men At Work
+
+/DEMOS/UNKNOWN/Master_Composer/Drink_Coca-Cola.sid
+  TITLE: I'd Like to Teach the World to Sing (In Perfect Harmony)
+ ARTIST: The Hillside Singers
 
 /DEMOS/UNKNOWN/Master_Composer/ET_Theme.sid
   TITLE: E.T. [from the movie]
@@ -6885,6 +6955,10 @@ COMMENT: Shorter version of tune #22.
  ARTIST: Giuseppe Verdi
 
 /GAMES/A-F/Alf_the_First_Adventure.sid
+(#1)
+  TITLE: The Cascades
+ ARTIST: Scott Joplin
+COMMENT: The start of the second strain, with a different ending.
 (#2)
   TITLE: Charge
  ARTIST: Tommy Walker
@@ -7067,6 +7141,9 @@ COMMENT: The morse code is supposed to spell out "SOS", but there is no
 (#10)
   TITLE: Anitra's Dance [from Peer Gynt]
  ARTIST: Edvard Grieg
+(#13)
+  TITLE: Marche Militaire No. 1, D. 733
+ ARTIST: Franz Schubert
 
 /GAMES/A-F/Asteroid_Run.sid
   TITLE: The Entertainer
@@ -7083,16 +7160,6 @@ COMMENT: The morse code is supposed to spell out "SOS", but there is no
 /GAMES/A-F/Astro_Chase.sid
   TITLE: The Festival Overture: The Year 1812, Op. 49
  ARTIST: Pyotr Ilyich Tchaikovsky
-
-/GAMES/A-F/Attack_of_the_Mutant_Ninja_Blueberries.sid
-   NAME: Attack of the Mutant Ninja Blueberries
-COMMENT: The earlier version of the game uses subtune #2 of
-         /MUSICIANS/F/Feekzoid/Last_Ninja_4_Loader_v2.sid instead.
-
-/GAMES/A-F/Attack_of_the_Mutant_Ninja_Blueberries_II.sid
-   NAME: Attack of the Mutant Ninja Blueberries II
-COMMENT: The earlier version of the game uses subtune #1 of
-         /MUSICIANS/F/Feekzoid/Last_Ninja_4_Loader_v2.sid instead.
 
 /GAMES/A-F/Attack_of_the_PETSCII_Robots.sid
 (#1)
@@ -7338,6 +7405,10 @@ COMMENT: Also known as "Brahms' Lullaby"
 (#2)
   TITLE: Danse macabre
  ARTIST: Camille Saint-Saëns
+(#3)
+  TITLE: Sandmännchen (Die Blümelein, sie schlafen)
+ ARTIST: Traditional
+COMMENT: The closing phrase of the German lullaby.
 
 /GAMES/A-F/Big_Ben.sid
 (#1)
@@ -7516,6 +7587,32 @@ COMMENT: Author's full name is Bartlomiej Wieczorkowski (Wieczór)
  ARTIST: Johann Sebastian Bach
 COMMENT: Later re-released as "Frankenstein Jr.", (C) 1987 Codemasters.
 
+/GAMES/A-F/Brightmoor.sid
+(#1)
+  TITLE: Morning Mood [from Peer Gynt]
+ ARTIST: Edvard Grieg
+(#2)
+  TITLE: Canon in D major
+ ARTIST: Johann Pachelbel
+(#3)
+  TITLE: Gymnop‚die No 1 [from Trois Gymnop‚dies]
+ ARTIST: Erik Satie
+(#4)
+  TITLE: Greensleeves
+ ARTIST: Unknown
+(#6)
+  TITLE: An die Freude [from Symphony No. 9 in D minor, Op. 125 "Choral"]
+ ARTIST: Ludwig van Beethoven
+(#9)
+  TITLE: Toccata [from Toccata and Fugue in D Minor (BWV 565)]
+ ARTIST: Johann Sebastian Bach
+(#10)
+  TITLE: Symphony No. 40, First Movement
+ ARTIST: Wolfgang Amadeus Mozart
+(#11)
+  TITLE: Symphony No. 5 in c-Moll Opus 67
+ ARTIST: Ludwig van Beethoven
+
 /GAMES/A-F/Bristles.sid
 (#1)
   TITLE: March [from The Nutcracker]
@@ -7602,7 +7699,7 @@ COMMENT: An old North Carolina folk song. Made famous by The Kingston Trio in 19
 
 /GAMES/A-F/Buzz_Off.sid
 (#2)
-  TITLE: All Around the Mulberry Bush
+  TITLE: Girls and Boys Come Out to Play
  ARTIST: Traditional
 (#4)
   TITLE: Flight of the Bumblebee [from opera The Tale of Tsar Saltan]
@@ -7764,7 +7861,7 @@ COMMENT: Andrea Carboni, the programmer of the game, said in an interview: "I
          his!!! Only the final track, the one that plays during the end titles
          (tune #6), remained untouched. Furthermore, I didn't write about this
          on the title screen, since actually the basic sound was created by
-         Michael anyway." (info comes from an interview at www.retrogaming.it)
+         Michael anyway." (Info comes from an interview with RetroGaming)
 (#1)
 COMMENT: Almost the same as /GAMES/M-R/Neverending_Story_II.sid, Tune #2.
 (#3)
@@ -7812,7 +7909,7 @@ COMMENT: Later used in the re-release "Excaliba", (C) 1985 Mastertronic.
 COMMENT: Some of the subtunes are intentionally out of the tune. This is to be
          in line with the prehistoric nature of the game.
 (#1)
-  TITLE: Bugler's Dream (0:31)
+  TITLE: Bugler's Dream (0:26)
  ARTIST: Leo Arnaud
 (#2)
   TITLE: Bugler's Dream
@@ -7823,15 +7920,54 @@ COMMENT: Some of the subtunes are intentionally out of the tune. This is to be
  ARTIST: Johann Sebastian Bach
 
 /GAMES/A-F/Cazaly.sid
+COMMENT: All tunes except #12 are team songs from the Australian Football League.
+(#1)
+  TITLE: Lily of Laguna
+ ARTIST: Leslie Stuart
+COMMENT: The tune of the Carlton club song.
+(#2)
+  TITLE: Goodbye, Dolly Gray
+ ARTIST: Paul Barnes
+COMMENT: The tune of the Collingwood club song.
+(#3)
+  TITLE: (Keep Your) Sunny Side Up
+ ARTIST: Ray Henderson
+COMMENT: The tune of the Essendon club song.
 (#4)
   TITLE: La Marseillaise (French National Anthem)
  ARTIST: Claude Joseph Rouget de Lisle
+COMMENT: Team song for Fitzroy Lions.
+(#5)
+  TITLE: Sons of the Sea
+ ARTIST: Felix McGlennon
+COMMENT: The tune of the Footscray club song.
 (#6)
   TITLE: March of the Toreadors [from opera Carmen]
  ARTIST: Georges Bizet
+COMMENT: Team song for Geelong as "We Are Geelong".
+(#7)
+  TITLE: The Yankee Doodle Boy
+ ARTIST: George M. Cohan
+COMMENT: The tune of the Hawthorn club song.
+(#8)
+  TITLE: You're a Grand Old Flag
+ ARTIST: George M. Cohan
+COMMENT: The tune of the Melbourne club song.
+(#9)
+  TITLE: A Wee Deoch-an-Doris
+ ARTIST: Harry Lauder
+COMMENT: The tune of the North Melbourne club song.
+(#10)
+  TITLE: Row, Row, Row
+ ARTIST: James V. Monaco
+COMMENT: The tune of the Richmond club song.
 (#11)
   TITLE: When the Saints Go Marching In
  ARTIST: American Traditional
+COMMENT: Team song for St Kilda.
+(#12)
+  TITLE: Up There Cazaly
+ ARTIST: Mike Brady
 
 /GAMES/A-F/Centurio.sid
 (#1)
@@ -7932,9 +8068,16 @@ COMMENT: Does not cover the arcade version.
 (#3)
   TITLE: Funeral March [from Sonate No. 2 in B flat minor Op. 35]
  ARTIST: Frédéric François Chopin
+(#4)
+  TITLE: Courante in F major, HWV 488
+ ARTIST: Georg Friedrich Händel
+COMMENT: Starts on the last eighth note of bar 6.
 (#6)
   TITLE: Sarabande
  ARTIST: Georg Friedrich Händel
+(#7)
+  TITLE: Divertimento in G major, Hob. XVI:8: IV. Allegro
+ ARTIST: Joseph Haydn
 (#8)
   TITLE: Entry of the Gladiators
  ARTIST: Julius Fucik
@@ -8079,6 +8222,10 @@ COMMENT: Also known as "The Army Goes Rolling Along".
   TITLE: Sailor's Hornpipe
  ARTIST: Traditional
 
+/GAMES/A-F/Conflict_in_Vietnam.sid
+  TITLE: The Ballad of the Green Berets
+ ARTIST: Barry Sadler & Robin Moore
+
 /GAMES/A-F/Congo_Bongo.sid
 COMMENT: Covers arcade music.
 
@@ -8175,6 +8322,10 @@ COMMENT: Same as /GAMES/G-L/Lost_in_the_Labyrinth_BASIC.sid, Tune #1
  ARTIST: Modest Petrovich Mussorgsky
 
 /GAMES/A-F/Crystal_Castles_1984.sid
+(#2)
+  TITLE: Für Elise, WoO 59
+ ARTIST: Ludwig van Beethoven
+COMMENT: Just the first nine notes, played by all three voices.
 (#3)
   TITLE: Magic Hat [from the arcade game Crystal Castles]
  ARTIST: <?>
@@ -8187,6 +8338,14 @@ COMMENT: Same as /GAMES/G-L/Lost_in_the_Labyrinth_BASIC.sid, Tune #1
 
 /GAMES/A-F/Crystal_Castles_1986.sid
 COMMENT: Covers the arcade version.
+(#1)
+  TITLE: Mephisto-Walzer Nr. 1, S. 514
+ ARTIST: Franz Liszt
+COMMENT: Based on the Più mosso passage, as in the arcade game.
+(#3)
+  TITLE: Rondo a capriccio in G major, Op. 129 (Rage Over a Lost Penny)
+ ARTIST: Ludwig van Beethoven
+COMMENT: The quotation starts at bar 107.
 (#4)
   TITLE: March [from The Nutcracker]
  ARTIST: Pyotr Ilyich Tchaikovsky
@@ -8402,6 +8561,11 @@ COMMENT: Winter song commonly referred to as Christmas song "Jingle Bells".
 (#4)
   TITLE: March of the Toreadors [from opera Carmen]
  ARTIST: Georges Bizet
+(#5)
+  TITLE: Carmen: Prélude to Act I
+ ARTIST: Georges Bizet
+COMMENT: The melody starts four notes into tune #4, but the rhythm starts at
+         the beginning of #4.
 
 /GAMES/A-F/Dragons_Lair.sid
 (#1)
@@ -8419,6 +8583,14 @@ COMMENT: Covers the arcade version by Chris Stone.
 /GAMES/A-F/Drelbs.sid
   TITLE: Wilder Reiter
  ARTIST: Robert Schumann
+
+/GAMES/A-F/Dune_2.sid
+(#1)
+  TITLE: Paul's Dream [from the movie Dune]
+ ARTIST: Hans Zimmer
+(#2)
+  TITLE: Spice Melange [from the PC game Dune II: The Building of a Dynasty]
+ ARTIST: Frank Klepacki
 
 /GAMES/A-F/Dynamite_Dan.sid
 (#1)
@@ -8556,9 +8728,25 @@ COMMENT: Covers the arcade version by Data East USA.
    NAME: Sesam Song
 
 /GAMES/A-F/Firequest.sid
+(#1)
+  TITLE: Les Récréations des Commençans, Op. 21, No. 17: Allegretto in A major
+ ARTIST: Matteo Carcassi
+(#2)
+  TITLE: Méthode complète, Op. 241: Allegretto in E major
+ ARTIST: Ferdinando Carulli
+COMMENT: No. 14 of the 44 progressive pieces in the Launer edition.
+(#3)
+  TITLE: Le Papillon, Op. 50, No. 5: Allegretto in A minor
+ ARTIST: Mauro Giuliani
 (#5)
   TITLE: Prelude in C minor (BWV 999)
  ARTIST: Johann Sebastian Bach
+(#6)
+  TITLE: Les Récréations des Commençans, Op. 21, No. 22: Rondo in D major
+ ARTIST: Matteo Carcassi
+(#7)
+  TITLE: Les Récréations des Commençans, Op. 21, No. 12: Minuetto in C major
+ ARTIST: Matteo Carcassi
 
 /GAMES/A-F/Five_a_Side.sid
 (#1)
@@ -8598,6 +8786,17 @@ COMMENT: Covers the arcade version by Data East USA.
 (#3)
   TITLE: Sinfonia III (BWV 789)
  ARTIST: Johann Sebastian Bach
+
+/GAMES/A-F/Flunky.sid
+(#1)
+  TITLE: Sailor's Hornpipe
+ ARTIST: Traditional
+(#4)
+  TITLE: Rule Britannia
+ ARTIST: Thomas Arne (music), James Thompson (lyrics)
+(#5)
+  TITLE: God Save the King/Queen (The National Anthem of the U.K.)
+ ARTIST: Traditional
 
 /GAMES/A-F/Flying_Shark.sid
 (#1)
@@ -8646,6 +8845,13 @@ COMMENT: Covers the arcade version by Data East USA.
 (#3)
   TITLE: Musette in D major [from The Anna Magdalena Notebooks]
  ARTIST: Johann Sebastian Bach
+(#5)
+  TITLE: La Fête de village, Gavotte en rondeau (Suite V, 1724)
+ ARTIST: Jean-François Dandrieu
+COMMENT: Starts with the first couplet. The refrain comes in at 0:15.
+(#7)
+  TITLE: The Tale of Tsar Saltan: Flight of the Bumblebee
+ ARTIST: Nikolai Rimsky-Korsakov
 (#9)
   TITLE: Happy Days Are Here Again (0:00)
  ARTIST: J. Yellen & M. Ager
@@ -8807,6 +9013,14 @@ COMMENT: This is a rip of the USA version of Nemesis, and the tunes play
 /GAMES/G-L/Grand_Slam_Baseball.sid
   TITLE: Take Me Out to the Ball Game
  ARTIST: Albert Von Tilzer & Jack Norworth
+
+/GAMES/G-L/Greatest_American_Hero_V1.sid
+  TITLE: Believe It or Not [from the TV show The Greatest American Hero]
+ ARTIST: Mike Post, Stephen Geyer, performed by Joey Scarbury
+
+/GAMES/G-L/Greatest_American_Hero_V2.sid
+  TITLE: Believe It or Not [from the TV show The Greatest American Hero]
+ ARTIST: Mike Post, Stephen Geyer, performed by Joey Scarbury
 
 /GAMES/G-L/Gremlins.sid
 COMMENT: Covers the Atari 5200 version by Robert Vieira.
@@ -9414,6 +9628,14 @@ COMMENT: Also reuses /GAMES/G-L/Kick_of_the_Spear.sid
 (#1)
   TITLE: Prelude in C major, BWV 939 [from 5 Kleine Präludien]
  ARTIST: Johann Sebastian Bach
+(#2)
+  TITLE: Prelude in C major, BWV 939
+ ARTIST: Johann Sebastian Bach
+COMMENT: The end of tune #1, starting in bar 12.
+(#3)
+  TITLE: Prelude in C major, BWV 939
+ ARTIST: Johann Sebastian Bach
+COMMENT: The last few beats of tunes #1 and #2.
 
 /GAMES/G-L/Kiss_Me.sid
   TITLE: Romance in F major op. 50 for violin and orchestra
@@ -9705,6 +9927,16 @@ COMMENT: Very loose cover of arcade original.
  ARTIST: Traditional, Patrick Gilmore (lyrics)
 
 /GAMES/M-R/Magic_House.sid
+(#1)
+  TITLE: Die Zauberflöte, K. 620, Act I: Das klinget so herrlich
+ ARTIST: Wolfgang Amadeus Mozart
+COMMENT: The glockenspiel part in the Act I finale.
+(#2)
+  TITLE: Eine kleine Nachtmusik, K. 525: III. Menuetto (0:00)
+ ARTIST: Wolfgang Amadeus Mozart
+COMMENT: Includes the Trio and the return of the Menuetto.
+  TITLE: Eine kleine Nachtmusik, K. 525: IV. Rondo (1:18)
+ ARTIST: Wolfgang Amadeus Mozart
 (#3)
   TITLE: Symphony No. 5 in c-Moll Opus 67
  ARTIST: Ludwig van Beethoven
@@ -9833,9 +10065,34 @@ COMMENT: "It was me who created the music for Manic Miner on the C64 - being a
 COMMENT: Same melody as /DEMOS/A-F/Fizzy_Pop.sid
 
 /GAMES/M-R/Mediator.sid
+(#1)
+  TITLE: Sir Roger de Coverley
+ ARTIST: Traditional
+COMMENT: English country dance.
+(#2)
+  TITLE: Waltz in A-flat major, Op. 39, No. 15
+ ARTIST: Johannes Brahms
+(#3)
+  TITLE: Impromptu in B-flat major, D. 935, No. 3: Andante
+ ARTIST: Franz Schubert
 (#4)
-  TITLE: Spring Song, Op. 62, No. 2
+  TITLE: Spring Song, Op. 62, No. 6
  ARTIST: Felix Mendelssohn Bartholdy
+(#6)
+  TITLE: Albumblätter, Op. 124, No. 16: Schlummerlied
+ ARTIST: Robert Schumann
+(#7)
+  TITLE: Sandmännchen (Die Blümelein, sie schlafen)
+ ARTIST: Traditional
+COMMENT: The German lullaby, also set by Johannes Brahms in his
+         Volkskinderlieder, WoO 31, No. 4.
+(#8)
+  TITLE: Album für die Jugend, Op. 68, No. 18: Schnitterliedchen
+ ARTIST: Robert Schumann
+COMMENT: The last few bars.
+(#9)
+  TITLE: Feenreigen-Walzer in A-flat major, Op. 18, No. 1
+ ARTIST: Friedrich August Reissiger
 
 /GAMES/M-R/Memory_1985_BASIC.sid
   TITLE: Morning Has Broken
@@ -10213,9 +10470,8 @@ COMMENT: Game manual doesn't specify who actually did the music, but gives
          these credits: "Digitized Voices by Russell Lieblich, Glyn Anderson,
          Alex Leavens. Voice of David W. Lucas"
 (#1)
-  TITLE: American Patrol
- ARTIST: F.W. Meacham
-COMMENT: Covers the trio section.
+  TITLE: Columbia, the Gem of the Ocean
+ ARTIST: Thomas A'Becket, Sr
 
 /GAMES/M-R/Official_Father_Christmas_Game.sid
 (#1)
@@ -10264,6 +10520,11 @@ COMMENT: Badly out of rhythm.
   TITLE: I Believe In Father Christmas
  ARTIST: Greg Lake
 
+/GAMES/M-R/Outski.sid
+  TITLE: Pop Looks Bach [from the BBC TV programme Ski Sunday]
+ ARTIST: Sam Fonteyn
+COMMENT: Covers /MUSICIANS/B/Beben_Wally/Winter_Olympiad_88.sid, Tune #1.
+
 /GAMES/M-R/Pac-Man.sid
   TITLE: PuckMan [from the arcade game]
  ARTIST: Toshio Kai
@@ -10310,6 +10571,11 @@ COMMENT: Covers /MUSICIANS/V/Vogel_James/Swing_Low_Sweet_Chariot_BASIC.sid.
 (#1)
   TITLE: Ride of the Valkyries (1:52-2:04)
  ARTIST: Richard Wagner
+(#5)
+  TITLE: Prelude in D minor, BWV 554
+ ARTIST: Johann Sebastian Bach <?>
+COMMENT: One of the Eight Short Preludes and Fugues. The attribution to
+         Bach is doubtful.
 
 /GAMES/M-R/Pengo_BASIC.sid
   TITLE: Popcorn [from Music To Moog By]
@@ -10509,6 +10775,10 @@ COMMENT: In the game the tune didn't loop properly with an odd note.
 
 /GAMES/M-R/Pooyan.sid
 COMMENT: Covers the arcade version by Konami.
+(#1)
+  TITLE: Vetter Michel
+ ARTIST: Traditional
+COMMENT: North German folk song.
 (#2)
   TITLE: Humoresque Op. 101, No. 7 in G flat major
  ARTIST: Antonín Dvorák
@@ -11164,7 +11434,7 @@ COMMENT: Same as tune #14, but without a short gap between loops.
 
 /GAMES/S-Z/Skool_Daze.sid
 (#1)
-  TITLE: All Around the Mulberry Bush
+  TITLE: Girls and Boys Come Out to Play
  ARTIST: Traditional
 (#2)
   TITLE: Au clair de la lune
@@ -11190,6 +11460,9 @@ COMMENT: Hen Wlad Fy Nhadau translates to "Land of My Fathers."
 (#4)
   TITLE: Deutschlandlied (German National Anthem)
  ARTIST: Franz Joseph Haydn (music), A. H. Hoffmann von Fallersleben (lyrics)
+(#5)
+  TITLE: King William's March, TayC 432
+ ARTIST: Jeremiah Clarke
 (#6)
   TITLE: Dixie Land
  ARTIST: Daniel Emmett
@@ -11212,6 +11485,10 @@ COMMENT: See comment for /MUSICIANS/T/Taylor_Stuart/Sky_Runner.sid
 COMMENT: This is the re-release of Slapshot (C) 1985 Advantage/Artworx, but
          with different speech samples to the original. See also
          /MUSICIANS/E/Electronic_Speech_Systems/Slapshot.sid
+
+/GAMES/S-Z/Slop_Beetle.sid
+  TITLE: Down Under [from Business as Usual]
+ ARTIST: Men At Work
 
 /GAMES/S-Z/Smartie_on_the_Trip.sid
   TITLE: Prelude No. 1 (BWV 846)
@@ -11719,6 +11996,9 @@ COMMENT: The Eurovision fanfare.
 (#1)
   TITLE: Charge of the Light Cavalry
  ARTIST: Franz von Suppe
+(#2)
+  TITLE: Le nozze di Figaro, K. 492, Act I: Non più andrai
+ ARTIST: Wolfgang Amadeus Mozart
 (#3)
   TITLE: An die Freude [from Symphony No. 9 in D minor, Op. 125 "Choral"]
  ARTIST: Ludwig van Beethoven
@@ -11855,7 +12135,7 @@ COMMENT: This tune resided in memory, but was unused in the game.
   TITLE: Swing Low, Sweet Chariot
  ARTIST: Traditional
 (#6)
-  TITLE: Yankee Doodle Dandy
+  TITLE: The Yankee Doodle Boy
  ARTIST: George M. Cohan
 
 /GAMES/S-Z/Time_Zero.sid
@@ -12275,6 +12555,10 @@ COMMENT: Later named "Amusement Park Theme" on the album "Hitchcock Master of Ma
 (#6)
   TITLE: Morning Mood [from Peer Gynt]
  ARTIST: Edvard Grieg
+(#7)
+  TITLE: Peer Gynt Suite No. 1, Op. 46: II. Åses død (The Death of Åse)
+ ARTIST: Edvard Grieg
+COMMENT: Played in A minor instead of B minor.
 
 /GAMES/S-Z/Wizard_of_Wor.sid
 COMMENT: Covers the arcade version. Apart from the SID sound, the C64 game also
@@ -12458,6 +12742,8 @@ COMMENT: All music by Matthew Kane. In his own words: "Chris Grigg only
 (#2)
   TITLE: Funeral March [from Sonate No. 2 in B flat minor Op. 35] (0:09-0:16)
  ARTIST: Frédéric François Chopin
+  TITLE: Funeral March [from Sonate No. 2 in B flat minor Op. 35] (0:34-0:38)
+ ARTIST: Frédéric François Chopin
 (#10)
   TITLE: Pop Goes the Weasel
  ARTIST: Traditional
@@ -12637,7 +12923,7 @@ COMMENT: Almost the same as /MUSICIANS/0-9/20CC/van_Santen_Edwin/Nexion.sid,
 COMMENT: Also released as "Cosmic Cyclon Astroid Storm" in 1991.
 
 /MUSICIANS/0-9/20CC/van_Santen_Edwin/Blue_Monday_88.sid
-  TITLE: Blue Monday (re-mix)
+  TITLE: Blue Monday 1988
  ARTIST: New Order
 
 /MUSICIANS/0-9/20CC/van_Santen_Edwin/Boogy_Woogy.sid
@@ -12757,7 +13043,7 @@ COMMENT: This tune was widely spread in intros and demos as NTSC version
 
 /MUSICIANS/0-9/20CC/van_Santen_Edwin/Layla_Mix.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /MUSICIANS/0-9/20CC/van_Santen_Edwin/Megamix_II_C64.sid
   TITLE: PCW-Tune '88 (0:08-1:09)
@@ -13393,7 +13679,7 @@ COMMENT: Sadly, John Carlsson passed away in June 1991 in an airplane accident.
 
 /MUSICIANS/A/A-Man/5-Mix.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs] (0:00)
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
   TITLE: Axel F [from the movie Beverly Hills Cop] (0:16)
  ARTIST: Harold Faltermeyer
   TITLE: Pump Up the Jam [from Pump Up the Jam] (0:31)
@@ -13526,6 +13812,10 @@ COMMENT: Won first place at the Forever 2007 music competition.
 /MUSICIANS/A/A-Man/Song_of_Death.sid
   TITLE: Man With a Harmonica [from Once Upon a Time in the West]
  ARTIST: Ennio Morricone
+
+/MUSICIANS/A/A-Man/Souvenir.sid
+  TITLE: Souvenir [from Architecture & Morality]
+ ARTIST: Orchestral Manoeuvres in the Dark (OMD)
 
 /MUSICIANS/A/A-Man/TCD_Intro_2.sid
 COMMENT: "Remix" of /MUSICIANS/T/Tel_Jeroen/Scout.sid, Tune #1
@@ -13997,6 +14287,14 @@ COMMENT: The English translation of the title would be "Something has ended".
   TITLE: Lightforce
  ARTIST: Rob Hubbard
 
+/MUSICIANS/A/Abynx/Magazines_Pt_II.sid
+  TITLE: Magazines (Pt. II) [from Aestheticadelica]
+ ARTIST: BLOODbath64
+
+/MUSICIANS/A/Abynx/Sometimes.sid
+  TITLE: Sometimes [from The Circus]
+ ARTIST: Erasure
+
 /MUSICIANS/A/Abynx/Wizball_Hiscore_Remake.sid
   TITLE: Wizball, Tune #7
  ARTIST: Martin Galway
@@ -14100,7 +14398,7 @@ COMMENT: "The" rock'n'roll tune.
 
 /MUSICIANS/A/Acrouzet/A_Line_in_the_Sand.sid
   TITLE: A Line in the Sand (Beach theme) [from the SNES game Plok!]
- ARTIST: Geoff Follin & Tim Follin
+ ARTIST: Tim Follin
 
 /MUSICIANS/A/Acrouzet/Addiction.sid
   TITLE: Addiction [from the Amiga MOD module]
@@ -14144,7 +14442,7 @@ COMMENT: "The" rock'n'roll tune.
 
 /MUSICIANS/A/Acrouzet/Journey_to_Silius_Stages_1_and_5.sid
   TITLE: Deserted Space Colony [from the NES game Journey to Silius]
- ARTIST: Nobuyuki Hara, Naohisa Morota, Shinichi Seya, Naoki Kodaka, Mabochan
+ ARTIST: Naoki Kodaka
 
 /MUSICIANS/A/Acrouzet/Megalomania.sid
   TITLE: Megalomania [from the Amiga MOD module] (0:00-0:13)
@@ -14170,7 +14468,7 @@ COMMENT: Covers (and is a parody of) the Nokia ringtone version.
 
 /MUSICIANS/A/Acrouzet/Puzzled-Background_Music_IV.sid
   TITLE: Background Music Theme IV [from the Game Boy Color game Puzzled]
- ARTIST: Thomas Mogensen (DRAX)
+ ARTIST: Thomas Egeskov Petersen (Laxity)
 
 /MUSICIANS/A/Acrouzet/Rule_of_Thumb.sid
   TITLE: Rule of Thumb [from the SnoozeTracker module]
@@ -14275,7 +14573,7 @@ COMMENT: Edit of /MUSICIANS/S/Schneider_Markus/For_Shining_8.sid
 
 /MUSICIANS/A/Aegis/Journey_to_Silius.sid
   TITLE: Title Theme [from the NES game Journey to Silius]
- ARTIST: Nobuyuki Hara, Naohisa Morota, Shinichi Seya, Naoki Kodaka, Mabochan
+ ARTIST: Naoki Kodaka
 
 /MUSICIANS/A/Aegis/LOVE.sid
   TITLE: What Is Love
@@ -15374,25 +15672,9 @@ COMMENT: "This will eventually be a complete SID soundtrack for Nintendo
   TITLE: Underground BGM [from the NES game Super Mario Bros.]
  ARTIST: Koji Kondo
 
-/MUSICIANS/A/Ames_John/Teen_Spirit_1_main_guitar.sid
+/MUSICIANS/A/Ames_John/Teen_Spirit_4SID.sid
   TITLE: Smells Like Teen Spirit [from Nevermind]
  ARTIST: Nirvana
-COMMENT: This is part of a multi-SID tune.
-
-/MUSICIANS/A/Ames_John/Teen_Spirit_2_2nd_guitar.sid
-  TITLE: Smells Like Teen Spirit [from Nevermind]
- ARTIST: Nirvana
-COMMENT: This is part of a multi-SID tune.
-
-/MUSICIANS/A/Ames_John/Teen_Spirit_3_bass_and_drums.sid
-  TITLE: Smells Like Teen Spirit [from Nevermind]
- ARTIST: Nirvana
-COMMENT: This is part of a multi-SID tune.
-
-/MUSICIANS/A/Ames_John/Teen_Spirit_4_melody.sid
-  TITLE: Smells Like Teen Spirit [from Nevermind]
- ARTIST: Nirvana
-COMMENT: This is part of a multi-SID tune.
 
 /MUSICIANS/A/Ames_John/Transmigrator.sid
 COMMENT: "I never did figure out where to put this." (JA)
@@ -15633,6 +15915,8 @@ COMMENT: Extended version of /MUSICIANS/A/Andy/Justinblue_tune_1.sid
 COMMENT: Made in 1993, released in 2023.
 
 /MUSICIANS/A/Andy/Justinblue_tune_7.sid
+  TITLE: sea of love [from the Amiga MOD module]
+ ARTIST: Frédéric Motte (Moby)
 COMMENT: Made in 1993, released in 2023.
 
 /MUSICIANS/A/Andy/Justincase_part_6.sid
@@ -15812,6 +16096,11 @@ COMMENT: Extended version of /MUSICIANS/A/Apollyon/Nightflies.sid
   TITLE: Air [from Orchestral Suite No. 3 (BWV 1068)]
  ARTIST: Johann Sebastian Bach
 COMMENT: Same as tune #5, but faster.
+(#2)
+  TITLE: Six Easy Fugues: No. 1 in C major, HWV Anh. B 553
+ ARTIST: Georg Friedrich Händel <?>
+COMMENT: Traditionally attributed to Handel, but his authorship is doubtful.
+         Played in F major.
 (#5)
   TITLE: Air [from Orchestral Suite No. 3 (BWV 1068)]
  ARTIST: Johann Sebastian Bach
@@ -15927,7 +16216,7 @@ COMMENT: This version covers Anthrax's cover of the original.
 
 /MUSICIANS/A/Argon/Layla.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /MUSICIANS/A/Argon/Mission_Impossible.sid
   TITLE: Mission: Impossible [from the TV series]
@@ -17066,6 +17355,8 @@ COMMENT: Also on some versions of Black Celebration.
  ARTIST: Silvio Rodrigues (music), Björn Afzelius (swedish lyrics)
 
 /MUSICIANS/A/Avalon/Funky.sid
+  TITLE: DT-Funky-SR [from the Amiga MOD module]
+ ARTIST: Double Trouble of TRSI
 COMMENT: Jonas Håkansson used two handles (Avalon & Visage) to give the
          impression that Wrath Designs had two composers.
 
@@ -18634,9 +18925,21 @@ COMMENT: Edit of /MUSICIANS/M/MC/We_Have_It.sid
  ARTIST: Johann Sebastian Bach
 
 /MUSICIANS/B/Baumrucker_Steven/Trivia_Arcade.sid
+(#1)
+  TITLE: Heliotrope Bouquet
+ ARTIST: Scott Joplin & Louis Chauvin
+COMMENT: The second strain.
+(#2)
+  TITLE: Heliotrope Bouquet
+ ARTIST: Scott Joplin & Louis Chauvin
+COMMENT: The two lower parts of tune #1, without the melody.
 (#3)
   TITLE: Flight of the Bumblebee [from opera The Tale of Tsar Saltan]
  ARTIST: Nikolai Rimsky-Korsakov
+(#4)
+  TITLE: Heliotrope Bouquet
+ ARTIST: Scott Joplin & Louis Chauvin
+COMMENT: The seven chords at 0:09.7 in tune #1, slowing to a stop.
 
 ### /MUSICIANS/B/Bax #########################################################
 
@@ -21284,7 +21587,7 @@ COMMENT: Sadly, Johannes Bjerregaard passed away on November 2nd, 2022, at the
  ARTIST: Michael Jackson
 
 /MUSICIANS/B/Bjerregaard_Johannes/Blue_Monday_88.sid
-  TITLE: Blue Monday (re-mix)
+  TITLE: Blue Monday 1988
  ARTIST: New Order
 
 /MUSICIANS/B/Bjerregaard_Johannes/Cant_Stop.sid
@@ -22135,7 +22438,7 @@ COMMENT: Famously known as the "can-can" tune.
 
 /MUSICIANS/B/Blues_Muz/Gallefoss_Glenn/Batman_in_Jp.sid
   TITLE: Stage 1 - Gotham Plaza [from the NES game Batman Returns]
- ARTIST: Shigemasa Matsuo, Takashi Tateishi
+ ARTIST: Shigemasa Matsuo
 COMMENT: Mostly made in 1995, released in 2006.
 
 /MUSICIANS/B/Blues_Muz/Gallefoss_Glenn/Beginning.sid
@@ -23952,6 +24255,11 @@ COMMENT: Also used in /MUSICIANS/B/Bogas_Ed/Law_of_the_West.sid
 (#5)
   TITLE: Allegro [from Eine kleine Nachtmusik]
  ARTIST: Wolfgang Amadeus Mozart
+(#9)
+  TITLE: Wer nur den lieben Gott läßt walten
+ ARTIST: Georg Neumark
+COMMENT: The arrangement closely follows Johann Sebastian Bach's setting of
+         this melody in the final chorale of BWV 166.
 (#17)
   TITLE: Two-Part Invention No. 8, in F major (BWV 779)
  ARTIST: Johann Sebastian Bach
@@ -23991,6 +24299,10 @@ COMMENT: Also used in /MUSICIANS/B/Bogas_Ed/Law_of_the_West.sid
  ARTIST: Fred Steiner
 
 /MUSICIANS/B/Boles_Howard/Treasure_Island.sid
+(#3)
+  TITLE: Blow the Man Down
+ ARTIST: Traditional
+COMMENT: Sea shanty.
 (#8)
   TITLE: Rule Britannia (1:11-1:19)
  ARTIST: Thomas Arne (music), James Thompson (lyrics)
@@ -24001,9 +24313,30 @@ COMMENT: English shanty.
 (#13)
   TITLE: Finale [from Eine kleine Nachtmusik]
  ARTIST: Wolfgang Amadeus Mozart
+(#14)
+  TITLE: Tableaux d'une exposition: V. Ballet des poussins dans leurs coques
+ ARTIST: Modest Petrovich Mussorgsky
+COMMENT: The Ballet of the Unhatched Chicks. The Scherzino goes straight
+         to the coda, skipping the Trio.
 (#18)
   TITLE: Der Erlkönig (0:01-0:08)
  ARTIST: Franz Schubert
+(#19)
+  TITLE: Gaudeamus igitur
+ ARTIST: Traditional
+COMMENT: Same as tune #20.
+(#20)
+  TITLE: Gaudeamus igitur
+ ARTIST: Traditional
+COMMENT: Same as tune #19.
+(#22)
+  TITLE: Wer nur den lieben Gott läßt walten
+ ARTIST: Georg Neumark
+COMMENT: The arrangement closely follows Johann Sebastian Bach's setting
+         of this melody in "Wer weiß, wie nahe mir mein Ende" (BWV 166/6).
+(#23)
+  TITLE: Tableaux d'une exposition: IV. Bydlo
+ ARTIST: Modest Petrovich Mussorgsky
 (#24)
   TITLE: Rule Britannia
  ARTIST: Thomas Arne (music), James Thompson (lyrics)
@@ -24015,9 +24348,25 @@ COMMENT: English shanty.
 (#8)
   TITLE: Golliwogg's Cakewalk
  ARTIST: Claude Debussy
+(#9)
+  TITLE: Pine Apple Rag
+ ARTIST: Scott Joplin
+(#11)
+  TITLE: Le Carnaval des animaux: I. Introduction et marche royale du lion
+ ARTIST: Camille Saint-Saëns
+(#13)
+  TITLE: Nocturnes: I. Nuages
+ ARTIST: Claude Debussy
+(#14)
+  TITLE: Le Carnaval des animaux: III. Hémiones (Animaux véloces)
+ ARTIST: Camille Saint-Saëns
 (#18)
-  TITLE: Gnomus [from Pictures at an Exhibition] (0:03-0:09)
+  TITLE: Gnomus [from Pictures at an Exhibition]
  ARTIST: Modest Petrovich Mussorgsky
+(#19)
+  TITLE: Nocturnes: II. Fêtes
+ ARTIST: Claude Debussy
+COMMENT: The opening of the movement. Tune #28 uses the march heard later.
 (#20)
   TITLE: Overture [from the opera Wilhelm Tell]
  ARTIST: Gioacchino Antonio Rossini
@@ -24032,6 +24381,10 @@ COMMENT: English shanty.
 (#25)
   TITLE: Night on the Bare Mountain (0:00-1:12)
  ARTIST: Modest Petrovich Mussorgsky
+(#28)
+  TITLE: Nocturnes: II. Fêtes
+ ARTIST: Claude Debussy
+COMMENT: The march from the same movement as tune #19.
 (#29)
   TITLE: Rule Britannia
  ARTIST: Thomas Arne (music), James Thompson (lyrics)
@@ -24054,6 +24407,19 @@ COMMENT: Also known as "Brahms' Lullaby"
 (#38)
   TITLE: Land of Hope and Glory [from Pomp and Circumstance March No. 1]
  ARTIST: Edward Elgar (music), A.C. Benson (lyrics)
+(#48)
+  TITLE: Pine Apple Rag
+ ARTIST: Scott Joplin
+COMMENT: The end of the first strain, a whole tone higher than in tune #9.
+(#50)
+  TITLE: Nocturnes: II. Fêtes
+ ARTIST: Claude Debussy
+COMMENT: The passage at 0:22.5 in tune #19, up a fourth.
+(#52)
+  TITLE: Tableaux d'une exposition: I. Gnomus
+ ARTIST: Modest Petrovich Mussorgsky
+COMMENT: The left-hand part from the beginning of tune #18. Listen for the
+         two trills a tritone apart.
 
 ### /MUSICIANS/B/Bonifacio_Robert ############################################
 
@@ -24601,6 +24967,11 @@ COMMENT: "Mine! Song #2 is the best piano piece I think I wrote for
  ARTIST: Richard Wagner
 COMMENT: "Ride of the Valyries (Wagner) over the Dr. Who bassline.
          It seemed like a good idea at the time..." (NB)
+(#5)
+  TITLE: Die Walküre, Act III: Walkürenritt (Ride of the Valkyries)
+ ARTIST: Richard Wagner
+COMMENT: Listen for voice 2 beneath the sliding lead. The two phrases start
+         at 0:03.7 and 0:15.2.
 
 /MUSICIANS/B/Brennan_Neil/Super_Pac-Man.sid
 COMMENT: Covers the arcade.
@@ -25298,7 +25669,7 @@ COMMENT: "Remix" of /MUSICIANS/B/Brian/Midnight.sid
   TITLE: Also sprach Zarathustra, Introduction, Op. 30 (0:00)
  ARTIST: Richard Strauss
   TITLE: Layla [from Layla and Other Assorted Love Songs] (0:21)
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
   TITLE: Magical Sound Shower [from the arcade game Out Run] (1:12)
  ARTIST: Hiroshi Kawaguchi (Hiro/SEGA Sound Team)
   TITLE: Visitors (1:43-3:09)
@@ -25917,7 +26288,6 @@ COMMENT: Originally Adlib songs for PC Metal Warrior (unfinished).
    NAME: The Abduction (Ingame 11)
   TITLE: The Abduction [from Agent Metal]
  ARTIST: Lionel Gendre (Malekith)
-COMMENT: Agent Metal project at http://agentmetal.free.fr
 (#13)
    NAME: Ingame 12
 COMMENT: Originally from Amiga version of Metal Warrior (unreleased
@@ -26008,8 +26378,7 @@ COMMENT: Same tune as /MUSICIANS/C/Cadaver/Metal_Warrior_4.sid, Tune #10.
 (#10)
   TITLE: The Abduction [from Agent Metal]
  ARTIST: Lionel Gendre (Malekith)
-COMMENT: Agent Metal project at http://agentmetal.free.fr.
-         Same tune as /MUSICIANS/C/Cadaver/Metal_Warrior_4.sid, Tune #12.
+COMMENT: Same tune as /MUSICIANS/C/Cadaver/Metal_Warrior_4.sid, Tune #12.
 (#11)
 COMMENT: Same tune as /MUSICIANS/C/Cadaver/Metal_Warrior_4.sid, Tune #13.
 (#12)
@@ -26062,13 +26431,11 @@ COMMENT: Same tune as /MUSICIANS/C/Cadaver/Metal_Warrior_4.sid, Tune #33.
 (#30)
   TITLE: Lamentation of the Agent [from Agent Metal]
  ARTIST: Lionel Gendre (Malekith) & Lasse Öörni (Cadaver)
-COMMENT: Agent Metal project at http://agentmetal.free.fr.
-         Same tune as /MUSICIANS/C/Cadaver/Metal_Warrior_4.sid, Tune #34.
+COMMENT: Same tune as /MUSICIANS/C/Cadaver/Metal_Warrior_4.sid, Tune #34.
 (#31)
   TITLE: The Chosen Path [from Agent Metal]
  ARTIST: Lasse Öörni (Cadaver)
-COMMENT: Agent Metal project at http://agentmetal.free.fr.
-         "Unused end credits music. There was no room on the MW4 disk for a
+COMMENT: "Unused end credits music. There was no room on the MW4 disk for a
          scrolling end credits sequence." (LÖ)
 
 /MUSICIANS/C/Cadaver/Metal_Warrior_4_preview.sid
@@ -27924,11 +28291,12 @@ COMMENT: Does not cover a currently identified bugle call.
   TITLE: The Marines' Hymn
  ARTIST: Jacques Offenbach (music), L. Z. Phillips (lyrics)
 (#3)
-  TITLE: <?>
- ARTIST: Wolfgang Amadeus Mozart
+  TITLE: Twelve Duets, K. 487 (496a), No. 10: Andante
+ ARTIST: Wolfgang Amadeus Mozart <?>
 COMMENT: Referred to in the original program as "Andante".
+         The Köchel catalogue marks Mozart's authorship of No. 10 as doubtful.
 (#4)
-  TITLE: <?>
+  TITLE: Twelve Duets, K. 487 (496a), No. 1: Allegro
  ARTIST: Wolfgang Amadeus Mozart
 COMMENT: Referred to in the original program as "Allegro".
 
@@ -28677,7 +29045,7 @@ COMMENT: Also known as "Angels We Have Heard on High".
 
 /MUSICIANS/C/Connolly_Sean/Moog_Indigo.sid
   TITLE: Moog Indigo (from the Amiga MOD module)
- ARTIST: Mark Knight (TDK)
+ ARTIST: Mark Alan Knight (The Dark Knight)
 
 /MUSICIANS/C/Connolly_Sean/Moonlight_Sonata.sid
   TITLE: Piano Sonata No. 14 Op. 27 "Moonlight Sonata", 1st Movement
@@ -28692,6 +29060,23 @@ COMMENT: A wild remix of the solo can be heard in the first minute or so.
 /MUSICIANS/C/Connolly_Sean/Noisy_Pillars.sid
   TITLE: Noisy Pillars, Tune #1
  ARTIST: Jeroen Tel
+
+/MUSICIANS/C/Connolly_Sean/OutRun_PETSCII.sid
+(#1)
+  TITLE: Cruising Line [from the arcade game 3D OutRun]
+ ARTIST: SEGA Sound Team
+(#2)
+  TITLE: Magical Sound Shower [from the arcade game Out Run]
+ ARTIST: Hiroshi Kawaguchi (Hiro/SEGA Sound Team)
+(#3)
+  TITLE: Splash Wave [from the arcade game Out Run]
+ ARTIST: Hiroshi Kawaguchi (Hiro/SEGA Sound Team)
+(#4)
+  TITLE: Passing Breeze [from the arcade game Out Run]
+ ARTIST: Hiroshi Kawaguchi (Hiro/SEGA Sound Team)
+(#6)
+  TITLE: Last Wave [from the arcade game Out Run]
+ ARTIST: Hiroshi Kawaguchi (Hiro/SEGA Sound Team)
 
 /MUSICIANS/C/Connolly_Sean/Oxygene_4.sid
   TITLE: Oxygene 4 [from Oxygene]
@@ -29218,6 +29603,20 @@ COMMENT: Longer version of /MUSICIANS/C/Cosowi/Invincible.sid
 /MUSICIANS/C/Cosowi/Shopping_AG.sid
 (#3)
 COMMENT: Same as /MUSICIANS/C/Cosowi/Sandwich.sid
+
+### /MUSICIANS/C/Covitz_Frank ################################################
+
+/MUSICIANS/C/Covitz_Frank/Maxs_Hammer.sid
+  TITLE: Maxwell's Silver Hammer [from Abbey Road]
+ ARTIST: The Beatles
+
+/MUSICIANS/C/Covitz_Frank/Sinfonia_1.sid
+  TITLE: Three-Part Invention No. 1 in C (BWV 787)
+ ARTIST: Johann Sebastian Bach
+
+/MUSICIANS/C/Covitz_Frank/Sinfonia_2.sid
+  TITLE: Three-Part Invention No. 2 in C minor (BWV 788)
+ ARTIST: Johann Sebastian Bach
 
 ### /MUSICIANS/C/Cox_Chris ###################################################
 
@@ -30234,13 +30633,13 @@ COMMENT: "This was another test song I made with my own music player which
          "American boxer training in Russia" track from Rocky IV. ;)" (OC)
 
 /MUSICIANS/C/Crowley_Owen/Worktunes/Badger_Mushroom_Snake.sid
-  TITLE: Badgers [from the flash video at www.weebls-stuff.com]
+  TITLE: Badgers [from the Flash video]
  ARTIST: Weebl
 COMMENT: "This pathetic tune was to see if I could do some vocal sounds via
          filters. I wanted to see if the tune could say: 'Badger Badger Badger
          Mushroom Mushroom Snaaaake!...etc'. Unfortunately is wasn't a success.
          However, the song itself is a tribute to the well known 'Badgers'
-         video made by Weebl (http://www.weebls-stuff.com/toons/badgers/)" (OC)
+         video made by Weebl (https://www.weebls-stuff.com/toons/badgers/)" (OC)
 
 /MUSICIANS/C/Crowley_Owen/Worktunes/Barbarian_2.sid
   TITLE: Barbarian II, Tune #1
@@ -31241,6 +31640,10 @@ COMMENT: Covers the title songs of two seasons.
   TITLE: Teddy Bears' Picnic
  ARTIST: John W. Bratton (music), Jimmy Kennedy (lyrics)
 
+/MUSICIANS/D/DJ_Space/Ill_Wait.sid
+  TITLE: I'll Wait [from 1984]
+ ARTIST: Van Halen
+
 /MUSICIANS/D/DJ_Space/Lampsi.sid
   TITLE: Lampsi
  ARTIST: Robert Williams
@@ -31290,6 +31693,10 @@ COMMENT: English carol.
   TITLE: Unbreakable Determination (4-2 stage) [from the NES game Ninja Gaiden]
  ARTIST: Keiji Yamagishi (More Yamasan), Ryuichi Nitta (B. B.), Ichiro Nakagawa (Hakase)
 
+/MUSICIANS/D/DJ_Space/Ocean_Reload_2SID.sid
+  TITLE: Ocean Loader 2
+ ARTIST: Martin Galway
+
 /MUSICIANS/D/DJ_Space/Out_of_Space.sid
   TITLE: Out of Space [from The Prodigy Experience]
  ARTIST: The Prodigy
@@ -31310,6 +31717,10 @@ COMMENT: English carol.
   TITLE: Sandstorm [from Before the Storm]
  ARTIST: Darude
 
+/MUSICIANS/D/DJ_Space/Sadeness_2SID.sid
+  TITLE: Sadeness [from MCMXC a.D.]
+ ARTIST: Enigma
+
 /MUSICIANS/D/DJ_Space/Scatman.sid
   TITLE: Scatman's World [from Scatman's World]
  ARTIST: Scatman John
@@ -31318,6 +31729,10 @@ COMMENT: English carol.
   TITLE: Self Control
  ARTIST: Raf
 
+/MUSICIANS/D/DJ_Space/Separate_Ways.sid
+  TITLE: Separate Ways (Worlds Apart) [from Frontiers]
+ ARTIST: Journey
+
 /MUSICIANS/D/DJ_Space/SmurfSCII_Way.sid
   TITLE: The Smurfy Way (0:00)
  ARTIST: Hoyt Stoddard Curtin (music), William Hanna & Joseph Barbera (lyrics)
@@ -31325,6 +31740,10 @@ COMMENT: English carol.
  ARTIST: Hoyt Stoddard Curtin & Paul DeKorte
   TITLE: The Smurfy Way (0:25-0:40)
  ARTIST: Hoyt Stoddard Curtin (music), William Hanna & Joseph Barbera (lyrics)
+
+/MUSICIANS/D/DJ_Space/Step_by_Step.sid
+  TITLE: Step by Step [from Step by Step]
+ ARTIST: New Kids on the Block
 
 /MUSICIANS/D/DJ_Space/Stranger_Things.sid
   TITLE: Stranger Things (0:00)
@@ -32147,7 +32566,7 @@ COMMENT: Inspired by "Get Serious" by Cut'n'Move
 
 /MUSICIANS/D/DRAX/Worktunes/Layla_II.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /MUSICIANS/D/DRAX/Worktunes/Level_42.sid
   TITLE: Running in the Family [from Running in the Family]
@@ -32575,6 +32994,9 @@ COMMENT: Text by Terry Jones & Michael Palin.
 (#19)
   TITLE: Deutschlandlied (German National Anthem)
  ARTIST: Franz Joseph Haydn (music), A. H. Hoffmann von Fallersleben (lyrics)
+(#26)
+  TITLE: Les Contes d'Hoffmann: Belle nuit, ô nuit d'amour (Barcarolle)
+ ARTIST: Jacques Offenbach
 
 /MUSICIANS/D/Daglish_Ben/Artura.sid
 (#1)
@@ -32743,6 +33165,10 @@ COMMENT: English canon.
 (#12)
   TITLE: 633 Squadron [from the movie]
  ARTIST: Ron Goodwin
+(#13)
+  TITLE: Piano Concerto No. 3 in C minor, Op. 37: III. Rondo. Allegro
+ ARTIST: Ludwig van Beethoven
+COMMENT: The orchestral return of the theme, up a whole tone.
 (#14)
   TITLE: Charge
  ARTIST: Tommy Walker
@@ -33124,7 +33550,6 @@ COMMENT: Similar to /MUSICIANS/D/Daglish_Ben/SkateRock.sid, Tune #2, played
          faster.
 (#22)
    NAME: FutureKnight2-Gremlin
-COMMENT: Same as /MUSICIANS/D/Daglish_Ben/Future_Knight_II.sid, Tune #1.
 
 /MUSICIANS/D/Daglish_Ben/William_Wobbler.sid
 (#2)
@@ -33546,6 +33971,14 @@ COMMENT: Covers Rob Hubbard's C64 version in
 COMMENT: Covers Rob Hubbard's original part of the tune, which plays from 0:52
          onwards in the original.
 
+/MUSICIANS/D/Danko_Tomas/Druid_II.sid
+  TITLE: Enlightenment: Druid II, Tune #3
+ ARTIST: David M. Hanlon
+
+/MUSICIANS/D/Danko_Tomas/Druid_II_Cracktro.sid
+  TITLE: Enlightenment: Druid II, Tune #3
+ ARTIST: David M. Hanlon
+
 /MUSICIANS/D/Danko_Tomas/Druid_II_Remix.sid
   TITLE: Enlightenment: Druid II, Tune #3
  ARTIST: David M. Hanlon
@@ -33695,9 +34128,11 @@ COMMENT: Slightly different version of /MUSICIANS/D/Danko_Tomas/Rubicon_tune_2.s
 /MUSICIANS/D/Danko_Tomas/Randomixx.sid
   TITLE: BMX Kidz, Tune #1 (0:00-1:12)
  ARTIST: Rob Hubbard
+  TITLE: Blue Monday (3:15)
+ ARTIST: New Order
 
 /MUSICIANS/D/Danko_Tomas/Randomixx_2.sid
-  TITLE: Bangkok Knights
+  TITLE: Bangkok Knights (0:00-1:48)
  ARTIST: Rob Hubbard
 
 /MUSICIANS/D/Danko_Tomas/Robby-Mix.sid
@@ -33797,10 +34232,23 @@ COMMENT: Extended version of /MUSICIANS/D/Danko_Tomas/Song_for_K_urzer.sid
   TITLE: <?> [from the Amiga MOD module]
  ARTIST: Tomas Danko
 
+/MUSICIANS/D/Danko_Tomas/Thin_Ice.sid
+(#8)
+  TITLE: Comic Bakery, Tune #1 (0:00)
+ ARTIST: Martin Galway
+COMMENT: Remix of Tune #1 with the groove of
+         /MUSICIANS/G/Galway_Martin/Comic_Bakery.sid, Tune #1.
+  TITLE: Green Beret, Tune #1 (1:17)
+ ARTIST: Martin Galway
+
 /MUSICIANS/D/Danko_Tomas/Tre_Pepparkaksgubbar.sid
   TITLE: Tre pepparkaksgubbar
  ARTIST: Alice Tegnér
 COMMENT: Swedish Christmas-tune.
+
+/MUSICIANS/D/Danko_Tomas/Virtual_Light_Intro.sid
+  TITLE: Der Mussolini
+ ARTIST: Deutsch Amerikanische Freundschaft
 
 /MUSICIANS/D/Danko_Tomas/Waveform_we_miss_you.sid
 COMMENT: "I was hanging out on IRC on a regular basis with Waveform. Then he
@@ -33899,6 +34347,9 @@ COMMENT: Made in the early 90s, found and released in 2020. The game preview
 
 /MUSICIANS/D/Dave_Sidnify/Battle_of_the_Village.sid
 COMMENT: Won first place at the Arok 2025 music competition.
+
+/MUSICIANS/D/Dave_Sidnify/When_Grudges_Come_and_Go.sid
+COMMENT: Won first place at the Arok 2026 music competition.
 
 ### /MUSICIANS/D/Davis_Gary ##################################################
 
@@ -34330,6 +34781,48 @@ COMMENT: From /GAMES/G-L/Kapriolen_Floyd_the_Droid.sid
   TITLE: W.A.R., Tune #1
  ARTIST: Rob Hubbard
 
+### /MUSICIANS/D/Deal_Liz ####################################################
+
+/MUSICIANS/D/Deal_Liz/Aria.sid
+COMMENT: According to the demo, this SID covers Johann Sebastian Bach.
+
+/MUSICIANS/D/Deal_Liz/Canary_Jig.sid
+  TITLE: Canary Jig
+ ARTIST: English Traditional
+
+/MUSICIANS/D/Deal_Liz/Cat.sid
+COMMENT: According to the demo, this SID covers an English Traditional.
+
+/MUSICIANS/D/Deal_Liz/Daphne.sid
+  TITLE: Daphne
+ ARTIST: English Traditional
+
+/MUSICIANS/D/Deal_Liz/Gavotte.sid
+  TITLE: Gavotte I [from English Suite No. 3, in G minor (BWV 808)]
+ ARTIST: Johann Sebastian Bach
+
+/MUSICIANS/D/Deal_Liz/Goose.sid
+COMMENT: According to the demo, this SID covers an English Traditional.
+
+/MUSICIANS/D/Deal_Liz/Hen.sid
+COMMENT: According to the demo, this SID covers a farm canon.
+
+/MUSICIANS/D/Deal_Liz/Minuet.sid
+COMMENT: According to the demo, this SID covers Johann Sebastian Bach.
+
+/MUSICIANS/D/Deal_Liz/Musette.sid
+  TITLE: Gavotte II [from English Suite No. 3, in G minor (BWV 808)]
+ ARTIST: Johann Sebastian Bach
+COMMENT: Also known as "Musette".
+
+/MUSICIANS/D/Deal_Liz/Prelude_1.sid
+  TITLE: Prelude No. 1 (BWV 846)
+ ARTIST: Johann Sebastian Bach
+
+/MUSICIANS/D/Deal_Liz/Watkins_Ale.sid
+  TITLE: Watkin's Ale
+ ARTIST: English Traditional
+
 ### /MUSICIANS/D/Dealer ######################################################
 
 /MUSICIANS/D/Dealer/Tune_5.sid
@@ -34502,6 +34995,11 @@ COMMENT: Later and longer version of /MUSICIANS/D/Deek/Scrapgame.sid
 
 /MUSICIANS/D/Deek/Digital_Dynamite_Menu.sid
 COMMENT: Different version of /MUSICIANS/D/Deek/Horizons.sid
+
+/MUSICIANS/D/Deek/Dont_Panic.sid
+  TITLE: Falimiga
+ ARTIST: Richard Rinn (Deek)
+COMMENT: Based on /MUSICIANS/D/Deek/Falimiga.sid
 
 /MUSICIANS/D/Deek/Endtune.sid
 COMMENT: Made probably in the 90s, found and relased in 2019.
@@ -35297,6 +35795,14 @@ COMMENT: Made in 2002, released only in 2016.
 
 /MUSICIANS/D/Derrett_Jay/Death_or_Glory.sid
 COMMENT: Also used later in the game "Purple Heart", (C) 1989 CRL.
+         "The first bit was meant to be a bombastic orchestral intro, a bit like
+         the start of Two Tribes by Frankie Goes to Hollywood, but obviously
+         that aspiration was crippled by the limitations of the SID.
+         The next bit was loosely based on War from Holst's Planet Suite.
+         The next bit (the bouncy tune) was sort of in the style of the
+         instrumental in Fylingdale Flyer by Jethro Tull, with an early
+         Marillion-esque bass line, and the rest was just filler to stretch
+         the song out a bit." (Jay Derrett)
 
 /MUSICIANS/D/Derrett_Jay/Discovery.sid
 COMMENT: Also used in the game "Kellogg's Tour", (C) 1988 CRL.
@@ -35362,6 +35868,11 @@ COMMENT: Slightly edited version of
 /MUSICIANS/D/Detert_Thomas/Darksword.sid
 COMMENT: Except for the first tune, all of the tunes are taken from Tales of
          Boon: /MUSICIANS/D/Detert_Thomas/Tales_of_Boon.sid
+(#4)
+  TITLE: Peer Gynt Suite No. 1, Op. 46: IV. I Dovregubbens hall
+ ARTIST: Edvard Grieg
+COMMENT: In the Hall of the Mountain King. Listen to voice 2 at 2:33 and
+         3:35. The same two passages occur in tune #7 of Tales of Boon.
 
 /MUSICIANS/D/Detert_Thomas/Deep_A-Theme.sid
 COMMENT: Same melody as /MUSICIANS/M/Mueller_Markus/Magic_Intro_Maker.sid
@@ -35401,8 +35912,8 @@ COMMENT: RoMuzak conversion of /DEMOS/A-F/Acid_2.sid
  ARTIST: Marco Swagerman (MC)
 COMMENT: RoMuzak conversion of /MUSICIANS/M/MC/Ode_to_Martin.sid
 
-/MUSICIANS/D/Detert_Thomas/Game_On_1990_02.sid
-COMMENT: Also used in Game On Issue 02/91 and Magic Disk 64 Issue 03/91.
+/MUSICIANS/D/Detert_Thomas/Game_On_1991_02.sid
+COMMENT: Also used in Magic Disk 64 Issue 03/91.
 
 /MUSICIANS/D/Detert_Thomas/Game_On_1991_08.sid
 COMMENT: Also used in Game On Issue 08/94.
@@ -35423,11 +35934,11 @@ COMMENT: Slightly inspired by Hubbard's tune.
  ARTIST: Koto
 
 /MUSICIANS/D/Detert_Thomas/Game_On_1992_01.sid
-COMMENT: Also used in Magic Disk 64 Issue 11/94.
+COMMENT: Also used in Magic Disk 64 Issues 07/94 and 11/94.
 
 /MUSICIANS/D/Detert_Thomas/Game_On_1992_02.sid
 COMMENT: Also used in Game On Issue 03/92, 04+05/92, 06/92, 07+08/92, 09/92,
-         02/94 and 02/95.
+         and 02/95.
 
 /MUSICIANS/D/Detert_Thomas/Game_On_1992_10.sid
 COMMENT: Also used in Game On Issues 11/92, 01/93 and 01/95.
@@ -35627,6 +36138,7 @@ COMMENT: RoMuzak conversion of /MUSICIANS/L/Link/Future_Force_plus.sid
   TITLE: Children of the Dog Star [from the TV series, 1984]
  ARTIST: Matthew Brown
 COMMENT: Covers /MUSICIANS/D/Detert_Thomas/Trade_It.sid
+         Also used in Game On Issue 02/90.
 
 /MUSICIANS/D/Detert_Thomas/Magic_Disk_64_1990_05.sid
   TITLE: Roulette [from Turning Point]
@@ -35663,7 +36175,7 @@ COMMENT: Also used in Game On Issue 12/92.
 COMMENT: Also used in Magic Disk 64 Issue 07+08/92 and 09/92.
 
 /MUSICIANS/D/Detert_Thomas/Magic_Disk_64_1992_02.sid
-COMMENT: Also used in Game On Issue 12/94 and 02/95.
+COMMENT: Also used in Game On Issue 12/94.
 
 /MUSICIANS/D/Detert_Thomas/Magic_Disk_64_1992_03.sid
   TITLE: Zoolook [from Zoolook]
@@ -35822,6 +36334,8 @@ COMMENT: The credits of the Atari version say that Sven Bauer was responsible
 (#1)
 COMMENT: Also used in Game On Issue 03/94, 05/94 and 03/95.
 (#7)
+  TITLE: In the Hall of the Mountain King [from Peer Gynt] (2:33-2:54)
+ ARTIST: Edvard Grieg
   TITLE: In the Hall of the Mountain King [from Peer Gynt] (3:34-3:55)
  ARTIST: Edvard Grieg
 
@@ -36819,6 +37333,35 @@ COMMENT: Composed in 1988, released in 2009.
  ARTIST: Koji Kondo
 
 ### /MUSICIANS/D/Donovan #####################################################
+
+/MUSICIANS/D/Donovan/Awesome_Slam_Sibs_Infinite.sid
+(#3)
+  TITLE: Ground BGM (1, 2 Stage) [from the arcade game Ghosts'n Goblins]
+ ARTIST: Ayako Mori
+(#4)
+  TITLE: Hiscore [from the arcade game Ghosts'n Goblins] (0:07)
+ ARTIST: Ayako Mori
+COMMENT: Converted from the arcade version. It was inspired by Chopin.
+(#5)
+  TITLE: Ground BGM (1, 2 Stage) [from the arcade game Ghosts'n Goblins]
+ ARTIST: Ayako Mori
+(#6)
+  TITLE: Cave BGM (3, 4 Stage) [from the arcade game Ghosts'n Goblins]
+ ARTIST: Ayako Mori
+(#7)
+  TITLE: Funeral March [from Sonate No. 2 in B flat minor Op. 35] (0:12-0:36)
+ ARTIST: Frédéric François Chopin
+(#8)
+  TITLE: Symphony No. 7 in A Major, Op. 92: II. Allegretto
+ ARTIST: Ludwig van Beethoven
+(#9)
+  TITLE: The Final Fight [from the Amiga game Turrican II]
+ ARTIST: Chris Hülsbeck
+(#11)
+  TITLE: Uridium
+ ARTIST: Steve Turner
+(#13)
+COMMENT: Almost the same as /MUSICIANS/D/Donovan/Limbo_Preview.sid, Tune #4.
 
 /MUSICIANS/D/Donovan/Ghost_n_Goblins.sid
   TITLE: Ground BGM (1, 2 Stage) [from the arcade game Ghosts'n Goblins]
@@ -40761,6 +41304,9 @@ COMMENT: Won first place at the Gubbdata 2016 music competition.
   TITLE: Happy Birthday (0:07-0:23)
  ARTIST: Mildred J. Hill
 
+/MUSICIANS/F/Fegolhuzz/Pun_Stop.sid
+COMMENT: Won first place at the Mysdata 2026 music competition.
+
 /MUSICIANS/F/Fegolhuzz/Rom_o_Carola.sid
 COMMENT: Won first place at the Mysdata 2022 music competition.
 
@@ -41345,6 +41891,10 @@ COMMENT: Russian folk song.
 COMMENT: Covers the arcade version.
 
 /MUSICIANS/F/Finkel_Andy/Dragons_Den.sid
+(#1)
+  TITLE: Symphony No. 8 in G major, Op. 88: IV. Allegro ma non troppo
+ ARTIST: Antonín Dvorák
+COMMENT: The cello theme after the trumpet introduction.
 (#2)
   TITLE: In the Hall of the Mountain King [from Peer Gynt]
  ARTIST: Edvard Grieg
@@ -41475,6 +42025,10 @@ COMMENT: Beethoven later used the theme in "Marcia alla turca", a section of
 (#7)
   TITLE: Charge
  ARTIST: Tommy Walker
+(#11)
+  TITLE: Tetsuwan Atomu [from the TV series Astro Boy]
+ ARTIST: Tatsuo Takai
+COMMENT: The extra-life jingle quotes the 1963 Japanese theme.
 (#12)
   TITLE: Ah vous dirai-je, maman
  ARTIST: Traditional
@@ -41543,6 +42097,9 @@ COMMENT: Different edit of /MUSICIANS/F/Flipside/Skybreaker_21.sid
 /MUSICIANS/F/Flotsam/Elaemaen_Kova_Koulu.sid
   TITLE: Elämän kova koulu
  ARTIST: Arttu Wiskari
+
+/MUSICIANS/F/Flotsam/First_Connect.sid
+COMMENT: Won the first place at Zoo 2026 Music Competition.
 
 /MUSICIANS/F/Flotsam/Matkalla_Tuuhoseen.sid
   TITLE: Matkalla pohjoiseen
@@ -42286,6 +42843,46 @@ COMMENT: This was the shared winner of the Tiny SID Compo 2006 (256 bytes
 COMMENT: This was the shared winner of the Tiny SID Compo 2005 (256 bytes
          category).
 
+### /MUSICIANS/F/Freaky_DNA ##################################################
+
+/MUSICIANS/F/Freaky_DNA/128_Byte_Blues_BASIC.sid
+COMMENT: "When I first had a look at the 512b/1k Tiny SID compo, I thought it'd
+         be a great way to get back into doing some assembly language on the
+         C=64 (which I haven't done for a long time). I spent a fair amount of
+         time thinking of the best way to reduce the size and decided that one
+         of the best ways would be to really challenge myself and to squeeze
+         some music out of 128 bytes just for fun.
+         I really wanted to feature the nature of the C=64, so I thought about
+         several ways to best store the note and instrument data. After a few
+         sketches, I found that I seemed to be wasting a lot of space trying to
+         store both the note and duration data, so I decided that the best way
+         would be to derive the notes and durations directly from the C=64
+         memory and just index into a basic blues scale and generate some
+         music. It took a bit of playing around with techniques, but I found
+         that utilizing individual bits to step up or down within the scale
+         generated the most musical results. Somewhat of a 1-bit DPCM technique
+         except for successive music notes in a scale instead of successive
+         samples. So, the code basically cycles through the bits which are
+         displayed in the screen memory and uses them to generate the notes.
+         The note duration is set by combining the jiffy clock and the cursor
+         countdown to give some flex to the tempo. I found that staying in one
+         note sequence was boring, so I made it step through two blues scales.
+         I tried to squeeze out more space by removing the low byte of the
+         frequency but found that it either made the music too out of tune or
+         too high in pitch. I also attempted to add a second voice, but ran out
+         of space. I really liked the idea of adding something to watch while
+         it's playing, so the colours change as it is reading through the bytes
+         of screen memory. Rolling the bits of screen memory had the additional
+         benefit that the bytes would return to their original form after
+         passing over them eight times when the sequence repeats. Since the
+         tempo is partially derived from the cursor blink, it is possible to
+         change the tempo while moving the cursor. The sequence of notes can
+         also be modified by typing in the upper portion of the screen.
+         It should sound fine on any C=64 (NTSC/PAL), SID (6581/8580) or good
+         emulator (VICE, PowerPC etc..). I've had great fun working on this
+         piece and hope others have fun listening and playing around with it as
+         well." (Freaky DNA)
+
 ### /MUSICIANS/F/Fredrik #####################################################
 
 /MUSICIANS/F/Fredrik/2nd_Gametune_2017.sid
@@ -42757,6 +43354,10 @@ COMMENT: "The" rock'n'roll tune.
 (#5)
   TITLE: March of the Toreadors [from opera Carmen]
  ARTIST: Georges Bizet
+(#6)
+  TITLE: Pojedziemy na lów
+ ARTIST: Traditional
+COMMENT: Polish hunting song.
 
 /MUSICIANS/F/Froyd/Entertainer.sid
   TITLE: The Entertainer
@@ -43007,7 +43608,6 @@ COMMENT: Earlier version of /MUSICIANS/F/Funky_Koval/Dr_Mabuse_Is_Back_Again.sid
 /MUSICIANS/F/Funny/Wain_Remix.sid
   TITLE: Mr. Vain [from Serenity]
  ARTIST: Culture Beat
-COMMENT: A weird remix, to say the least.
 
 ### /MUSICIANS/F/Funute ######################################################
 
@@ -44746,6 +45346,11 @@ COMMENT: Bassline from tune #10.
 COMMENT: Bassline from tune #14.
 
 /MUSICIANS/G/Gibson_Tony/Rainbow_Warrior.sid
+(#1)
+  TITLE: Die Hebriden (Fingal's Cave), Op. 26
+ ARTIST: Felix Mendelssohn Bartholdy
+COMMENT: The melody enters at 0:50. The tune combines the opening viola
+         part with the violin part from bar 13.
 (#3)
   TITLE: Be-Bop-A-Lula
  ARTIST: Gene Vincent
@@ -44808,7 +45413,12 @@ COMMENT: Edit of /MUSICIANS/K/Kasmo/Peace/Hi-Tech.sid
 COMMENT: Edit of /MUSICIANS/N/Nordic_Beat/Funky_Ride.sid
 
 /MUSICIANS/G/Gillies_Ewen/Most_Evil_Dream_tune_1.sid
-COMMENT: Same as /MUSICIANS/U/Uzzy/Tenochca.sid but playing at 2x speed.
+(#1)
+COMMENT: Same as /DEMOS/UNKNOWN/Tenochca_Music.sid, Tune #1 at 2x speed.
+(#2)
+COMMENT: Subset of tune #1.
+(#3)
+COMMENT: Same as /DEMOS/UNKNOWN/Tenochca_Music.sid, Tune #3 at 2x speed.
 
 /MUSICIANS/G/Gillies_Ewen/Most_Evil_Dream_tune_2.sid
 COMMENT: Edit of /MUSICIANS/N/No_Sync/NEI_Intro.sid with added digis.
@@ -45300,6 +45910,13 @@ COMMENT: Covers Colonel Bogey by Kenneth J. Alford
   TITLE: The Stars and Stripes Forever (1:08-1:38)
  ARTIST: John Philip Sousa
 
+/MUSICIANS/G/Gray_Fred/B_C_Bill.sid
+(#13)
+  TITLE: Bassoon Concerto in B-flat major, K. 191: I. Allegro <?>
+ ARTIST: Wolfgang Amadeus Mozart
+COMMENT: At 0:05, listen for the first violin part, not the bassoon solo.
+         Voice 1 plays the first 24 notes and voice 2 the next 24.
+
 /MUSICIANS/G/Gray_Fred/Batman_the_Caped_Crusader.sid
 (#1)
 COMMENT: Original music with hints of the famous "Batman" TV series theme.
@@ -45421,8 +46038,15 @@ COMMENT: "The only time I bothered using the filters. I really love the slow
 (#13)
   TITLE: Over the Waves
  ARTIST: Juventino Rosas
+(#15)
+  TITLE: Nyah nyah nyah nyah nyah nyah
+ ARTIST: <?>
 
 /MUSICIANS/G/Gray_Fred/Giants_Revenge.sid
+(#1)
+  TITLE: Suite in F minor, BWV 823: III. Gigue
+ ARTIST: Johann Sebastian Bach
+COMMENT: Played in E minor.
 (#2)
   TITLE: Minuet in G major
  ARTIST: Christian Petzold
@@ -45433,6 +46057,9 @@ COMMENT: Although previously attributed to Johann Sebastian Bach
  ARTIST: John Philip Sousa
 (#4)
 COMMENT: Same as /MUSICIANS/G/Gray_Fred/Jack_and_the_Beanstalk.sid, Tune #4.
+(#5)
+  TITLE: Album für die Jugend, Op. 68, No. 1: Melodie
+ ARTIST: Robert Schumann
 (#6)
   TITLE: Humoresque Op. 101, No. 7 in G flat major
  ARTIST: Antonín Dvorák
@@ -45502,6 +46129,14 @@ COMMENT: This tune is based on the covers as used in the theme to "Jeux Sans
          Frontieres", the European version of "It's A Knockout".
 
 /MUSICIANS/G/Gray_Fred/Jack_and_the_Beanstalk.sid
+(#1)
+  TITLE: Polonaise in G minor, BWV Anh. 119
+ ARTIST: <?>
+COMMENT: From the 1725 notebook for Anna Magdalena Bach. Played in A minor.
+(#2)
+  TITLE: English Suite No. 3, BWV 808: Gavotte II (ou la Musette)
+ ARTIST: Johann Sebastian Bach
+COMMENT: Played in C major.
 (#3)
   TITLE: Country Gardens
  ARTIST: Percy Grainger
@@ -46597,6 +47232,9 @@ COMMENT: Sample from a CASIO CTK-670 keyboard.
   TITLE: Ta sama chwila [from Plomien z nieba]
  ARTIST: Bajm
 
+/MUSICIANS/G/Gregfeel/Insert_Coin.sid
+COMMENT: Won the first place at the Lost Party 2026 mixed music competition.
+
 /MUSICIANS/G/Gregfeel/Its_Time_to_Go.sid
   TITLE: Szczesliwej drogi juz czas
  ARTIST: Ryszard Rynkowski
@@ -47170,6 +47808,11 @@ COMMENT: Covers /MUSICIANS/C/Crowther_Antony/R1-D1_Unit_Attack.sid
  ARTIST: Johannes Bjerregaard
 COMMENT: Covers /MUSICIANS/B/Bjerregaard_Johannes/Tiger_Mission.sid, Tune #5.
 
+/MUSICIANS/G/GuyGavin/Tiny_TNC.sid
+  TITLE: TNC Crack Intro
+ ARTIST: <?>
+COMMENT: Covers /DEMOS/UNKNOWN/TNC_Crack_Intro.sid
+
 ### /MUSICIANS/G\ ############################################################
 
 ### /MUSICIANS/H/ ############################################################
@@ -47358,6 +48001,10 @@ COMMENT: Edit of /MUSICIANS/I/Invisible/Sex_Games_Preview_tune_4.sid
  ARTIST: Pyotr Ilyich Tchaikovsky
 
 ### /MUSICIANS/H/Hairdog #####################################################
+
+/MUSICIANS/H/Hairdog/Catya_Dancing_Queen_tune_2.sid
+  TITLE: Sugar, Sugar
+ ARTIST: The Archies
 
 /MUSICIANS/H/Hairdog/Catyas_Birthday.sid
   TITLE: Happy Birthday (1:30-1:57)
@@ -47975,8 +48622,13 @@ COMMENT: Won the first place at Zoo 2019 Music Competition.
 
 /MUSICIANS/H/Hansford_Graham/Caverns_of_Sillahc.sid
 (#1)
-  TITLE: <?>
- ARTIST: Johann Sebastian Bach
+  TITLE: Recorder Sonata in G minor, Op. 1, No. 2, HWV 360: II. Andante
+ ARTIST: Georg Friedrich Händel
+
+/MUSICIANS/H/Hansford_Graham/Micro_Load.sid
+  TITLE: Kinderleben, Op. 81, No. 11: Die kleinen Jäger
+ ARTIST: Theodor Kullak
+COMMENT: The Little Hunters. The variation begins at 0:37.5.
 
 /MUSICIANS/H/Hansford_Graham/Trollie_Wallie.sid
 (#1)
@@ -47995,16 +48647,57 @@ COMMENT: Won the first place at Zoo 2019 Music Competition.
 
 /MUSICIANS/H/Hansford_Graham/Wheelin_Wallie.sid
 (#1)
-  TITLE: Minuet in G (BWV 116)
- ARTIST: Johann Sebastian Bach
+  TITLE: Minuet in G major, BWV Anh. 116 (0:00)
+ ARTIST: <?>
+COMMENT: Anonymous piece in the 1725 Notebook for Anna Magdalena Bach.
+  TITLE: Minuet in C major, K. 1f (0:47)
+ ARTIST: Wolfgang Amadeus Mozart
+COMMENT: The two minuets often paired as K. 1 appear in reverse order here:
+         K. 1f in tune #1 and K. 1e in tune #2.
+  TITLE: Minuet in G major, BWV Anh. 116 (1:26)
+ ARTIST: <?>
 (#2)
-  TITLE: Minuet in G major
+  TITLE: Minuet in G major, BWV Anh. 114 (0:00)
  ARTIST: Christian Petzold
+  TITLE: Minuet in G major, K. 1e (1:00)
+ ARTIST: Wolfgang Amadeus Mozart
 COMMENT: Although previously attributed to Johann Sebastian Bach
          (BWV Anh. 114), it's now believed to be composed by Christian Petzold.
+(#3)
+  TITLE: Écossaise in G major, WoO 23 (0:00)
+ ARTIST: Ludwig van Beethoven
+COMMENT: Played in C major.
+  TITLE: French Suite No. 5 in G major, BWV 816: IV. Gavotte (0:37)
+ ARTIST: Johann Sebastian Bach
+  TITLE: Écossaise in G major, WoO 23 (1:22)
+ ARTIST: Ludwig van Beethoven
+COMMENT: The second strain returns here, then the opening at 1:37.
+(#4)
+  TITLE: String Quartet in F, Op. 74 No. 2, Hob. III:73: IV. Presto (0:00)
+ ARTIST: Joseph Haydn
+COMMENT: Played in C major.
+  TITLE: Musette in D major, BWV Anh. 126 (0:49)
+ ARTIST: <?>
+COMMENT: Anonymous piece in the 1725 Notebook for Anna Magdalena Bach.
+         Played in F major.
+  TITLE: String Quartet in F, Op. 74 No. 2, Hob. III:73: IV. Presto (1:17)
+ ARTIST: Joseph Haydn
+COMMENT: Repeats the closing phrase heard at about 0:41, not the opening.
+(#5)
+  TITLE: Album für die Jugend, Op. 68 No. 1: Melodie (0:00)
+ ARTIST: Robert Schumann
+  TITLE: Sonatina in G major, Anh. 5 No. 1, I. Moderato (0:45)
+ ARTIST: Ludwig van Beethoven <?>
+COMMENT: Traditionally attributed to Beethoven; authorship is uncertain.
 (#6)
-  TITLE: Serenade (Opus 3 No. 5)
- ARTIST: Franz Joseph Haydn
+  TITLE: Serenade, Op. 3 No. 5, Hob. III:17: II. Andante cantabile (0:00-1:02)
+ ARTIST: Roman Hoffstetter <?>
+COMMENT: Long published under Joseph Haydn's name, this quartet is often
+         attributed to Roman Hoffstetter, but the authorship is uncertain.
+(#7)
+  TITLE: Little Prelude in D major, BWV 936
+ ARTIST: Johann Sebastian Bach
+COMMENT: Played in F major.
 
 ### /MUSICIANS/H/Harlequin ###################################################
 
@@ -48161,7 +48854,7 @@ COMMENT: Eye, Emil, and Harti are brothers and surprisingly all were making
          music on the C64.
 
 /MUSICIANS/H/Harti/Chopin_2.sid
-  TITLE: <?>
+  TITLE: Waltz in C-sharp minor, Op. 64, No. 2
  ARTIST: Frédéric François Chopin
 
 /MUSICIANS/H/Harti/Disco_Mix.sid
@@ -49504,6 +50197,10 @@ COMMENT: The most famous of Brahms' Hungarian Dances, was actually based on the
 (#8)
   TITLE: Fugue No. 11 in F [from Well-tempered Clavier II (BWV 880)]
  ARTIST: Johann Sebastian Bach
+(#9)
+  TITLE: The Well-Tempered Clavier II: Fugue No. 12 in F minor, BWV 881
+ ARTIST: Johann Sebastian Bach
+COMMENT: Played in C minor.
 
 /MUSICIANS/H/Hobbs_Edward/Seafox.sid
 (#14)
@@ -49686,6 +50383,10 @@ COMMENT: An English folk song.
   TITLE: Boogie Woogie Baby
  ARTIST: Fats Domino
 COMMENT: Same melody as /GAMES/M-R/Pestroy.sid, but with a different algorithm.
+(#3)
+  TITLE: 100 Übungsstücke, Op. 139, No. 19: Allegro in C major
+ ARTIST: Carl Czerny
+COMMENT: After bar 5 the tune goes back to bar 3.
 
 ### /MUSICIANS/H/Hoffman #####################################################
 
@@ -50351,7 +51052,7 @@ COMMENT: Rob Hubbard used this tune in the Amstrad CPC version of "Formula 1
    NAME: Train Game / Locomotion
 COMMENT: Used later in a game named "Train Robbers", (C) 1987 Firebird.
 
-/MUSICIANS/H/Hubbard_Rob/ACE_II.sid
+/MUSICIANS/H/Hubbard_Rob/ACE_2.sid
 COMMENT: "This was supposed to be the usual Top Gun type Danger Zone music. It
          turned out much better than I expected as certain musical styles can
          be difficult to do on the C64." (RH)
@@ -50948,7 +51649,7 @@ COMMENT: Often played during hockey games.
   TITLE: The Washington Post
  ARTIST: John Philip Sousa
 (#6)
-  TITLE: Yankee Doodle Dandy
+  TITLE: The Yankee Doodle Boy
  ARTIST: George M. Cohan
 (#7)
   TITLE: Song of the Volga Boatmen
@@ -51007,7 +51708,10 @@ COMMENT: "This was originally a tune I wrote to demo the new Roland MT-32 for
   TITLE: Czardas (3:47-3:53)
  ARTIST: Vittorio Monti
 (#2)
-COMMENT: Russian folk song.
+  TITLE: Csárdás
+ ARTIST: Vittorio Monti
+COMMENT: The first five seconds adapt the major-key return of the melody
+         heard in minor at 2:51 in tune #1.
 
 /MUSICIANS/H/Hubbard_Rob/Ricochet.sid
 COMMENT: Rob Hubbard was credited as Ample Hamble in this game, due to the
@@ -51056,6 +51760,14 @@ COMMENT: Although the game clearly states that the music is by John York, it
 (#10)
   TITLE: The Entertainer
  ARTIST: Scott Joplin
+(#12)
+  TITLE: The Entertainer
+ ARTIST: Scott Joplin
+(#13)
+  TITLE: The Entertainer
+ ARTIST: Scott Joplin
+COMMENT: The closing variation from #10 at 1:26, played faster. It pairs a
+         new melody with the accompaniment heard at 1:17 in #10.
 
 /MUSICIANS/H/Hubbard_Rob/Sample_Music_from_I_Karate.sid
 COMMENT: Early version of /MUSICIANS/H/Hubbard_Rob/International_Karate.sid
@@ -51587,10 +52299,6 @@ COMMENT: Only beginning covered
  ARTIST: Felli
 
 ### /MUSICIANS/H/Hulten_Jonas ################################################
-
-/MUSICIANS/H/Hulten_Jonas/Sound_Expander_Intro.sid
-COMMENT: The tune is actually meant to play SID voices along FM synths via the
-         SFX Sound Expander.
 
 /MUSICIANS/H/Hulten_Jonas/Trailblazer_Square_Root_2.sid
 COMMENT: Made reusing the code from /MUSICIANS/S/Southern_Shaun/Trailblazer.sid
@@ -52332,7 +53040,7 @@ COMMENT: Similar to /MUSICIANS/J/JB/Tune_5.sid
 
 /MUSICIANS/J/JB/Laila_Mix.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs] (0:26)
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /MUSICIANS/J/JB/Lost_in_Space.sid
 (#2)
@@ -53972,6 +54680,10 @@ COMMENT: Won the first place at the CSDb online Orchestra Compo 2021.
 /MUSICIANS/J/Jammer/Amen_Bigbeat_Brother.sid
 COMMENT: Won first place at the Gubbdata 2015 music competition.
 
+/MUSICIANS/J/Jammer/Back_to_the_Roots.sid
+  TITLE: Back to the Roots [from the Amiga MOD module]
+ ARTIST: Jaroslaw Janota (Supernoise)
+
 /MUSICIANS/J/Jammer/Ben_Eaglish.sid
   TITLE: Mountie Mick's Death Ride
  ARTIST: Ben Daglish
@@ -54884,22 +55596,35 @@ COMMENT: Based on The Three Stoogies version sometimes used during their
 (#5)
   TITLE: Mysterioso Pizzicato (aka The Villain's Theme)
  ARTIST: Jens Bodewalt Lampe
+(#6)
+  TITLE: Wintermärchen, Op. 366
+ ARTIST: Alphons Czibulka
+COMMENT: The opening melody, also used in "Hearts and Flowers".
+(#7)
+  TITLE: Swinging the Alphabet
+ ARTIST: <?>
+COMMENT: The quiz music. The same arrangement is heard in the Apple IIGS
+         version of the game.
 (#8)
   TITLE: Mysterioso Pizzicato (aka The Villain's Theme)
  ARTIST: Jens Bodewalt Lampe
+(#9)
+  TITLE: Three Blind Mice
+ ARTIST: Traditional
+COMMENT: The closing tag, starting at 0:11.4. Compare tune #4.
 (#11)
   TITLE: Birthday Fanfare
  ARTIST: Traditional
 (#13)
   TITLE: Nyah nyah nyah nyah nyah nyah
  ARTIST: <?>
-(#22)
+(#23)
   TITLE: Two-Part Invention No. 13, in A minor (BWV 784)
  ARTIST: Johann Sebastian Bach
-(#23)
+(#24)
   TITLE: Pop Goes the Weasel
  ARTIST: Traditional
-(#24)
+(#25)
   TITLE: Three Blind Mice
  ARTIST: Traditional
 
@@ -55805,7 +56530,7 @@ COMMENT: Same as subtune #1 but played slower.
 
 /MUSICIANS/K/Karl_XII/Groovy_Music.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /MUSICIANS/K/Karl_XII/Monster_Mon_5_1.sid
   TITLE: The Model [from The Man-Machine]
@@ -55890,6 +56615,10 @@ COMMENT: Famously known as the "can-can" tune.
    NAME: Mr.Do! Ball/Apple Fall
 (#16)
    NAME: Mr.Do! Game Songs
+  TITLE: Symphony No. 94 in G major (Surprise), Hob. I:94: II. Andante
+ ARTIST: Joseph Haydn
+COMMENT: The first four bars, just after the falling sound effect at 0:01.
+         The tune changes before the surprise chord.
 (#17)
    NAME: Sword/Sorc Gun and Bolt
 (#18)
@@ -57086,6 +57815,10 @@ COMMENT: Covers /MUSICIANS/F/Furniss_Matt/Castle_Master.sid, Tune #1.
  ARTIST: Michael Land
 COMMENT: Previously released only as MP3 on Bandcamp.
 
+/MUSICIANS/K/Kompositkrut/Vandraren.sid
+  TITLE: Vandraren [from Nordman]
+ ARTIST: Nordman
+
 ### /MUSICIANS/K/Koops_Jeroen ################################################
 
 /MUSICIANS/K/Koops_Jeroen/MTMTE_star_trek.sid
@@ -57648,25 +58381,14 @@ COMMENT: The tune is based on what was Skype's incoming call ringtone from 2009.
   TITLE: Dervish D [from Spiral]
  ARTIST: Vangelis
 
-/MUSICIANS/L/LMan/Tuneful_Eight_tune_1_2SID.sid
-COMMENT: The Tuneful Eight tunes are expected to be played at the same time on
-         special hardware configuration containing 8 SID chips , making it a 24
-         voices composition, as played in the demo.
+/MUSICIANS/L/LMan/Tuneful_Eight_8SID.sid
+COMMENT: The Tuneful Eight tunes are composed for a specific hardware
+         configuration containing 8 SID chips, making it a 24 voices
+         composition, as played in the demo.
 
-/MUSICIANS/L/LMan/Tuneful_Eight_tune_2_2SID.sid
-COMMENT: The Tuneful Eight tunes are expected to be played at the same time on
-         special hardware configuration containing 8 SID chips , making it a 24
-         voices composition, as played in the demo.
-
-/MUSICIANS/L/LMan/Tuneful_Eight_tune_3_2SID.sid
-COMMENT: The Tuneful Eight tunes are expected to be played at the same time on
-         special hardware configuration containing 8 SID chips , making it a 24
-         voices composition, as played in the demo.
-
-/MUSICIANS/L/LMan/Tuneful_Eight_tune_4_2SID.sid
-COMMENT: The Tuneful Eight tunes are expected to be played at the same time on
-         special hardware configuration containing 8 SID chips , making it a 24
-         voices composition, as played in the demo.
+/MUSICIANS/L/LMan/Viva_Las_Vegas_tune_1.sid
+  TITLE: Viva Las Vegas
+ ARTIST: Elvis Presley
 
 /MUSICIANS/L/LMan/Who_Do_You_Think_You_Are.sid
   TITLE: Who Do You Think You Are?
@@ -57736,6 +58458,11 @@ COMMENT: P.A.S.S. stands for Parabola Advanced Synthesis Software
  ARTIST: Johann Sebastian Bach
 (#4)
    NAME: Sound Effects
+  TITLE: Das musikalische Opfer, BWV 1079: Canon a 2 (Crab Canon)
+ ARTIST: Johann Sebastian Bach
+COMMENT: The Crab Canon begins at 1:16. While not obvious, all 89 notes in each
+         voice match Bach's score. Voice 2 plays the notes of voice 1 in reverse
+         order.
 (#5)
   TITLE: Für Elise
  ARTIST: Ludwig van Beethoven
@@ -57751,6 +58478,10 @@ COMMENT: P.A.S.S. stands for Parabola Advanced Synthesis Software
 (#9)
   TITLE: Prelude Op. 28, No. 4 in E minor [from 24 Preludes]
  ARTIST: Frédéric François Chopin
+(#11)
+   NAME: Variations
+COMMENT: A faster, single-voice version of tune #4 in
+         /MUSICIANS/L/Landwehr_Bob/Four_Easy_Pieces.sid.
 
 /MUSICIANS/L/Landwehr_Bob/P_A_S_S_Demo_2.sid
 COMMENT: P.A.S.S. stands for Parabola Advanced Synthesis Software.
@@ -57927,6 +58658,10 @@ COMMENT: Although the start is very similar to
   TITLE: Axel F [from the movie Beverly Hills Cop]
  ARTIST: Harold Faltermeyer
 
+/MUSICIANS/L/Laxity/Chariots_of_Halloween.sid
+  TITLE: Titles [from the movie Chariots of Fire]
+ ARTIST: Vangelis
+
 /MUSICIANS/L/Laxity/Close_to_You.sid
   TITLE: They Long to Be Close to You
  ARTIST: Burt Bacharach & Hal David
@@ -58052,6 +58787,11 @@ COMMENT: Early version of /MUSICIANS/L/Laxity/Adventure.sid
   TITLE: Breaking The Law [from British Steel]
  ARTIST: Judas Priest
 
+/MUSICIANS/L/Laxity/Notes_of_Fire.sid
+  TITLE: Titles [from the movie Chariots of Fire]
+ ARTIST: Vangelis
+COMMENT: Covers the version in /MUSICIANS/G/Galway_Martin/Hyper_Sports.sid, Tune #26.
+
 /MUSICIANS/L/Laxity/Ocean_Reloaded.sid
   TITLE: Ocean Loader 2
  ARTIST: Martin Galway
@@ -58154,6 +58894,9 @@ COMMENT: Almost the same as /MUSICIANS/L/Laxity/Intro_001.sid
  ARTIST: Rotterdam Termination Source
 
 ### /MUSICIANS/L/Leaf ########################################################
+
+/MUSICIANS/L/Leaf/Push_Through.sid
+COMMENT: Won first place at the Fjälldata 2025 music competition.
 
 /MUSICIANS/L/Leaf/Unbeleafable.sid
 COMMENT: Won first place at the Pågadata 2025 music competition.
@@ -58896,46 +59639,10 @@ COMMENT: "A beat was coming from the dishwasher in the kitchen, so I turned it
 /MUSICIANS/L/Lft/Fjaellevator_Music.sid
 COMMENT: Won first place at the Fjälldata 2024 Bossanova music competition.
 
-/MUSICIANS/L/Lft/Foerklaedd_Gud_alpha.sid
+/MUSICIANS/L/Lft/Foerklaedd_Gud_7SID.sid
   TITLE: Förklädd gud (Op.24)
  ARTIST: Lars-Erik Larsson (music), Hjalmar Gullberg (lyrics)
-COMMENT: The Förklädd Gud tunes are a SID septet, aimed to be played on 7
-         SIDs simultaneously.
-
-/MUSICIANS/L/Lft/Foerklaedd_Gud_beta.sid
-  TITLE: Förklädd gud (Op.24)
- ARTIST: Lars-Erik Larsson (music), Hjalmar Gullberg (lyrics)
-COMMENT: The Förklädd Gud tunes are a SID septet, aimed to be played on 7
-         SIDs simultaneously.
-
-/MUSICIANS/L/Lft/Foerklaedd_Gud_delta.sid
-  TITLE: Förklädd gud (Op.24)
- ARTIST: Lars-Erik Larsson (music), Hjalmar Gullberg (lyrics)
-COMMENT: The Förklädd Gud tunes are a SID septet, aimed to be played on 7
-         SIDs simultaneously.
-
-/MUSICIANS/L/Lft/Foerklaedd_Gud_epsilon.sid
-  TITLE: Förklädd gud (Op.24)
- ARTIST: Lars-Erik Larsson (music), Hjalmar Gullberg (lyrics)
-COMMENT: The Förklädd Gud tunes are a SID septet, aimed to be played on 7
-         SIDs simultaneously.
-
-/MUSICIANS/L/Lft/Foerklaedd_Gud_eta.sid
-  TITLE: Förklädd gud (Op.24)
- ARTIST: Lars-Erik Larsson (music), Hjalmar Gullberg (lyrics)
-COMMENT: The Förklädd Gud tunes are a SID septet, aimed to be played on 7
-         SIDs simultaneously.
-
-/MUSICIANS/L/Lft/Foerklaedd_Gud_gamma.sid
-  TITLE: Förklädd gud (Op.24)
- ARTIST: Lars-Erik Larsson (music), Hjalmar Gullberg (lyrics)
-COMMENT: The Förklädd Gud tunes are a SID septet, aimed to be played on 7
-         SIDs simultaneously.
-
-/MUSICIANS/L/Lft/Foerklaedd_Gud_zeta.sid
-  TITLE: Förklädd gud (Op.24)
- ARTIST: Lars-Erik Larsson (music), Hjalmar Gullberg (lyrics)
-COMMENT: The Förklädd Gud tunes are a SID septet, aimed to be played on 7
+COMMENT: The Förklädd Gud composition is a SID septet, aimed to be played on 7
          SIDs simultaneously.
 
 /MUSICIANS/L/Lft/Fugue_on_a_Theme_by_D_M_Hanlon.sid
@@ -59040,6 +59747,10 @@ COMMENT: Almost the same as /MUSICIANS/H/Hubbard_Rob/IK_plus.sid
   TITLE: Charge
  ARTIST: Tommy Walker
 
+/MUSICIANS/L/Lieblich_Russell/Fugue_in_B.sid
+  TITLE: Fugue in B-flat major, HWV 607
+ ARTIST: Georg Friedrich Händel
+
 /MUSICIANS/L/Lieblich_Russell/GFL_Championship_Football.sid
 COMMENT: This is the only tune from Lieblich in the game. The intro tune is
          /MUSICIANS/D/Dunbar_Tommy/GBA_Championship_Basketball-Two_on_Two.sid
@@ -59063,6 +59774,9 @@ COMMENT: Several tunes appear to be the same as in "Master of the Lamps"
 (#2)
   TITLE: Waltz Op. 64 (Minute Waltz)
  ARTIST: Frédéric François Chopin
+(#3)
+  TITLE: The Well-Tempered Clavier I: Fugue No. 2 in C minor, BWV 847
+ ARTIST: Johann Sebastian Bach
 (#4)
   TITLE: Piano Sonata in C (KV 545)
  ARTIST: Wolfgang Amadeus Mozart
@@ -59122,6 +59836,10 @@ COMMENT: Same as /MUSICIANS/L/Lieblich_Russell/Master_of_the_Lamps.sid, Tune #7.
   TITLE: We Wish You a Merry Christmas
  ARTIST: Traditional
 
+/MUSICIANS/L/Lieblich_Russell/Prelude.sid
+  TITLE: Suite in C major, Z. 666: I. Prelude
+ ARTIST: Henry Purcell
+
 /MUSICIANS/L/Lieblich_Russell/Rampage.sid
 COMMENT: Does not cover the arcade version.
 
@@ -59134,6 +59852,11 @@ COMMENT: Does not cover the arcade version.
  ARTIST: Russell Lieblich
 COMMENT: See /MUSICIANS/L/Lieblich_Russell/Master_of_the_Lamps.sid, Tune #1
 
+/MUSICIANS/L/Lieblich_Russell/Sonata_in_F.sid
+  TITLE: Violin Sonata in F major, HWV 370: I. Adagio
+ ARTIST: Georg Friedrich Händel <?>
+COMMENT: Traditionally attributed to Handel, but his authorship is doubtful.
+
 /MUSICIANS/L/Lieblich_Russell/Star_Spang.sid
   TITLE: The Star Spangled Banner (National Anthem of the U.S.A.)
  ARTIST: Sir Francis Scott Key (lyrics), John Stafford Smith (music)
@@ -59143,10 +59866,21 @@ COMMENT: See /MUSICIANS/L/Lieblich_Russell/Master_of_the_Lamps.sid, Tune #1
  ARTIST: Ford Kinder & Anne Bryant
 
 /MUSICIANS/L/Lieblich_Russell/Web_Dimension.sid
+(#5)
+  TITLE: The Well-Tempered Clavier I: Fugue No. 2 in C minor, BWV 847
+ ARTIST: Johann Sebastian Bach
+COMMENT: The opening adapts bars 22 through 24. The passage returns at
+         0:20.7.
 (#7)
-COMMENT: Inverted version of tune #5.
+  TITLE: The Well-Tempered Clavier I: Fugue No. 2 in C minor, BWV 847
+ ARTIST: Johann Sebastian Bach
+COMMENT: Inverted version of the melody of tune #5. All three voices play
+         it in octaves. The opening quotation returns at 0:20.7.
 (#8)
-COMMENT: Different version of tune #5.
+  TITLE: The Well-Tempered Clavier I: Fugue No. 2 in C minor, BWV 847
+ ARTIST: Johann Sebastian Bach
+COMMENT: A slower version of tune #5. The opening quotation returns at
+         0:22.5.
 
 ### /MUSICIANS/L/Liedtke_Marc ################################################
 
@@ -59656,8 +60390,9 @@ COMMENT: Slightly different edit of /MUSICIANS/L/Linus/No_Motion_Color.sid
 COMMENT: Same as /MUSICIANS/L/Linus/Darkness.sid, tune #3.
 
 /MUSICIANS/L/Linus/Mouse_on_Lars.sid
-COMMENT: "Backing track for the "IF I never came home" EP by Mini Melodies,
-         released in 2005 by NRKO Records. https://www.myspace.com/minimelodies
+COMMENT: "Backing track for the "If I never came home" EP by Mini Melodies,
+         released in 2005 by NRKO Records.
+         https://minimelodies.bandcamp.com/album/if-i-never-came-home-again
          for vocal versions." (SZ)
 
 /MUSICIANS/L/Linus/Nanako_in_Classic_Japanese_Monster_Castle.sid
@@ -59682,8 +60417,9 @@ COMMENT: Composed in 2007, but not used until 2010.
 COMMENT: Sampled vocals in the beginning performed by Jammer.
 
 /MUSICIANS/L/Linus/Not_a_Banu_Theme_4x.sid
-COMMENT: "Backing track for the "IF I never came home" EP by Mini Melodies,
-         released in 2005 by NRKO Records. http://www.myspace.com/minimelodies
+COMMENT: "Backing track for the "If I never came home" EP by Mini Melodies,
+         released in 2005 by NRKO Records.
+         https://minimelodies.bandcamp.com/album/if-i-never-came-home-again
          for vocal versions." (SZ)
 
 /MUSICIANS/L/Linus/Onslaught_plus_Hokuto_Force_Coop.sid
@@ -59704,8 +60440,10 @@ COMMENT: Composed in 2005, but not used until 2010.
 COMMENT: Won the music competition at the X'2018 party.
 
 /MUSICIANS/L/Linus/Someday_soon_maybe.sid
-COMMENT: "Backing track for the "IF I never came home" EP by Mini Melodies,
-         released in 2005 by NRKO Records." (SZ)
+COMMENT: "Backing track for the "If I never came home" EP by Mini Melodies,
+         released in 2005 by NRKO Records.
+         https://minimelodies.bandcamp.com/album/if-i-never-came-home-again
+         for vocal versions." (SZ)
 
 /MUSICIANS/L/Linus/Spike_Super_Blues_Experience.sid
 (#12)
@@ -59724,8 +60462,10 @@ COMMENT: Newer edit of /MUSICIANS/L/Linus/Mouse_on_Lars.sid
  ARTIST: John Coltrane
 
 /MUSICIANS/L/Linus/Vegas.sid
-COMMENT: "Backing track for the "IF I never came home" EP by Mini Melodies,
-         released in 2005 by NRKO Records." (SZ)
+COMMENT: "Backing track for the "If I never came home" EP by Mini Melodies,
+         released in 2005 by NRKO Records.
+         https://minimelodies.bandcamp.com/album/if-i-never-came-home-again
+         for vocal versions." (SZ)
 
 /MUSICIANS/L/Linus/Vice_Squad.sid
 (#1)
@@ -60217,7 +60957,6 @@ COMMENT: "This SID file should be implemented into a revolutionary shmup
          game for Plus/4, coded by Mike Dailly, with graphics and music by
          Luca/FIRE. Unfortunately, Mike, though he doesn't consider it a
          close chapter, got no time to spend into.
-         The rest of this story at http://www.xeo3.com .
          I'd released it 'cause if the project will move forward, I'll compose
          a brand new soundtrack." (LC)
 (#1)
@@ -60243,7 +60982,6 @@ COMMENT: "This SID file should be implemented into a revolutionary shmup
          game for Plus/4, coded by Mike Dailly, with graphics and music by
          Luca/FIRE. Unfortunately, Mike, though he doesn't consider it a
          close chapter, got no time to spend into.
-         The rest of this story at http://www.xeo3.com .
          I'd released it 'cause if the project will move forward, I'll compose
          a brand new soundtrack." (LC)
 (#1)
@@ -61068,6 +61806,11 @@ COMMENT: Made in 1990, but not released until 1992.
 COMMENT: Different edit in /MUSICIANS/B/Beat_Machine/Xayne/Double_Trouble.sid,
          Tune #3.
 
+### /MUSICIANS/M/Maak ########################################################
+
+/MUSICIANS/M/Maak/Feel_That_Pulse.sid
+COMMENT: Won first place at the Transmission64 2026 music competition.
+
 ### /MUSICIANS/M/MacKenzie_Jim ###############################################
 
 /MUSICIANS/M/MacKenzie_Jim/Angels_High.sid
@@ -61212,6 +61955,17 @@ COMMENT: English shanty.
 (#11)
   TITLE: Symphony No. 5 in c-Moll Opus 67
  ARTIST: Ludwig van Beethoven
+(#14)
+  TITLE: Glück auf, Glück auf! Der Steiger kommt (Steigerlied)
+ ARTIST: Traditional
+COMMENT: German miners' song.
+(#17)
+  TITLE: He's a Pirate [from the movie Pirates of the Caribbean]
+ ARTIST: Klaus Badelt, Hans Zimmer, and Geoffrey Zanelli
+(#19)
+  TITLE: Go Down, Moses
+ ARTIST: Traditional
+COMMENT: African American spiritual.
 (#20)
   TITLE: Dragnet Theme [from the television series]
  ARTIST: Miklós Rózsa & Walter Schumann
@@ -61245,6 +61999,12 @@ COMMENT: Edit of /MUSICIANS/D/Detert_Thomas/Las_Palmas.sid
   TITLE: Pussy Slapper
  ARTIST: Thomas Detert
 COMMENT: Covers /MUSICIANS/D/Detert_Thomas/Pussy_Slapper.sid
+
+### /MUSICIANS/M/Macc ########################################################
+
+/MUSICIANS/M/Macc/Jules_Gaia-Break_Fast.sid
+  TITLE: Break Fast
+ ARTIST: Jules Gaia
 
 ### /MUSICIANS/M/Mace ########################################################
 
@@ -61577,6 +62337,23 @@ COMMENT: As Magic Man's version features beats, he is most likely covering
   TITLE: Lame Game, Tune #3 (0:54)
  ARTIST: Thomas Mogensen (DRAX)
 
+### /MUSICIANS/M/Magic_The_Efficient #########################################
+
+/MUSICIANS/M/Magic_The_Efficient/Christmas_Song.sid
+  TITLE: See the Conquering Hero Comes [from Judas Maccabaeus, HWV 63]
+ ARTIST: Georg Friedrich Händel
+
+/MUSICIANS/M/Magic_The_Efficient/Dreamwaves.sid
+COMMENT: Covers the melody from: /MUSICIANS/G/Galway_Martin/Green_Beret.sid, Tune #1.
+
+/MUSICIANS/M/Magic_The_Efficient/Fear_Remix.sid
+  TITLE: Fear [from Future Generation]
+ ARTIST: Laserdance
+
+/MUSICIANS/M/Magic_The_Efficient/Remarks.sid
+  TITLE: Commando, Tune #2
+ ARTIST: Rob Hubbard
+
 ### /MUSICIANS/M/Magnar ######################################################
 
 /MUSICIANS/M/Magnar/Airwolf_Remix.sid
@@ -61588,6 +62365,10 @@ COMMENT: As Magic Man's version features beats, he is most likely covering
  ARTIST: Ben Daglish
 
 /MUSICIANS/M/Magnar/Bella_Ciao.sid
+  TITLE: Bella Ciao
+ ARTIST: Italian traditional song
+
+/MUSICIANS/M/Magnar/Bella_Ciao_V2.sid
   TITLE: Bella Ciao
  ARTIST: Italian traditional song
 
@@ -61606,6 +62387,10 @@ COMMENT: As Magic Man's version features beats, he is most likely covering
  ARTIST: Toshio Kai
 COMMENT: "PuckMan" is known outside Japan as "Pac-Man".
 
+/MUSICIANS/M/Magnar/Fairlighty.sid
+  TITLE: Enlightenment: Druid II, Tune #3
+ ARTIST: David M. Hanlon
+
 /MUSICIANS/M/Magnar/Genesis_Parrot.sid
   TITLE: You Spin Me Round (Like a Record) [from Youthquake]
  ARTIST: Dead Or Alive
@@ -61622,7 +62407,7 @@ COMMENT: The full title of the game is "Leisure Suit Larry in the Land of the
 
 /MUSICIANS/M/Magnar/Hi_Fi_Sky_Bday-Remix.sid
   TITLE: Hi Fi Sky
- ARTIST: Markus Klein (LMan)
+ ARTIST: LMan
 COMMENT: Remix of /MUSICIANS/L/LMan/Hi_Fi_Sky.sid
 
 /MUSICIANS/M/Magnar/Jag_Kommer-Datastorm_2013_remix.sid
@@ -61634,6 +62419,10 @@ COMMENT: Remix of /MUSICIANS/L/LMan/Hi_Fi_Sky.sid
  ARTIST: Johan Samuelson (Stinsen)
 COMMENT: Covers /MUSICIANS/S/Stinsen/Last_Night.sid, which was used as a base
          for a compo to create different interpretations of the song.
+
+/MUSICIANS/M/Magnar/Lightforce.sid
+  TITLE: Lightforce
+ ARTIST: Rob Hubbard
 
 /MUSICIANS/M/Magnar/Lo-Sync.sid
 COMMENT: Made in 2014, released in 2020.
@@ -62047,6 +62836,10 @@ COMMENT: Also known as Pat a Mat.
  ARTIST: I Micronauti
 COMMENT: Italian opening theme of the cartoon "Captain Future".
 
+/MUSICIANS/M/Manganoid/Carl_Finlow-Anomaly_2SID.sid
+  TITLE: Anomaly [from Electrilogy +]
+ ARTIST: Carl Finlow
+
 /MUSICIANS/M/Manganoid/Carma-Das_Omen_Teil_Zwo.sid
   TITLE: Carma - Omen 2 [from Omen - The Story]
  ARTIST: Mysterious Arts
@@ -62131,6 +62924,10 @@ COMMENT: "This covers the Katy Perry version" (Manganoid)
   TITLE: Midsomer Murders Theme [from the TV series Midsomer Murders]
  ARTIST: Jim parker
 
+/MUSICIANS/M/Manganoid/Hypnodancer_2SID.sid
+  TITLE: Hypnodancer
+ ARTIST: Little Big
+
 /MUSICIANS/M/Manganoid/In_My_Mind.sid
   TITLE: In My Mind
  ARTIST: Dynoro & Gigi D'Agostino
@@ -62142,6 +62939,13 @@ COMMENT: "This covers the Katy Perry version" (Manganoid)
 /MUSICIANS/M/Manganoid/Iza_horizonta_2SID.sid
   TITLE: Iza horizonta
  ARTIST: Laza Ristovski
+
+/MUSICIANS/M/Manganoid/Jarre_en_Sync_2SID.sid
+  TITLE: Second Rendez-Vous [from Rendez-Vous] (0:00)
+ ARTIST: Jean-Michel Jarre
+COMMENT: Covers the 'laser harp' part of the song.
+  TITLE: The Time Machine [from Electronica 1: The Time Machine] (1:18)
+ ARTIST: Jean-Michel Jarre & Boys Noize
 
 /MUSICIANS/M/Manganoid/Kaneda_Akira_OST.sid
   TITLE: Kaneda [from the movie Akira]
@@ -62193,6 +62997,10 @@ COMMENT: Won first place in the Music compo at Flashparty 2022.
 /MUSICIANS/M/Manganoid/Maneater.sid
   TITLE: Maneater [from H2O]
  ARTIST: Daryl Hall & John Oates
+
+/MUSICIANS/M/Manganoid/Max_and_Intro-Ostavi_sve_2SID.sid
+  TITLE: Ostavi sve
+ ARTIST: Max & Intro
 
 /MUSICIANS/M/Manganoid/Memories_of_Dust.sid
   TITLE: Memories of Dust [from the game Nier: Automata]
@@ -62327,6 +63135,10 @@ COMMENT: See /MUSICIANS/M/Manganoid/Mystery_Cannon_2SID.sid for a 2SID version.
 /MUSICIANS/M/Manganoid/Saber_Rider.sid
   TITLE: Main Title [from the USA version of Saber Rider and the Star Sheriffs]
  ARTIST: Dale Schacker
+
+/MUSICIANS/M/Manganoid/Sandstorm.sid
+  TITLE: Sandstorm [from Before the Storm]
+ ARTIST: Darude
 
 /MUSICIANS/M/Manganoid/Severance_2SID.sid
   TITLE: Main Title [from the TV series Severance]
@@ -62497,10 +63309,10 @@ COMMENT: Covers the groove of /MUSICIANS/S/Scarim_Nick/Spy_vs_Spy.sid
 /MUSICIANS/M/Mankeli/Suuri_Tuska_Sielussani.sid
 (#1)
   TITLE: Stage 3 [from the NES game Journey to Silius]
- ARTIST: Nobuyuki Hara, Naohisa Morota, Shinichi Seya, Naoki Kodaka, Mabochan
+ ARTIST: Naoki Kodaka
 (#2)
   TITLE: Stage 2 [from the NES game Journey to Silius]
- ARTIST: Nobuyuki Hara, Naohisa Morota, Shinichi Seya, Naoki Kodaka, Mabochan
+ ARTIST: Naoki Kodaka
 
 /MUSICIANS/M/Mankeli/Tecmo_Rygar-FIGHT.sid
   TITLE: Cave [from the NES game Rygar]
@@ -63888,6 +64700,13 @@ COMMENT: "An attempt at doing a version of Nena's "99 luftballoons". I did a
          much better version which was lost when I managed to format my music
          disk by mistake." (Mermaid)
 
+/MUSICIANS/M/Mermaid/Abrakadabra_2nd_preview.sid
+(#1)
+  TITLE: Suite in E minor, BWV 996: V. Bourrée
+ ARTIST: Johann Sebastian Bach
+COMMENT: Listen to voice 1 under the high repeating figure at 0:20.8 and
+         0:25.9.
+
 /MUSICIANS/M/Mermaid/Ad_astra_per_alas_porci_tune_2.sid
   TITLE: Monty on the Run, Tune #3
  ARTIST: Rob Hubbard
@@ -63922,7 +64741,7 @@ COMMENT: "Bulbes - Tune #1 is a cover of some tune, I'll have to ask my brother
   TITLE: Canon in D major
  ARTIST: Johann Pachelbel
 (#2)
-  TITLE: Allegro <?>
+  TITLE: Piano Sonata No. 3 in C, Op. 2, No. 3: I. Allegro con brio
  ARTIST: Ludwig van Beethoven
 (#3)
   TITLE: Exodus
@@ -63969,6 +64788,11 @@ COMMENT: "This is a cover of my own Amiga module by the same name. Bob is of
 /MUSICIANS/M/Mermaid/Delta_97.sid
 (#1)
 COMMENT: "'inspired' by the music from Delta by Rob Hubbard" (Mermaid)
+
+/MUSICIANS/M/Mermaid/Dota_95_Party_Note.sid
+  TITLE: Commando, Tune #1
+ ARTIST: Rob Hubbard
+COMMENT: Covers /MUSICIANS/H/Hubbard_Rob/Commando.sid, Tune #1.
 
 /MUSICIANS/M/Mermaid/Droid.sid
   TITLE: Visitors
@@ -64017,6 +64841,13 @@ COMMENT: "Frozen pizza". Just like those cheap frozen pizzas which taste like
 /MUSICIANS/M/Mermaid/FunFun.sid
 COMMENT: "This was inspired by an Amiga mod by Moby I think." (Mermaid)
 
+/MUSICIANS/M/Mermaid/G0blin_preview.sid
+(#16)
+  TITLE: Peer Gynt Suite No. 1, Op. 46: IV. I Dovregubbens hall
+ ARTIST: Edvard Grieg
+COMMENT: In the Hall of the Mountain King. At 0:11 the melody starts again
+         an octave higher and faster.
+
 /MUSICIANS/M/Mermaid/Geitost.sid
 COMMENT: "My first testtune ever in Goattracker, made in 2004. 'Geitost' is
          Norwegian and means 'goat cheese'". (Mermaid)
@@ -64052,6 +64883,10 @@ COMMENT: "A remix/my version of an Amiga module by Nemesis1" (Mermaid)
  ARTIST: Wilhelm Peterson-Berger
 COMMENT: Based on a traditional bridal march from Jamtland dating back at least
          to the end of the end of the 18th century.
+
+/MUSICIANS/M/Mermaid/Jag_kaenner_kaerlek.sid
+  TITLE: I Feel Love [from I Remember Yesterday]
+ ARTIST: Donna Summer
 
 /MUSICIANS/M/Mermaid/Lamerica.sid
 COMMENT: "Another cover of an Amiga mod by someone who's name I don't remember.
@@ -64153,7 +64988,10 @@ COMMENT: "Named after a character from a surreal Norwegian black and white
 COMMENT: See /MUSICIANS/J/Joseph_Richard/Cauldron_II.sid, Tune #7.
 
 /MUSICIANS/M/Mermaid/Requiem.sid
-COMMENT: Made in 2003, released in 2015.
+  TITLE: Prelude in C minor, BWV 999
+ ARTIST: Johann Sebastian Bach
+COMMENT: Made in 2003, released in 2015. An adaptation with a different
+         ending. A new high part enters on the repeat at 0:38.
 
 /MUSICIANS/M/Mermaid/Revolver.sid
 COMMENT: "A cover of an Amiga module by some English composer who's name I
@@ -64187,6 +65025,10 @@ COMMENT: "A cover of a SID tune used in an old Creators demo. Don't know who
 /MUSICIANS/M/Mermaid/Shadowfire_2000.sid
   TITLE: ShadowFire, Tune #2
  ARTIST: Fred Gray
+
+/MUSICIANS/M/Mermaid/Shiver_Me_Trousers.sid
+  TITLE: LeChuck's Theme [from the game The Secret of Monkey Island]
+ ARTIST: Barney Jones, Michael Land, Patric Mundy, Andy Newell
 
 /MUSICIANS/M/Mermaid/Sixx_l_F.sid
   TITLE: Axel F [from the movie Beverly Hills Cop]
@@ -67598,6 +68440,16 @@ COMMENT: Won first place at the Fioniadata 2025 music compo.
 COMMENT: The game used /MUSICIANS/F/Feekzoid/Wibble_Fall.sid in the version
          published by Binary Zone PD.
 
+/MUSICIANS/M/Mik/Attack_of_the_Mutant_Ninja_Blueberries.sid
+   NAME: Attack of the Mutant Ninja Blueberries
+COMMENT: The game version published by Binary Zone PD uses subtune #2 of
+         /MUSICIANS/F/Feekzoid/Last_Ninja_4_Loader_v2.sid instead.
+
+/MUSICIANS/M/Mik/Attack_of_the_Mutant_Ninja_Blueberries_II.sid
+   NAME: Attack of the Mutant Ninja Blueberries II
+COMMENT: The game version published by Binary Zone PD uses subtune #1 of
+         /MUSICIANS/F/Feekzoid/Last_Ninja_4_Loader_v2.sid instead.
+
 /MUSICIANS/M/Mik/Laser_Legion.sid
   TITLE: Tongil
  ARTIST: Torben Hansen (Metal)
@@ -69723,6 +70575,10 @@ COMMENT: Made in 2013, released in 2019.
   TITLE: Creep (1:22)
  ARTIST: Radiohead
 
+/MUSICIANS/M/Mr_Joker/Made_im_Suff_II.sid
+  TITLE: Boogie Woogie Baby
+ ARTIST: Fats Domino
+
 /MUSICIANS/M/Mr_Joker/When_I_Come_Around.sid
   TITLE: When I Come Around [from Dookie]
  ARTIST: Green Day
@@ -70560,7 +71416,7 @@ COMMENT: Covers the version by Rainbow.
  ARTIST: The Doors
 (#15)
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 (#16)
   TITLE: Burn [from Burn]
  ARTIST: Deep Purple
@@ -70610,7 +71466,7 @@ COMMENT: Covers the version by Rainbow.
  ARTIST: The Doors
 (#15)
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 (#16)
   TITLE: Burn [from Burn]
  ARTIST: Deep Purple
@@ -70928,6 +71784,11 @@ COMMENT: Extended version of /MUSICIANS/N/Narciso/Delta_Lives.sid
 /MUSICIANS/N/Narciso/Shadows.sid
   TITLE: Shadows [from Lindsey Stirling]
  ARTIST: Lindsey Stirling, Marko G
+
+/MUSICIANS/N/Narciso/Siggraph_Invitro_4SID.sid
+COMMENT: This tune is featured in an invitation demo for the MEGA65, a computer
+         with four FPGA-based SIDs. The tune is dedicated to the memory of
+         Narcisound's mother, who passed away in 2022.
 
 /MUSICIANS/N/Narciso/Street_Fighter_II_Balrog.sid
   TITLE: Balrog's Stage [from the arcade game Street Fighter II]
@@ -73638,6 +74499,10 @@ COMMENT: Comments by No-XS (Marc van den Bovenkamp) are denoted (No-XS)
   TITLE: shad-e- [from the Amiga MOD module]
  ARTIST: Benjamin Pages (Monty)
 
+/MUSICIANS/N/No-XS/Her11.sid
+  TITLE: her 11 [from the Amiga MOD module]
+ ARTIST: Carlos Del Alamo (Estrayk)
+
 /MUSICIANS/N/No-XS/Her_7.sid
   TITLE: her 7 [from the Amiga MOD module]
  ARTIST: Carlos Del Alamo (Estrayk)
@@ -73968,6 +74833,9 @@ COMMENT: Covers the techno remix by Harajuku
  ARTIST: Tadashi Kimijima
 COMMENT: "I accidentally stole a couple of notes from Bubble Bobble, without
          even thinking about it." (DH)
+(#7)
+  TITLE: Nyah nyah nyah nyah nyah nyah
+ ARTIST: <?>
 
 /MUSICIANS/N/Nordic_Beat/Matrix/Vixen_Theme.sid
   TITLE: Vixen, Tune #1
@@ -74022,6 +74890,10 @@ COMMENT: "I accidentally stole a couple of notes from Bubble Bobble, without
 /MUSICIANS/N/Nordischsound/All_Your_Base_Are_Belong_to_Us.sid
   TITLE: Introduction [from the Sega Genesis game Zero Wing]
  ARTIST: Toshiaki Tomizawa, Tatsuya Uemura, Masahiro Yuge
+
+/MUSICIANS/N/Nordischsound/Angry_Video_Game_Nerd.sid
+  TITLE: Angry Video Game Nerd Theme
+ ARTIST: Kyle Justin Rogers
 
 /MUSICIANS/N/Nordischsound/Arcane_Intro_Enemy.sid
   TITLE: Enemy [from Arcane (Soundtrack from the Animated Series)]
@@ -74295,6 +75167,10 @@ COMMENT: Based on the rock version of the same song from Akumajo Dracula X
   TITLE: Danger Zone [from the movie Top Gun]
  ARTIST: Giorgio Moroder & Tom Whitlock, performed by Kenny Loggins
 
+/MUSICIANS/N/Nordischsound/Das_Boot_2SID.sid
+  TITLE: Das Boot [from the movie]
+ ARTIST: Klaus Doldinger
+
 /MUSICIANS/N/Nordischsound/Day-O_The_Banana_Boat_Song.sid
   TITLE: Banana Boat Song (Day-O)
  ARTIST: Traditional Trinidadian Calypso folk song
@@ -74507,6 +75383,10 @@ COMMENT: Covers Coolio's version "Gangsta's Paradise".
   TITLE: The Great Commandment [from Voices and Images]
  ARTIST: Camouflage
 
+/MUSICIANS/N/Nordischsound/Gymnopedie_No_1_2SID.sid
+  TITLE: Gymnopédie No 1 [from Trois Gymnopédies]
+ ARTIST: Erik Satie
+
 /MUSICIANS/N/Nordischsound/He-Man.sid
   TITLE: He-Man and the Masters of the Universe [from the TV series]
  ARTIST: Shuki Levy & Haim Saban
@@ -74514,6 +75394,10 @@ COMMENT: Covers Coolio's version "Gangsta's Paradise".
 /MUSICIANS/N/Nordischsound/Highway_to_Hell.sid
   TITLE: Highway to Hell [from Highway to Hell]
  ARTIST: AC/DC
+
+/MUSICIANS/N/Nordischsound/I_Love_It.sid
+  TITLE: I Love It (feat. Charli XCX)
+ ARTIST: Icona Pop
 
 /MUSICIANS/N/Nordischsound/Il_pranzo_e_servito.sid
   TITLE: Il pranzo è servito [from the italian quiz show]
@@ -74547,6 +75431,9 @@ COMMENT: Covers Coolio's version "Gangsta's Paradise".
   TITLE: Just Can't Get Enough [from Speak & Spell]
  ARTIST: Depeche Mode
 
+/MUSICIANS/N/Nordischsound/Keeping_Up_with_the_Commodore.sid
+COMMENT: Covers the Commodore TV Ad song "Are You Keeping Up with the Commodore?".
+
 /MUSICIANS/N/Nordischsound/Knight_Rider.sid
   TITLE: Knight Rider Theme [from the TV series]
  ARTIST: Glen A. Larson & Stu Phillips
@@ -74572,6 +75459,14 @@ COMMENT: Covers Coolio's version "Gangsta's Paradise".
  ARTIST: Al Lowe
 COMMENT: The full title of the game is "Leisure Suit Larry in the Land of the
          Lounge Lizards".
+
+/MUSICIANS/N/Nordischsound/Lemmings_Reloaded.sid
+COMMENT: The game also uses 27 previously released songs by Nordischsound.
+         This rip only includes the unique new ones.
+
+/MUSICIANS/N/Nordischsound/Let_It_Go.sid
+  TITLE: Let It Go [from the the animated movie Frozen]
+ ARTIST: Kristen Anderson-Lopez and Robert Lopez
 
 /MUSICIANS/N/Nordischsound/Letzte_Nacht_im_Norden.sid
   TITLE: Last Night
@@ -74752,6 +75647,10 @@ COMMENT: Based on the Music Instructor's cover.
   TITLE: Mii Channel [from the Nintendo Wii application]
  ARTIST: Kazumi Totaka
 
+/MUSICIANS/N/Nordischsound/Misery.sid
+  TITLE: Misery
+ ARTIST: Pupsies
+
 /MUSICIANS/N/Nordischsound/Monkey_Island-LeChuck.sid
   TITLE: LeChuck's Theme [from the game The Secret of Monkey Island]
  ARTIST: Barney Jones, Michael Land, Patric Mundy, Andy Newell
@@ -74909,6 +75808,14 @@ COMMENT: Based on the Music Instructor's cover.
 /MUSICIANS/N/Nordischsound/Smalltown_Boy.sid
   TITLE: Smalltown Boy [from The Age of Consent]
  ARTIST: Bronski Beat
+
+/MUSICIANS/N/Nordischsound/Sonic_2-Chemical_Plant_Zone.sid
+  TITLE: Chemical Plant Zone theme [from the Mega Drive game Sonic the Hedgehog 2]
+ ARTIST: Masato Nakamura
+
+/MUSICIANS/N/Nordischsound/Space_Debris_2SID.sid
+  TITLE: Space Debris [from the Amiga MOD module]
+ ARTIST: Markus Kaarlonen (Captain)
 
 /MUSICIANS/N/Nordischsound/Spectre.sid
   TITLE: The Spectre
@@ -75356,6 +76263,12 @@ COMMENT: Title theme of a Norwegian children's TV programme.
 
 /MUSICIANS/O/OPM/Zoolook.sid
 COMMENT: Edit of /MUSICIANS/H/Hubbard_Rob/Zoolook.sid
+
+### /MUSICIANS/O/Obliterator918 ##############################################
+
+/MUSICIANS/O/Obliterator918/Panama_2SID.sid
+  TITLE: Panama [from 1984]
+ ARTIST: Van Halen
 
 ### /MUSICIANS/O/Odi #########################################################
 
@@ -75820,8 +76733,8 @@ COMMENT: "Jess was, IMHO, one of the best ST composers." (BT)
  ARTIST: Nic Alderton (Count Zero)
 
 /MUSICIANS/O/Oedipus/Plok.sid
-  TITLE: Main Theme [from the SNES game Plok]
- ARTIST: Geoff & Tim Follin
+  TITLE: Main Theme [from the SNES game Plok!]
+ ARTIST: Tim Follin
 
 /MUSICIANS/O/Oedipus/Po_Chi_Lam.sid
 (#1)
@@ -75923,6 +76836,10 @@ COMMENT: "Wong Fei Hung theme." (BT)
 
 ### /MUSICIANS/O/Oeie_Karl_Bjoernar ##########################################
 
+/MUSICIANS/O/Oeie_Karl_Bjoernar/
+COMMENT: Sadly, Karl Bjørnar Øie passed away on September 21st, 2026, at the age
+         of 52.
+
 /MUSICIANS/O/Oeie_Karl_Bjoernar/Still_Got_the_Booze_tune_5.sid
 COMMENT: Same as /MUSICIANS/Z/Zardax/Eldorado_part_1.sid with added digis from
          /MUSICIANS/S/Swallow/Commando_Remix.sid
@@ -75968,6 +76885,10 @@ COMMENT: Same as /MUSICIANS/Z/Zardax/Eldorado_part_1.sid with added digis from
 /MUSICIANS/O/Ogurlu_Bekir/One_v2.sid
   TITLE: One [from And Justice For All]
  ARTIST: Metallica
+
+/MUSICIANS/O/Ogurlu_Bekir/Reset_01_intro.sid
+  TITLE: An die Freude [from Symphony No. 9 in D minor, Op. 125 "Choral"]
+ ARTIST: Ludwig van Beethoven
 
 /MUSICIANS/O/Ogurlu_Bekir/Title.sid
   TITLE: Impossamole
@@ -76269,7 +77190,7 @@ COMMENT: "I had originally intended to add digidrums to this one, but after
 /MUSICIANS/O/Omoroca/Suzette.sid
 COMMENT: "This tune's title was actually the name of a character from a radio
          comedy show called "FFN Frühstyxradio", Suzette Nietmeyer, spoken by
-         Sabine Bulthaup. http://www.fruehstyxradio.de/ " (KH)
+         Sabine Bulthaup." (KH)
 
 /MUSICIANS/O/Omoroca/Thimo_Ist_Schlau.sid
 COMMENT: "In this tune I tried to musically describe what it looks like in the
@@ -76313,6 +77234,10 @@ COMMENT: Used in the game "Das Camp" (C) 2015 TUGCS. See also
 ### /MUSICIANS/O/Onebitman\ ##################################################
 
 ### /MUSICIANS/O/Onosendai ###################################################
+
+/MUSICIANS/O/Onosendai/Adelaide.sid
+  TITLE: Adélaïde [from Margarita]
+ ARTIST: Arnold Turboust & Zabou
 
 /MUSICIANS/O/Onosendai/Visitors_Koto_Cover.sid
   TITLE: Visitors
@@ -77226,8 +78151,7 @@ COMMENT: "This is one of the few songs which I have made in our own SID-editor
          listeners with old SID nothing than crap) it was the last song which
          I did on C64 after 5 years of SID composing. Since 2001 and now
          (2008) I rarely compose SID tunes with QuadraSID, one or two times per
-         year. Some of this tracks you can download from my website as mp3
-         (www.reflex-studio.com)" (PVCF)
+         year." (PVCF)
 
 /MUSICIANS/P/PVCF/Cafe_Odd.sid
 COMMENT: "The first trackmo of our group Reflex which was released at THE PARTY
@@ -78410,6 +79334,14 @@ COMMENT: The game also uses /MUSICIANS/B/Bakker_Nantco/Christmas_Medley.sid
   TITLE: Jingle Bell Rock
  ARTIST: Bobby Helms
 
+/MUSICIANS/P/Parviainen_Jani/Santas_Workout_6.sid
+(#3)
+ AUTHOR: Sami Juntunen (Mutetus)
+COMMENT: Same as /MUSICIANS/M/Mutetus/Santas_Workout_4.sid, Tune #4.
+(#4)
+ AUTHOR: Sami Juntunen (Mutetus)
+COMMENT: Same as /MUSICIANS/M/Mutetus/Santas_Workout_4.sid, Tune #6.
+
 ### /MUSICIANS/P/Pasthor #####################################################
 
 /MUSICIANS/P/Pasthor/4_NP4_Music_Compo.sid
@@ -78819,7 +79751,7 @@ COMMENT: Later used in the game "Bolo".
  ARTIST: Masato Nakamura
 
 /MUSICIANS/P/Patfield_Kent/Sonic_Chemical_Plant_Zone.sid
-  TITLE: Chemical Plant Zone [from the Mega Drive game Sonic the Hedgehog 2]
+  TITLE: Chemical Plant Zone theme [from the Mega Drive game Sonic the Hedgehog 2]
  ARTIST: Masato Nakamura
 
 /MUSICIANS/P/Patfield_Kent/Sonic_Green_Hill_Zone.sid
@@ -79657,6 +80589,9 @@ COMMENT: Covers the version by Georg Feil in
 ### /MUSICIANS/P/Pick_Simon ##################################################
 
 /MUSICIANS/P/Pick_Simon/Dare_Devil_Denis-The_Sequel.sid
+(#1)
+  TITLE: Harpsichord Sonata in G major, SelM C731, 2nd movement (3/8)
+ ARTIST: Benedetto Marcello
 (#2)
   TITLE: Piano Sonata No. 14 Op. 27 "Moonlight Sonata", 1st Movement
  ARTIST: Ludwig van Beethoven
@@ -79681,6 +80616,10 @@ COMMENT: Also known as "Brahms' Lullaby"
 (#2)
   TITLE: Hungarian Rhapsody No. 2
  ARTIST: Franz Liszt
+(#3)
+  TITLE: Slavonic Dance in A-flat major, Op. 46, No. 3 (Polka)
+ ARTIST: Antonín Dvorák
+COMMENT: No. 3 in the orchestral score, No. 6 in the original piano duet.
 
 ### /MUSICIANS/P/Picrard #####################################################
 
@@ -79872,6 +80811,13 @@ COMMENT: This song is the second Italian ending song for the Japanese cartoon se
   TITLE: Don't Make Me Wait [from Into The Dragon]
  ARTIST: Bomb the Bass
 COMMENT: Covers /MUSICIANS/S/Schneider_Markus/Vectormania.sid
+
+### /MUSICIANS/P/Polynomy ####################################################
+
+/MUSICIANS/P/Polynomy/Empty_Promises.sid
+  TITLE: One Horse Open Sleigh (0:00-0:05)
+ ARTIST: James Lord Pierpont
+COMMENT: Winter song commonly referred to as Christmas song "Jingle Bells".
 
 ### /MUSICIANS/P/Poole_Chris #################################################
 
@@ -80434,6 +81380,9 @@ COMMENT: Heavily inspired by it.
 /MUSICIANS/P/Prosonix/Pedersen_Stein/Starships.sid
   TITLE: Starships
  ARTIST: Nicki Minaj
+
+/MUSICIANS/P/Prosonix/Pedersen_Stein/Supa_Nova_Boss_Theme.sid
+COMMENT: Won first place at Black Valley 2026 oldschool music compo.
 
 /MUSICIANS/P/Prosonix/Pedersen_Stein/Tjong.sid
 COMMENT: "This tune was never finished, but somehow Lars Hoff got hold of it,
@@ -81221,6 +82170,10 @@ COMMENT: Covers /MUSICIANS/S/SMC/Breakout.sid
 /MUSICIANS/P/Psych858o/Dude_with_Attitude.sid
 COMMENT: Won first place at the online Filterless Single Channel Compo in 2020.
 
+/MUSICIANS/P/Psych858o/Hallow_Jingle.sid
+  TITLE: Toccata [from Toccata and Fugue in D Minor (BWV 565)]
+ ARTIST: Johann Sebastian Bach
+
 /MUSICIANS/P/Psych858o/Harmony_Pillars.sid
   TITLE: Noisy Pillars, Tune #1 (0:00-0:22)
  ARTIST: Jeroen Tel
@@ -81245,6 +82198,20 @@ COMMENT: Won first place at the Moonshine Dragons 2019 music competition.
 
 /MUSICIANS/P/Psych858o/Quash.sid
 COMMENT: Won the CSDb Short Music and SFX Loop online competition in 2020.
+
+/MUSICIANS/P/Psych858o/Sabre_Wulf_Remastered.sid
+(#1)
+ AUTHOR: Marcin Majdzik
+   NAME: Intro
+(#2)
+ AUTHOR: Marcin Majdzik
+   NAME: Frontend
+(#3)
+ AUTHOR: Marcin Majdzik
+   NAME: Suspended
+(#4)
+ AUTHOR: Vanja Utne
+   NAME: Jungle (InGame)
 
 /MUSICIANS/P/Psych858o/Transformation.sid
 COMMENT: Won first place at Syntax 2020 Chip Tune competition.
@@ -82141,7 +83108,7 @@ COMMENT: Has been performed by Elvis Presley, Willie Nelson and the Pet Shop Boy
 
 /MUSICIANS/R/Ray/Layla.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /MUSICIANS/R/Ray/Living_Daylights.sid
   TITLE: The Living Daylights [from the movie]
@@ -82226,6 +83193,18 @@ COMMENT: Only 1 of 2 tunes played in mono
   TITLE: Forever Young [from Forever Young]
  ARTIST: Alphaville
 COMMENT: Only 1 of 2 tunes played in mono
+
+/MUSICIANS/R/Rayden/A-D_Hammer_4SID.sid
+  TITLE: Hammerfist, Tune #2
+ ARTIST: Wally Beben
+
+/MUSICIANS/R/Rayden/A-D_Mon_4SID.sid
+  TITLE: Noisy Pillars, Tune #2
+ ARTIST: Jeroen Tel
+
+/MUSICIANS/R/Rayden/A-D_Twice_4SID.sid
+  TITLE: Think Twice III
+ ARTIST: Jeroen Kimmel (Red)
 
 /MUSICIANS/R/Rayden/Aha_Wellknown.sid
   TITLE: I'll Find My Way Home [from The Friends of Mr. Cairo]
@@ -84584,6 +85563,10 @@ COMMENT: Won the music competition at The Party 8.
 
 ### /MUSICIANS/R/Rosenbaum_Thorsten_and_Thomas ###############################
 
+/MUSICIANS/R/Rosenbaum_Thorsten_and_Thomas/Beat_SID.sid
+  TITLE: Beat Dis [from Into The Dragon]
+ ARTIST: Bomb the Bass
+
 /MUSICIANS/R/Rosenbaum_Thorsten_and_Thomas/Bullet_in_the_Head.sid
   TITLE: Bullet in the Head [from Bombtrack]
  ARTIST: Rage Against The Machine
@@ -84683,6 +85666,10 @@ COMMENT: As covered by Hipnosis in disco style.
  ARTIST: Pet Shop Boys
 
 /MUSICIANS/R/Rosenstiel_Joerg/Its_a_Sin.sid
+  TITLE: It's a Sin [from Actually]
+ ARTIST: Pet Shop Boys
+
+/MUSICIANS/R/Rosenstiel_Joerg/Its_a_Sin_digi.sid
   TITLE: It's a Sin [from Actually]
  ARTIST: Pet Shop Boys
 
@@ -85183,6 +86170,12 @@ COMMENT: Based on the Seismic Remix.
 
 ### /MUSICIANS/S/SFR\ ########################################################
 
+### /MUSICIANS/S/SIDrock #####################################################
+
+/MUSICIANS/S/SIDrock/Beyond_Time_and_Space.sid
+  TITLE: Out of Space [from The Prodigy Experience] (2:43)
+ ARTIST: The Prodigy
+
 ### /MUSICIANS/S/SIDwave #####################################################
 
 /MUSICIANS/S/SIDwave/
@@ -85203,6 +86196,9 @@ COMMENT: "A shitty Rockmon piece I couldn't get any system into. But it has
   TITLE: Airwolf Theme [from the TV series]
  ARTIST: Sylvester Levay
 COMMENT: "Extended version from the pilot movie" (JH)
+
+/MUSICIANS/S/SIDwave/Amazon_Womanizer.sid
+COMMENT: Made in 2023, released in 2026.
 
 /MUSICIANS/S/SIDwave/Amiga_Noid.sid
 COMMENT: "From my last demo of the same name. I was tired of not being able to
@@ -85389,6 +86385,9 @@ COMMENT: "My 2nd or 3rd tune. It's supposed to sound like it's called :) really
 /MUSICIANS/S/SIDwave/Intrusic.sid
 COMMENT: "Means: intro-music. :) Not even a melody, just some tap-dancing."
          (JH)
+
+/MUSICIANS/S/SIDwave/JT_Soundtest.sid
+COMMENT: Inspired by /MUSICIANS/T/Tel_Jeroen/Myth.sid, Tune #1.
 
 /MUSICIANS/S/SIDwave/Jarre_Dreams.sid
 COMMENT: "Well, not much Jarre here, but that's the way it goes... This is a
@@ -85666,9 +86665,16 @@ COMMENT: "I wanted the bass to be groovy, the rest is a bit of a mess" (JH)
 COMMENT: "Hmmm.. another drum-experiment perhaps... This isn't finished. It's
          hardly a melody. :)" (JH)
 
+/MUSICIANS/S/SIDwave/Super_Trooper_2SID.sid
+  TITLE: Super Trouper [from Super Trouper]
+ ARTIST: ABBA
+
 /MUSICIANS/S/SIDwave/Time_Strings.sid
 COMMENT: "Relaxed, floating.. part of the melody comes from my XM Theme of
          Legends. I guess I am very inspired by Jerry Goldsmith" (JH)
+
+/MUSICIANS/S/SIDwave/Timescape.sid
+COMMENT: Won first place at the Pågadata 2026 music competition.
 
 /MUSICIANS/S/SIDwave/To_My_Friend_Wallie.sid
 COMMENT: "I made this for one of my favourite contacts: Wallie/Z-Circle. He was
@@ -86113,6 +87119,17 @@ COMMENT: Won first place at the North Party v3.0.
 
 ### /MUSICIANS/S/Saimo #######################################################
 
+/MUSICIANS/S/Saimo/QUOD_INIT_EXIT_IIo.sid
+(#18)
+ AUTHOR: Richard Bayliss
+COMMENT: Same as /MUSICIANS/B/Bayliss_Richard/QUOD_INIT_EXIT.sid, Tune #1.
+(#21)
+ AUTHOR: Richard Bayliss
+COMMENT: Same as /MUSICIANS/B/Bayliss_Richard/QUOD_INIT_EXIT.sid, Tune #4.
+(#25)
+ AUTHOR: Richard Bayliss
+COMMENT: Same as /MUSICIANS/B/Bayliss_Richard/QUOD_INIT_EXIT.sid, Tune #8.
+
 /MUSICIANS/S/Saimo/QUOD_INIT_EXIT_IIo_preview.sid
 COMMENT: Almost the same tunes as in /MUSICIANS/S/Saimo/QUOD_INIT_EXIT_IIm.sid
 
@@ -86171,12 +87188,20 @@ COMMENT: The Boogie-woogie tune.
   TITLE: Back in 1986 [from the Amiga AHX module]
  ARTIST: Manfred Linzner (Pink)
 
+/MUSICIANS/S/Samplr/Bubsy.sid
+  TITLE: SID-Like [from the Impulse Tracker module]
+ ARTIST: Olav Sørensen (8bitbubsy)
+
 /MUSICIANS/S/Samplr/Critical_Wound.sid
   TITLE: Critical Wound [from the Amiga AHX module]
  ARTIST: Mikko Hyyti (Buzzer)
 
 /MUSICIANS/S/Samplr/Cruisin.sid
   TITLE: Cruisin' [from the Amiga AHX module]
+ ARTIST: Manfred Linzner (Pink)
+
+/MUSICIANS/S/Samplr/Divided.sid
+  TITLE: Divided [from the Amiga AHX Module]
  ARTIST: Manfred Linzner (Pink)
 
 /MUSICIANS/S/Samplr/Jogeir-Nearly_There.sid
@@ -86191,6 +87216,16 @@ COMMENT: Based on the cover "Nearly There" by Jogeir Liljedahl.
 /MUSICIANS/S/Samplr/Trainer4.sid
   TITLE: trainer4 [from the Amiga MOD module]
  ARTIST: Carlos Del Alamo (Estrayk)
+
+/MUSICIANS/S/Samplr/Wild_West_World_Jazz_Remake.sid
+(#1)
+  TITLE: Wild West World [from the Amiga MOD module]
+ ARTIST: Kai Fischer (Jazz)
+COMMENT: Extended version
+(#2)
+  TITLE: Wild West World [from the Amiga MOD module]
+ ARTIST: Kai Fischer (Jazz)
+COMMENT: Canon version
 
 ### /MUSICIANS/S/Sanden_Peter ################################################
 
@@ -87742,6 +88777,18 @@ COMMENT: "Unreleased tune from 'The Long Way' PC game by SGL Team, converted fro
 /MUSICIANS/S/Sgw32/This_Is_a_Truth.sid
 COMMENT: "Tune from 'The Long Way' PC game by SGL Team, converted from OpenMPT" (FZ)
 
+### /MUSICIANS/S/Shad0wfax ###################################################
+
+/MUSICIANS/S/Shad0wfax/Crocketts_Theme_8SID.sid
+  TITLE: Crockett's Theme [from the TV series Miami Vice]
+ ARTIST: Jan Hammer
+
+/MUSICIANS/S/Shad0wfax/Mega_Chase.sid
+COMMENT: See /MUSICIANS/S/Shad0wfax/Mega_Chase_Theme_4SID.sid for a 4SID version.
+
+/MUSICIANS/S/Shad0wfax/Mega_Chase_Theme_4SID.sid
+COMMENT: See /MUSICIANS/S/Shad0wfax/Mega_Chase.sid for a single SID version.
+
 ### /MUSICIANS/S/Shade #######################################################
 
 /MUSICIANS/S/Shade/Chaser.sid
@@ -88378,7 +89425,7 @@ COMMENT: Heavily inspired by it.
 
 /MUSICIANS/S/Shogun/Layla.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /MUSICIANS/S/Shogun/Mini_Jam_1.sid
   TITLE: Oxygene 4 [from Oxygene]
@@ -88692,6 +89739,10 @@ COMMENT: "The tune is strongly inspired by
  ARTIST: Mark Snow
 
 ### /MUSICIANS/S/Siebold_Markus ##############################################
+
+/MUSICIANS/S/Siebold_Markus/
+COMMENT: Sadly, Markus Siebold passed away on September 17th, 2026, at the age
+         of 57, after a battle with cancer.
 
 /MUSICIANS/S/Siebold_Markus/Beat_of_Violence_tune_6.sid
 COMMENT: Later used in the game "Orion", (C) 1993 Magic Disk 64/CP Verlag.
@@ -90057,7 +91108,7 @@ COMMENT: Covers the melody of the end part of the song.
  ARTIST: Sylvester Levay
 
 /MUSICIANS/S/Snork/Blue_Monday.sid
-  TITLE: Blue Monday (re-mix)
+  TITLE: Blue Monday 1988
  ARTIST: New Order
 
 /MUSICIANS/S/Snork/I_Beg_Your_Pardon.sid
@@ -90315,7 +91366,7 @@ COMMENT: "Some kind of test music." (MS)
 /MUSICIANS/S/SoedeSoft/Soede_Michiel/Funny_Stuff.sid
   TITLE: Scoutsmusje
  ARTIST: Jeroen Soede
-COMMENT: "We also made a sound FX editor for games (with vary little effort,
+COMMENT: "We also made a sound FX editor for games (with very little effort,
          re-using the code from our music routine and editor). Sold to magic
          disk (only DM 500 :-( )." (MS)
 
@@ -90377,7 +91428,7 @@ COMMENT: It is based on an old French soldiers tune.
 COMMENT: French folk song. Also known as "Vader Jacob".
 
 /MUSICIANS/S/Soft_Ice/Vader_Jacob_12_inch_van_de_remix.sid
-  TITLE: Frère Jacques (0:40)
+  TITLE: Frère Jacques (0:33)
  ARTIST: Traditional
 COMMENT: French folk song. Also known as "Vader Jacob".
 
@@ -91481,6 +92532,10 @@ COMMENT: The TV show was the inspiration behind the game.
 (#4)
   TITLE: At a Darktown Cakewalk
  ARTIST: Charles Hale
+(#5)
+  TITLE: Long, Long Ago!
+ ARTIST: Thomas Haynes Bayly
+COMMENT: The second sung phrase.
 
 /MUSICIANS/S/Southern_Shaun/Olympic_Skier_1986.sid
 (#1)
@@ -91489,6 +92544,10 @@ COMMENT: The TV show was the inspiration behind the game.
 (#2)
   TITLE: The Entertainer
  ARTIST: Scott Joplin
+(#4)
+  TITLE: Long, Long Ago!
+ ARTIST: Thomas Haynes Bayly
+COMMENT: The second sung phrase.
 (#6)
   TITLE: At a Darktown Cakewalk
  ARTIST: Charles Hale
@@ -91759,6 +92818,11 @@ COMMENT: Covers /MUSICIANS/T/Toggle/Kicks_Like_a_M_U_L_E.sid
   TITLE: Bella Ciao
  ARTIST: Italian traditional song
 
+/MUSICIANS/S/Spider_Jerusalem/Bells_Hells.sid
+  TITLE: One Horse Open Sleigh
+ ARTIST: James Lord Pierpont
+COMMENT: Winter song commonly referred to as Christmas song "Jingle Bells".
+
 /MUSICIANS/S/Spider_Jerusalem/Cant_Help_Falling_in_Love.sid
   TITLE: Can't Help Falling in Love [from Blue Hawaii]
  ARTIST: George Weiss, Luigi Creatore, Hugo Peretti, performed by Elvis Presley.
@@ -91811,6 +92875,10 @@ COMMENT: It was meant for the game "Trap Them 64" but never used.
   TITLE: Spark Man [from the NES game Mega Man III]
  ARTIST: Yasuaki Fujita (Bunbun)
 
+/MUSICIANS/S/Spider_Jerusalem/Megalovania.sid
+  TITLE: Megalovania [from the game EarthBound Halloween Hack]
+ ARTIST: Toby Fox
+
 /MUSICIANS/S/Spider_Jerusalem/Moving_Forward.sid
 COMMENT: It was meant for the game "Trap Them 64" but never used.
          See also /MUSICIANS/S/Spider_Jerusalem/Trap_Them_64.sid
@@ -91822,11 +92890,6 @@ COMMENT: It was meant for the game "Trap Them 64" but never used.
 /MUSICIANS/S/Spider_Jerusalem/Pushing_Onwards.sid
   TITLE: Pushing Onwards [from the game VVVVVV]
  ARTIST: Magnus Pålsson (Souleye)
-
-/MUSICIANS/S/Spider_Jerusalem/Quantum_Returns.sid
-  TITLE: One Horse Open Sleigh
- ARTIST: James Lord Pierpont
-COMMENT: Winter song commonly referred to as Christmas song "Jingle Bells".
 
 /MUSICIANS/S/Spider_Jerusalem/Sad_Ending.sid
 COMMENT: It was meant for the game "Trap Them 64" but never used.
@@ -92331,7 +93394,7 @@ COMMENT: Edit of /MUSICIANS/S/Stinsen/Last_Night.sid, which was used as a base
 /MUSICIANS/S/Steel/Mega_Mix.sid
   TITLE: Crazy Sample (First) (0:00)
  ARTIST: Jeroen Kimmel
-  TITLE: ACE II (0:23)
+  TITLE: ACE 2 (0:23)
  ARTIST: Rob Hubbard
   TITLE: Full Metal Jacket (I Wanna Be Your Drill Instructor) [from the Movie] (0:53)
  ARTIST: Abigail Mead and Nigel Goulding
@@ -92420,11 +93483,29 @@ COMMENT: See also /MUSICIANS/V/Vaca_Ramiro/Rock_n_Roll.sid, Tune #3.
  ARTIST: Dave Lowe
 
 /MUSICIANS/S/Stember_Rudolf/Curse_of_RA.sid
+(#1)
+   NAME: Titelmusic
+(#2)
+   NAME: OnGame
 (#3)
   TITLE: Scroll It 2
  ARTIST: Rudolf Stember
 COMMENT: See /MUSICIANS/S/Stember_Rudolf/Scroll_It_2.sid.
          Also used in the game "Angle", (C) 1992 Game On/CP Verlag.
+
+/MUSICIANS/S/Stember_Rudolf/Cybex.sid
+(#1)
+   NAME: Game Music
+(#2)
+   NAME: Titel
+
+/MUSICIANS/S/Stember_Rudolf/Cylogic.sid
+(#1)
+   NAME: Titelmusic
+
+/MUSICIANS/S/Stember_Rudolf/Decstone.sid
+(#1)
+   NAME: Backstone
 
 /MUSICIANS/S/Stember_Rudolf/Decton.sid
   TITLE: Madness
@@ -92435,18 +93516,44 @@ COMMENT: See /MUSICIANS/S/Stember_Rudolf/Madness.sid
   TITLE: Happy Birthday
  ARTIST: Mildred J. Hill
 
+/MUSICIANS/S/Stember_Rudolf/Logical.sid
+(#1)
+   NAME: Select
+(#2)
+   NAME: Level 1
+(#3)
+   NAME: Level 2
+(#4)
+   NAME: Level 3
+(#5)
+   NAME: Level 4
+
 /MUSICIANS/S/Stember_Rudolf/Logical_Titel.sid
 COMMENT: This song is used in the Amiga version of Logical, but nowhere in the
          C64 version. Stember had a rip dated 1998 on his archived website.
 
+/MUSICIANS/S/Stember_Rudolf/Move_Out.sid
+(#1)
+   NAME: Titelmusic
+(#2)
+   NAME: OnGame Music
+
 /MUSICIANS/S/Stember_Rudolf/Orbit.sid
+(#1)
+   NAME: Titelmusic
 (#2)
   TITLE: Just For Fun
  ARTIST: Rudolf Stember
 COMMENT: See /MUSICIANS/S/Stember_Rudolf/Just_for_Fun.sid
+(#3)
+   NAME: Highscores
 
 /MUSICIANS/S/Stember_Rudolf/Suprallay.sid
 COMMENT: Spelled "Suprally" in loading picture.
+
+/MUSICIANS/S/Stember_Rudolf/Tanks.sid
+(#1)
+   NAME: Titelmusic
 
 /MUSICIANS/S/Stember_Rudolf/Thrust.sid
   TITLE: axk10 [from the Amiga SoundTracker module]
@@ -92464,8 +93571,10 @@ COMMENT: See /MUSICIANS/S/Stember_Rudolf/Song_for_T.sid
 
 /MUSICIANS/S/Stember_Rudolf/Western_Contest.sid
 (#1)
+   NAME: OnGame
  AUTHOR: Rudolf Stember
 (#2)
+   NAME: Titelmusic
  AUTHOR: Rudolf Stember
 (#3)
  AUTHOR: Hakan Akbiyik
@@ -92497,6 +93606,12 @@ COMMENT: See /MUSICIANS/S/Stember_Rudolf/Song_for_T.sid
 /MUSICIANS/S/Stember_Rudolf/Wobbler.sid
 COMMENT: All three tunes cover the Amiga version of the game, also by Rudolf
          Stember.
+(#1)
+   NAME: Titelmusic
+(#2)
+   NAME: OnGame
+(#3)
+   NAME: Highscore
 
 ### /MUSICIANS/S/Stenija #####################################################
 
@@ -92638,9 +93753,6 @@ COMMENT: Won first place at the Forever 2014 music competition.
 
 /MUSICIANS/S/Stinsen/Premonition.sid
 COMMENT: Won first place at the VallaKonvent 2015 music competition.
-
-/MUSICIANS/S/Stinsen/Push_Through.sid
-COMMENT: Won first place at the Fjälldata 2025 music competition.
 
 /MUSICIANS/S/Stinsen/Running_on_Empty.sid
 COMMENT: "Started out as a remix of Jochen Hippel's awesome theme from
@@ -92795,6 +93907,10 @@ COMMENT: Only very slightly remixed.
 /MUSICIANS/S/Stone_James/Born_to_Be_Wild.sid
   TITLE: Born to Be Wild
  ARTIST: Steppenwolf
+
+/MUSICIANS/S/Stone_James/Chronologie_4_2SID.sid
+  TITLE: Chronologie 4 [from Chronologie]
+ ARTIST: Jean-Michel Jarre
 
 /MUSICIANS/S/Stone_James/Freeez.sid
   TITLE: Happy Birthday (0:00)
@@ -96411,6 +97527,11 @@ COMMENT: "Arcanoid" is the correct (mis)spelling of this cover. :)
   TITLE: Presto [from Italian Concerto (BWV 971)]
  ARTIST: Johann Sebastian Bach
 
+/MUSICIANS/T/The_Dungeon_Master/BWV_998.sid
+  TITLE: Prelude, Fugue, and Allegro in E-flat major, BWV 998: I. Prelude
+ ARTIST: Johann Sebastian Bach
+COMMENT: Only the Prelude is played.
+
 /MUSICIANS/T/The_Dungeon_Master/Birdwatching.sid
   TITLE: Birdwatching
  ARTIST: Tomas Danko
@@ -96530,7 +97651,13 @@ COMMENT: Based on /MUSICIANS/Z/Zardax/Tune_7.sid
 
 /MUSICIANS/T/The_Dungeon_Master/Millie_and_Molly.sid
 (#4)
+  TITLE: Das musikalische Opfer, BWV 1079: Canon a 2 (Crab Canon) (0:00)
+ ARTIST: Johann Sebastian Bach
   TITLE: Two-Part Invention No. 13, in A minor (BWV 784) (0:58)
+ ARTIST: Johann Sebastian Bach
+  TITLE: Das musikalische Opfer, BWV 1079: Canon a 2 (Crab Canon) (1:15)
+ ARTIST: Johann Sebastian Bach
+  TITLE: Two-Part Invention No. 13, in A minor (BWV 784) (1:53)
  ARTIST: Johann Sebastian Bach
 
 /MUSICIANS/T/The_Dungeon_Master/Music_Disc.sid
@@ -96544,6 +97671,14 @@ COMMENT: Based on /MUSICIANS/Z/Zardax/Tune_7.sid
 /MUSICIANS/T/The_Dungeon_Master/One_Nation.sid
   TITLE: You're The One That I Want [from the musical Grease]
  ARTIST: John Farrar, performed by John Travolta and Olivia Newton-John
+
+/MUSICIANS/T/The_Dungeon_Master/Pains_n_Aches_part_2.sid
+(#4)
+  TITLE: Fugue in G minor, BWV 578 (Little Fugue)
+ ARTIST: Johann Sebastian Bach
+COMMENT: At 0:07.3, voice 2 follows the upper line in bars 5 and 6 for 25
+         notes. At 0:09.5 it repeats the figure a fifth higher, just where
+         the next voice enters in the fugue.
 
 /MUSICIANS/T/The_Dungeon_Master/Raped.sid
   TITLE: Enlightenment: Druid II, Tune #3 (0:00)
@@ -96743,6 +97878,32 @@ COMMENT: Traditional Finnish polka tune. Covers the version by Loituma.
 /MUSICIANS/T/The_Last_Dragon/Snorunner.sid
   TITLE: Snow-Runner [from the Amiga MOD module]
  ARTIST: Sakari Hannula (Delorean)
+
+### /MUSICIANS/T/The_Last_Hero ###############################################
+
+/MUSICIANS/T/The_Last_Hero/Axel_F.sid
+  TITLE: Axel F [from the movie Beverly Hills Cop]
+ ARTIST: Harold Faltermeyer
+
+/MUSICIANS/T/The_Last_Hero/Blue_Monday_1988.sid
+  TITLE: Blue Monday
+ ARTIST: New Order
+
+/MUSICIANS/T/The_Last_Hero/Hymn.sid
+  TITLE: Deutschlandlied (German National Anthem)
+ ARTIST: Franz Joseph Haydn (music), A. H. Hoffmann von Fallersleben (lyrics)
+
+/MUSICIANS/T/The_Last_Hero/Its_a_Sin.sid
+  TITLE: It's a Sin [from Actually]
+ ARTIST: Pet Shop Boys
+
+/MUSICIANS/T/The_Last_Hero/Mule_Pairing_Megamix.sid
+  TITLE: M.U.L.E., Tune #1
+ ARTIST: Roy Glover
+
+/MUSICIANS/T/The_Last_Hero/Untitled.sid
+  TITLE: Cojeme
+ ARTIST: <?>
 
 ### /MUSICIANS/T/The_Mad_Axeman ##############################################
 
@@ -97434,7 +98595,8 @@ COMMENT: Same as /MUSICIANS/S/Speedcracker/Music_for_Ya_I.sid with different
          sample player, samples and speed.
 
 /MUSICIANS/T/Timoc/Noisemaster_2.sid
-COMMENT: Same as /MUSICIANS/S/SIDwave/Jarre_Dreams.sid with added samples.
+COMMENT: Same as /MUSICIANS/S/SIDwave/Jarre_Dreams.sid with different sample
+         player and samples.
 
 ### /MUSICIANS/T/Tinkler_Jason ###############################################
 
@@ -97929,6 +99091,9 @@ COMMENT: Won the first place at the CSDb online Tape Loader Music Compo 2014.
   TITLE: Bring Mich Nach Hause [from EmoCountrySchlagerFolk]
  ARTIST: Jan Rödig (Jansalleine)
 
+/MUSICIANS/T/Toggle/Dano_En_La_Pintura.sid
+COMMENT: Won first place in the Music compo at Breakout Party 2026.
+
 /MUSICIANS/T/Toggle/Extra_Life.sid
 COMMENT: Won first place in the Music compo at BCC Party 2025.
 
@@ -98404,6 +99569,9 @@ COMMENT: Winter song commonly referred to as Christmas song "Jingle Bells".
   TITLE: We Three Kings (3:31)
  ARTIST: John Henry Hopkins, Jr.
 
+/MUSICIANS/T/Tork_and_Torky/Pulsar.sid
+COMMENT: Music by Nick Torkington, samples by Andy Torkington.
+
 /MUSICIANS/T/Tork_and_Torky/Pulsar_Intro.sid
   TITLE: September [from Revolutions]
  ARTIST: Jean-Michel Jarre
@@ -98416,6 +99584,16 @@ COMMENT: Winter song commonly referred to as Christmas song "Jingle Bells".
 
 /MUSICIANS/T/Touldie/Intro_Zak.sid
 COMMENT: Won first place at the Asphyxia Party in Glogow 1992.
+
+### /MUSICIANS/T/Toxic_Avenger ###############################################
+
+/MUSICIANS/T/Toxic_Avenger/Fartknockers_Lament.sid
+COMMENT: It's played at wrong speed in the release where it appeared first.
+         This correct version was provided by Six/DLoC.
+
+/MUSICIANS/T/Toxic_Avenger/Halloween_2026_tune_4.sid
+  TITLE: Eye in the Sky [from Eye in the Sky]
+ ARTIST: Alan Parsons Project
 
 ### /MUSICIANS/T/Toy #########################################################
 
@@ -99067,6 +100245,11 @@ COMMENT: Won first place at the Forever 2018 C64 music competition.
 /MUSICIANS/U/Uctumi/Full_Contact_Intro.sid
   TITLE: fctitletune [from the Amiga game Full Contact]
  ARTIST: Allister Brimble
+
+/MUSICIANS/U/Uctumi/Get_Witchy.sid
+(#1)
+  TITLE: Spooky, Scary Skeletons [from Halloween Howls: Fun & Scary Music]
+ ARTIST: Andrew Gold
 
 /MUSICIANS/U/Uctumi/Hacelo_por_mi.sid
   TITLE: Hacelo por mí
@@ -100151,9 +101334,22 @@ COMMENT: These samples are buried very low in the mix of the regular track
 
 ### /MUSICIANS/V/Vandahlia ###################################################
 
+/MUSICIANS/V/Vandahlia/Golden_Remix.sid
+  TITLE: Golden [from the movie KPop Demon Hunters]
+ ARTIST: Huntrix
+
 /MUSICIANS/V/Vandahlia/Halo_Remix.sid
   TITLE: Halo
  ARTIST: Lumix feat. Pia Maria
+
+/MUSICIANS/V/Vandahlia/I_Feel_Love_Rhythm_Only.sid
+  TITLE: I Feel Love [from I Remember Yesterday]
+ ARTIST: Donna Summer
+
+/MUSICIANS/V/Vandahlia/X-Men_Animated_Theme_remix.sid
+  TITLE: X-Men Opening Theme [from the animated series]
+ ARTIST: Ron Wasserman
+COMMENT: Credited to Haim Saban and Shuki Levy.
 
 ### /MUSICIANS/V/Vanderaart_John #############################################
 
@@ -100390,8 +101586,8 @@ COMMENT: The voice in tunes #16, #17 and #19 to #27 belongs to Courtney
   TITLE: An Der Schönen Blauen Donau
  ARTIST: Johann Strauß
 (#13)
-  TITLE: <?>
- ARTIST: Wolfgang Amadeus Mozart
+  TITLE: Twelve Duets, K. 487 (496a), No. 10: Andante
+ ARTIST: Wolfgang Amadeus Mozart <?>
 
 /MUSICIANS/V/Vieira_Bob/G_I_Joe.sid
 (#1)
@@ -100423,11 +101619,11 @@ COMMENT: Introduced during the 1968 Olympic Games, Grenoble.
   TITLE: Marche Militaire No. 1, D. 733
  ARTIST: Franz Schubert
 (#15)
-  TITLE: <?>
- ARTIST: Wolfgang Amadeus Mozart
+  TITLE: Twelve Duets, K. 487 (496a), No. 10: Andante
+ ARTIST: Wolfgang Amadeus Mozart <?>
 (#16)
-  TITLE: <?>
- ARTIST: Wolfgang Amadeus Mozart
+  TITLE: Twelve Duets, K. 487 (496a), No. 10: Andante
+ ARTIST: Wolfgang Amadeus Mozart <?>
 (#17)
   TITLE: Flight of the Bumblebee [from opera The Tale of Tsar Saltan]
  ARTIST: Nikolai Rimsky-Korsakov
@@ -100527,6 +101723,9 @@ COMMENT: "This music is cover of one of Dj Bobo's tunes... Don't know which..."
 /MUSICIANS/V/Vincenzo/Bogyo_Dance.sid
 COMMENT: "Released at Flag2002. Hungary. It was my second entry for the
          competition." (LV)
+
+/MUSICIANS/V/Vincenzo/Budapest_Micro_Vol4_Invitation.sid
+COMMENT: Looped version of /MUSICIANS/V/Vincenzo/Micro_Beat.sid
 
 /MUSICIANS/V/Vincenzo/Cheetah_Boi.sid
   TITLE: Tarzan Boy [from Living in the Background]
@@ -100668,6 +101867,11 @@ COMMENT: "Released at ArokParty 2002, Hungary. Placed 1st. The guys from
          "Kisfröccs" is the Hungarian nickname of the drink of 1 dl. wine
          mixed with 1 dl. soda-water (info from LaLa).
 
+/MUSICIANS/V/Vincenzo/Lethtris.sid
+  TITLE: Korobeiniki
+ ARTIST: Traditional
+COMMENT: Russian folk song.
+
 /MUSICIANS/V/Vincenzo/Liquid_Venus.sid
 COMMENT: Won first place at the Function 2022 Mixed music compo.
 
@@ -100754,35 +101958,9 @@ COMMENT: "Composed live at the Function2003 partyplace and this SID won the
          C64 but I think it sounds good!" (LV)
          Won the Function 2003 oldskool music compo.
 
-/MUSICIANS/V/Vincenzo/Quad_Core_bottom_part_2SID.sid
-COMMENT: The Quad Core tunes released as a demo player requiring a C64 with 4
-         SID chips. Such custom hardware is hard to make, and no emulator so
-         far support more than 3 sid chips. This rip was made combining 2 tunes
-         as a 2SID, and can be played along its counterpart with 2 sidplayers.
-         See /MUSICIANS/V/Vincenzo/Quad_Core_top_part_2SID.sid
-
-/MUSICIANS/V/Vincenzo/Quad_Core_top_part_2SID.sid
-COMMENT: The Quad Core tunes released as a demo player requiring a C64 with 4
-         SID chips. Such custom hardware is hard to make, and no emulator so
-         far support more than 3 sid chips. This rip was made combining 2 tunes
-         as a 2SID, and can be played along its counterpart with 2 sidplayers.
-         See /MUSICIANS/V/Vincenzo/Quad_Core_bottom_part_2SID.sid
-
-/MUSICIANS/V/Vincenzo/Quad_Core_tune_1.sid
-COMMENT: The Quad Core tunes are expected to be played on 4 C64s at the same
-         time, making it a 12 voice composition, as played in the demo.
-
-/MUSICIANS/V/Vincenzo/Quad_Core_tune_2.sid
-COMMENT: The Quad Core tunes are expected to be played on 4 C64s at the same
-         time, making it a 12 voice composition, as played in the demo.
-
-/MUSICIANS/V/Vincenzo/Quad_Core_tune_3.sid
-COMMENT: The Quad Core tunes are expected to be played on 4 C64s at the same
-         time, making it a 12 voice composition, as played in the demo.
-
-/MUSICIANS/V/Vincenzo/Quad_Core_tune_4.sid
-COMMENT: The Quad Core tunes are expected to be played on 4 C64s at the same
-         time, making it a 12 voice composition, as played in the demo.
+/MUSICIANS/V/Vincenzo/Quad_Core_4SID.sid
+COMMENT: The Quad Core composition is designed to be played simultaneously on 4
+         C64s, creating a 12-voice composition, as heard in the demo.
 
 /MUSICIANS/V/Vincenzo/Real_McCoy.sid
   TITLE: Another Night
@@ -100993,6 +102171,14 @@ COMMENT: "This was some kind of personal bet to a friend of mine who found the
          version. I won a power cartridge." (VV)
   TITLE: Title Theme [from the cartoon series DuckTales]
  ARTIST: Ron Jones
+
+/MUSICIANS/V/Voois_Vincent/Economic_Music.sid
+  TITLE: Hollywood Poker Pro, Tune #1 (0:38)
+ ARTIST: Chris Hülsbeck
+
+/MUSICIANS/V/Voois_Vincent/Economic_Music_Normal.sid
+  TITLE: Hollywood Poker Pro, Tune #1 (0:38)
+ ARTIST: Chris Hülsbeck
 
 /MUSICIANS/V/Voois_Vincent/Endtune.sid
   TITLE: Golden Axe, Tune #1 (1:20-1:35)
@@ -101636,6 +102822,9 @@ COMMENT: Clearly inspired by the arcade tune, but not a direct cover.
 (#1)
   TITLE: Big Ben 12 O' Clock (0:09-0:18)
  ARTIST: <?>
+(#5)
+  TITLE: Big Ben 12 O' Clock
+ ARTIST: <?>
 
 /MUSICIANS/W/Walker_Martin/Speedball_2.sid
   TITLE: SpeedBall 2 [from the Amiga game]
@@ -101862,7 +103051,7 @@ COMMENT: This version is covered from "New Jam Classics" by Christof Mühlan
 
 /MUSICIANS/W/Walt/Layla.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 COMMENT: This version covers /MUSICIANS/0-9/20CC/van_Santen_Edwin/Layla_Mix.sid
 
 /MUSICIANS/W/Walt/Link_Piece.sid
@@ -102117,12 +103306,22 @@ COMMENT: Sadly, Silas Warner passed away on February 26th, 2004, following a
 COMMENT: Only covers the beginning.
 (#4)
 COMMENT: Also used in the game Space Taxi, copyright 1984 MUSE Software.
+(#6)
+  TITLE: Rienzi, WWV 49, Act III: Auf, Römer, auf!
+ ARTIST: Richard Wagner
+COMMENT: The same passage as tune #6 in
+         /MUSICIANS/W/Warner_Silas/Space_Taxi.sid.
 
 /MUSICIANS/W/Warner_Silas/Space_Taxi.sid
 COMMENT: "The voice is actually my own, which I recorded with some electronics
          that I had to build myself and figured out how to wire into the C64
          (back then digital recording was not very commonplace!)" (Comment by
          John F. Kutcher, creator of Space Taxi)
+(#6)
+  TITLE: Rienzi, WWV 49, Act III: Auf, Römer, auf!
+ ARTIST: Richard Wagner
+COMMENT: The same passage as tune #6 in
+         /MUSICIANS/W/Warner_Silas/Rescue_Squad.sid.
 (#10)
    NAME: Hey, Taxi!
 (#11)
@@ -102171,6 +103370,26 @@ COMMENT: Different edit of /MUSICIANS/W/Warnock/Flammable_end.sid
 /MUSICIANS/W/Warp_8/Money_for_Nothing_595_dollars_Remix.sid
   TITLE: Money for Nothing [from Brothers In Arms]
  ARTIST: Dire Straits
+
+/MUSICIANS/W/Warp_8/Promenade_III_2SID.sid
+  TITLE: Promenade I [from Pictures At An Exhibition]
+ ARTIST: Modest Petrovich Mussorgsky
+
+/MUSICIANS/W/Warp_8/Promenade_II_2SID.sid
+  TITLE: Promenade I [from Pictures At An Exhibition]
+ ARTIST: Modest Petrovich Mussorgsky
+
+/MUSICIANS/W/Warp_8/Promenade_IV_2SID.sid
+  TITLE: Promenade I [from Pictures At An Exhibition]
+ ARTIST: Modest Petrovich Mussorgsky
+
+/MUSICIANS/W/Warp_8/Promenade_I_2SID.sid
+  TITLE: Promenade I [from Pictures At An Exhibition]
+ ARTIST: Modest Petrovich Mussorgsky
+
+/MUSICIANS/W/Warp_8/Promenade_V_2SID.sid
+  TITLE: Promenade I [from Pictures At An Exhibition]
+ ARTIST: Modest Petrovich Mussorgsky
 
 /MUSICIANS/W/Warp_8/Wicked_Game_Lo-Fi_Love_Remix.sid
   TITLE: Wicked Game [from Heart Shaped World]
@@ -102657,6 +103876,24 @@ COMMENT: "My first game commission that was actually released." (WP)
 COMMENT: "Another edited version. The disk based mag TUCD liked my music so I
          did a special edit version of it for them when doing my music article
          'Time For Some Music'." (WP)
+
+/MUSICIANS/W/Waz/Its_My_80s_Party.sid
+  TITLE: It's My Party [from I'll Cry If I Want To] (0:00)
+ ARTIST: Lesley Gore
+COMMENT: Also based on the Dave Stewart and Barbara Gaskin version.
+  TITLE: Nineteen (1:24)
+ ARTIST: Paul Hardcastle
+  TITLE: Fly By Night (1:55)
+ ARTIST: Paul Hardcastle
+  TITLE: Frankie [from When the Boys Meet the Girls] (2:10)
+ ARTIST: Sister Sledge
+  TITLE: Don't You Want Me [from Dare] (2:33)
+ ARTIST: The Human League
+  TITLE: Blue Monday (3:04)
+ ARTIST: New Order
+  TITLE: It's My Party [from I'll Cry If I Want To] (3:34)
+ ARTIST: Lesley Gore
+COMMENT: Also based on the Dave Stewart and Barbara Gaskin version.
 
 /MUSICIANS/W/Waz/Its_Pingu.sid
   TITLE: Pingu title theme [from the TV programme]
@@ -103440,6 +104677,14 @@ COMMENT: "Originally when looking at a tune for the Game Music Remix Compo
          few bars and didn't think it was going to be that good, so changed
          attention and focussed on Arthur Noid early in 2023 instead." (WP)
 
+/MUSICIANS/W/Waz/Worktunes/Not_a_Tune.sid
+  TITLE: BMX Racers (v2)
+ ARTIST: David & Richard Darling
+COMMENT: "Longer version with four loops, each having the same bad extra note
+         in there, just as the original does. You can sing at the end of each
+         verse, 'not a tune in any way at all' and it sums up how I felt about
+         the game!" (WP)
+
 /MUSICIANS/W/Waz/Worktunes/Purple_Haze.sid
   TITLE: Purple Haze [from Are You Experienced]
  ARTIST: The Jimi Hendrix Experience
@@ -103998,6 +105243,14 @@ COMMENT: Select bass 6, random drum and lead.
 
 ### /MUSICIANS/W/Wemyss_Chris ################################################
 
+/MUSICIANS/W/Wemyss_Chris/Bomberman-Forest.sid
+  TITLE: Forest [from the Game Boy Advance game Bomberman Tournament]
+ ARTIST: Jun Chikuma and Kouichi Seiyama.
+
+/MUSICIANS/W/Wemyss_Chris/Crystal-TDK.sid
+  TITLE: Maintheme2 [from the Amiga MOD module]
+ ARTIST: Mark Alan Knight (The Dark Knight)
+
 /MUSICIANS/W/Wemyss_Chris/Darkchip.sid
   TITLE: Darkchip [from the Amiga MOD module]
  ARTIST: Mark Alan Knight (The Dark Knight)
@@ -104142,8 +105395,12 @@ COMMENT: Original basic program takes more than 2:20 to load data and start
   TITLE: The Liberty Bell March
  ARTIST: John Philip Sousa
 (#2)
-  TITLE: The Liberty Bell March
+  TITLE: The Washington Post March <?>
  ARTIST: John Philip Sousa
+(#3)
+  TITLE: Peacherine Rag
+ ARTIST: Scott Joplin
+COMMENT: Just the introduction, also heard at the start of tune #5.
 (#5)
   TITLE: Peacherine Rag
  ARTIST: Scott Joplin
@@ -104152,14 +105409,30 @@ COMMENT: Original basic program takes more than 2:20 to load data and start
 (#1)
   TITLE: The Chrysanthemum
  ARTIST: Scott Joplin
+(#2)
+  TITLE: Heliotrope Bouquet
+ ARTIST: Scott Joplin & Louis Chauvin
+COMMENT: Bars 13 through 16, down a whole tone.
+(#3)
+  TITLE: The Strenuous Life
+ ARTIST: Scott Joplin
+(#4)
+  TITLE: The Ragtime Dance
+ ARTIST: Scott Joplin
 
 /MUSICIANS/W/Westgate_Robert/Guzzler.sid
+(#1)
+  TITLE: Weeping Willow
+ ARTIST: Scott Joplin
 (#2)
   TITLE: Nobody Does It Better [from the movie The Spy Who Loved Me]
  ARTIST: Carly Simon
 (#3)
   TITLE: The Entertainer
  ARTIST: Scott Joplin
+(#4)
+  TITLE: Swipesy Cake Walk
+ ARTIST: Scott Joplin & Arthur Marshall
 (#5)
   TITLE: Maple Leaf Rag
  ARTIST: Scott Joplin
@@ -104169,6 +105442,10 @@ COMMENT: Original basic program takes more than 2:20 to load data and start
 (#7)
   TITLE: The Entertainer
  ARTIST: Scott Joplin
+(#10)
+  TITLE: Peacherine Rag
+ ARTIST: Scott Joplin
+COMMENT: Quotes the first 12 melody notes, then changes the ending.
 
 /MUSICIANS/W/Westgate_Robert/Kwik_Snax.sid
 (#1)
@@ -104177,6 +105454,10 @@ COMMENT: Original basic program takes more than 2:20 to load data and start
 (#2)
   TITLE: Elite Syncopations
  ARTIST: Scott Joplin
+(#3)
+  TITLE: Elite Syncopations
+ ARTIST: Scott Joplin
+COMMENT: Starts with a later strain than tune #2.
 
 /MUSICIANS/W/Westgate_Robert/Legend_of_Sinbad.sid
 (#3)
@@ -104226,13 +105507,13 @@ COMMENT: Original basic program takes more than 2:20 to load data and start
   TITLE: <?> [from the arcade game Amidar]
  ARTIST: <?>
 (#5)
-  TITLE: <?> [from the arcade game Roc'n Rope]
+  TITLE: Level 1 [from the arcade game Roc'n Rope]
  ARTIST: <?>
 (#8)
   TITLE: Main Title [from all the Star Wars movies]
  ARTIST: John Williams
 (#9)
-  TITLE: <?> [from the arcade game Mr. Do]
+  TITLE: Game Over [from the arcade game Mr. Do!]
  ARTIST: <?>
 (#10)
   TITLE: An die Freude [from Symphony No. 9 in D minor, Op. 125 "Choral"]
@@ -104562,6 +105843,18 @@ COMMENT: Short jingle based on the original theme.
 (#1)
   TITLE: Ride of the Valkyries (0:08-0:20)
  ARTIST: Richard Wagner
+(#2)
+  TITLE: Die Walküre, Act III: Walkürenritt (Ride of the Valkyries)
+ ARTIST: Richard Wagner
+COMMENT: The same passage as in tune #1, heard here from 2:03 to 2:15.
+(#3)
+  TITLE: Die Walküre, Act III: Walkürenritt (Ride of the Valkyries)
+ ARTIST: Richard Wagner
+COMMENT: The same passage as in tune #1, heard here from 1:30 to 1:42.
+(#4)
+  TITLE: Die Walküre, Act III: Walkürenritt (Ride of the Valkyries)
+ ARTIST: Richard Wagner
+COMMENT: The same passage as in tune #1, heard here from 0:57 to 1:09.
 
 /MUSICIANS/W/Whittaker_David/Max_Headroom_preview.sid
 COMMENT: Similar to /MUSICIANS/W/Whittaker_David/Max_Headroom.sid, Tune #2
@@ -104589,6 +105882,12 @@ COMMENT: This tune was used in a game called 'Coin Quest', (C) 1986 TMC
 (#6)
   TITLE: Ten Green Bottles
  ARTIST: Traditional
+
+/MUSICIANS/W/Whittaker_David/Paddle_Mania.sid
+(#15)
+  TITLE: Leichte Kavallerie: Ouvertüre
+ ARTIST: Franz von Suppé
+COMMENT: The opening fanfare, not the gallop.
 
 /MUSICIANS/W/Whittaker_David/Panther.sid
 COMMENT: This music is also present in the game Buckaneer by Mastertronic.
@@ -104709,6 +106008,12 @@ COMMENT: Covers the arcade version by Brad Fuller & Earl Vickers.
   TITLE: Taps
  ARTIST: Daniel Butterfield
 
+/MUSICIANS/W/Whittaker_David/Treasure_Island.sid
+(#2)
+  TITLE: The Sailor's Hornpipe (The College Hornpipe)
+ ARTIST: Traditional
+COMMENT: The first 12 notes, followed by a different ending.
+
 /MUSICIANS/W/Whittaker_David/Wrath_of_the_Demon.sid
 (#6)
   TITLE: Two-Part Invention No. 13, in A minor (BWV 784)
@@ -104810,6 +106115,10 @@ COMMENT: Covers /MUSICIANS/L/LukHash/Other_Side.sid
   TITLE: Jump [from 1984]
  ARTIST: Van Halen
 
+/MUSICIANS/W/Widding_Roy_Johan/Last_Christmas_Ever.sid
+  TITLE: Lovers Theme [from Romantic Themes]
+ ARTIST: Hervé Roy
+
 /MUSICIANS/W/Widding_Roy_Johan/Lumberjack_Deluxe_preview.sid
 (#2)
   TITLE: The Lumberjack Song
@@ -104826,6 +106135,8 @@ COMMENT: From Monty Python's movie, which was banned from UK television release
 /MUSICIANS/W/Widding_Roy_Johan/Mancave.sid
 (#1)
  AUTHOR: Roy Johan Widding (Rotteroy)
+  TITLE: Holding Out for a Hero [from the movie Footloose]
+ ARTIST: Bonnie Tyler
 (#2)
  AUTHOR: Vidar Bang (Drumtex)
   TITLE: The Liberty Bell March
@@ -105257,6 +106568,10 @@ COMMENT: "This zax is a Matt Gray alike version of Bladerunner end
          his sounds but from a Fanta tune, lead done by Roland. First
          use of ring modulation of this kind in a tune by me!" (JW)
 
+/MUSICIANS/W/Wijnhoven_Joachim/Gryzor_Title_Deluxe_2SID.sid
+  TITLE: Sandinista (Ending) [from the arcade game Contra]
+ ARTIST: Kazuki Muraoka
+
 /MUSICIANS/W/Wijnhoven_Joachim/Gryzor_Title_Revisited.sid
   TITLE: Sandinista (Ending) [from the arcade game Contra]
  ARTIST: Kazuki Muraoka
@@ -105539,10 +106854,10 @@ COMMENT: "I sent my version to Psygnosis Software in England but they used
          original sound." (JW)
 
 /MUSICIANS/W/Wijnhoven_Joachim/Skier_reMAX.sid
-COMMENT: "On CSDb the developers of http://www.multimax.co/ asked for some SID
-         music for their cartridge project. This is the result. A pimped up
-         version of the tune from Radar Rat Race (Three Blind Mice) was
-         requested plus I did some extra Commodore MAX Machine related tunes." (JW)
+COMMENT: "Developers of the MultiMax cartridge asked me for some SID music for
+         their project. This is the result. A pimped up version of the tune
+         from Radar Rat Race (Three Blind Mice) was requested plus I did some
+         extra Commodore MAX Machine related tunes." (JW)
 (#1)
   TITLE: Three Blind Mice (0:00)
  ARTIST: Traditional
@@ -106832,6 +108147,13 @@ COMMENT: This anthem is traditional and possibly one of the most known national
 (#3)
   TITLE: Rule Britannia
  ARTIST: Thomas Arne (music), James Thompson (lyrics)
+(#5)
+  TITLE: A-Roving
+ ARTIST: Traditional
+COMMENT: The chorus of the sea shanty.
+(#6)
+  TITLE: Oh Dear, What Can the Matter Be?
+ ARTIST: Traditional
 (#7)
   TITLE: Charge
  ARTIST: Tommy Walker
@@ -107223,6 +108545,10 @@ COMMENT: Famously known as the Swedish birthday song "Ja må han leva"
   TITLE: Auf Wiedersehen Monty, Tune #1
  ARTIST: Rob Hubbard & Ben Daglish
 
+/MUSICIANS/X/Xiny6581/Blood_Red_Playboy.sid
+  TITLE: Playboy, the Game
+ ARTIST: Jeroen Kimmel
+
 /MUSICIANS/X/Xiny6581/Bombo.sid
   TITLE: City [from the C64 game Bombo]
  ARTIST: Ben Daglish
@@ -107485,9 +108811,21 @@ COMMENT: Later used in the game "Echo Hawk", (C) 1992 Markt & Technik.
   TITLE: Everybody In The Place
  ARTIST: The Prodigy
 
+/MUSICIANS/Y/Yattaman/Lay_Lay.sid
+  TITLE: Zadzwonilem do dziewczyny [from Dyskoteka szarego czlowieka, czyli T-raperów...]
+ ARTIST: T-raperzy znad Wisly
+
+/MUSICIANS/Y/Yattaman/My_Chcemy.sid
+  TITLE: My chcemy do NATO [from Dyskoteka szarego czlowieka, czyli T-raperów lista...]
+ ARTIST: T-raperzy znad Wisly
+
 /MUSICIANS/Y/Yattaman/Piejo_kury_piejo.sid
   TITLE: Piejo kury piejo [from ojDADAna]
  ARTIST: Grzegorz Ciechowski
+
+/MUSICIANS/Y/Yattaman/Rolnicze_Techno.sid
+  TITLE: Rolnicze techno [from Dyskoteka szarego czlowieka, czyli T-raperów lista...]
+ ARTIST: T-raperzy znad Wisly
 
 ### /MUSICIANS/Y/Yazz ########################################################
 
@@ -107707,7 +109045,7 @@ COMMENT: Another version of Yip's tune from Scroll Machine, played using a
 
 /MUSICIANS/Y/Yoko/Laila_Mix.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs]
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
 
 /MUSICIANS/Y/Yoko/Lets_Do_It.sid
   TITLE: Smoke on the Water [from Machine Head] (0:03)
@@ -108014,6 +109352,11 @@ COMMENT: Won first place at the Zoo 2013 music competition.
   TITLE: Oxygene 4 [from Oxygene]
  ARTIST: Jean-Michel Jarre
 
+/MUSICIANS/Z/Zardax/Intro_of_the_Year.sid
+  TITLE: Dirlada
+ ARTIST: Traditional Greek folk song
+COMMENT: Also known as "Dirlanda" and "Darla Dirladada"
+
 /MUSICIANS/Z/Zardax/Jotting.sid
 COMMENT: Made in 1990, released in 1992.
 
@@ -108128,7 +109471,7 @@ COMMENT: Covering Jeroen Tel's cover.
 
 /MUSICIANS/Z/Zardax/Tune_35.sid
   TITLE: Layla [from Layla and Other Assorted Love Songs] (0:00)
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
   TITLE: Destination (1) (0:17)
  ARTIST: Stein Pedersen (Stone)
   TITLE: Magic Funk (0:32)
@@ -108136,7 +109479,7 @@ COMMENT: Covering Jeroen Tel's cover.
   TITLE: Scorpion, Tune #1 (1:11)
  ARTIST: Marcel Donné (Mad)
   TITLE: Layla [from Layla and Other Assorted Love Songs] (1:45-2:00)
- ARTIST: Derek and the Dominoes
+ ARTIST: Derek and the Dominos
   TITLE: Cybernoid II, Tune #1 (2:16)
  ARTIST: Jeroen Tel
 
@@ -108243,7 +109586,7 @@ COMMENT: Based on Rob Hubbard's cover in "I, Ball".
  ARTIST: Martin Galway
   TITLE: Never Let Me Down Again [from Music for the Masses] (1:24)
  ARTIST: Depeche Mode
-  TITLE: ACE II (1:44)
+  TITLE: ACE 2 (1:44)
  ARTIST: Rob Hubbard
   TITLE: Never Let Me Down Again [from Music for the Masses] (2:14)
  ARTIST: Depeche Mode
@@ -108462,6 +109805,9 @@ COMMENT: Based around the 4 James Bond chords of the James Bond movies.
 (#1)
   TITLE: Gallery #1
  ARTIST: Giulio Zicchi
+(#2)
+  TITLE: Sad trombone
+ ARTIST: <?>
 
 ### /MUSICIANS/Z/Zimmermann_Jan ##############################################
 

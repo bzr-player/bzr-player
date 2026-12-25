@@ -1,7 +1,7 @@
 #######################################################################
 #   The High Voltage SID Collection (HVSC) Bugged Tunes List          #
 #   Maintained by iAN CooG <hvsc.crew (sid) gmail.com>                #
-#   Last Updated: April 18, 2026                                      #
+#   Last Updated: December 17, 2026                                   #
 #######################################################################
 #                                                                     #
 # The purpose of this text document is to highlight all the tunes     #
@@ -34,7 +34,7 @@
 #######################################################################
 
 ##############################
-# Bugged tunes as of HVSC 85 #
+# Bugged tunes as of HVSC 86 #
 ##############################
 
 /DEMOS/A-F/Digital_II.sid
@@ -42,6 +42,9 @@
          playing "garbage" at some point (0:32-0:33 and 1:02-1:03). This rip
          has that sample repaired. No other good source known.
 (iAN CooG)
+
+/DEMOS/M-R/Masik_V.sid
+    BUG: According to the author, it only plays correctly in Sid-Wizard.
 
 /DEMOS/UNKNOWN/Misc_Tune_05.sid
     BUG: Subtune #1 plays bad notes at 0:46. No bad reads.
@@ -170,8 +173,3 @@
 /MUSICIANS/T/TCC/Must_ve_Been.sid
     BUG: Falls out of synch upon looping.
 (Wilfred)
-
-/MUSICIANS/W/Wizard_Oxygen/Night.sid
-    BUG: Contains bad data and sounds bad at 1:15, one voice pitch up too much.
-(iAN CooG)
-
